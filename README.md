@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Figma Design
 
-Currently, two official plugins are available:
+The Holidaze interface was designed in Figma before development. The design process included wireframes, a style guide, responsive prototypes, and reusable components to create a consistent and accessible user experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Wireframes
 
-## React Compiler
+Wireframes were created to establish the structure and layout of the application before applying visual styling. They helped define the placement of navigation, content, venue information, booking functionality, forms, and other key elements.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Wireframe includes:**
+- Homepage layout
+- Venue listing and search
+- Venue details
+- Booking flow
+- Login and registration
+- Customer profile
+- Venue manager views
+- Responsive layouts
 
-## Expanding the ESLint configuration
+### Style Guide
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+A reusable style guide was created to establish consistent design rules throughout the application.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**The style guide includes:**
+- Colour palette
+- Typography
+- Buttons and interactive states
+- Form inputs and relevant states
+- Cards and reusable components
+- Navigation elements
+- Calendar and booking states
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prototypes
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Interactive prototypes were created for both **desktop and mobile** to demonstrate the main user flows before implementation.
 
-```
+The prototypes cover the experiences of:
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- **Visitors** – browsing, searching, and viewing venues
+- **Customers** – registering, logging in, viewing venues, and making bookings
+- **Venue Managers** – creating, editing, and managing venues and bookings
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Figma
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+🔗 **[View the complete Holidaze Figma Design](https://www.figma.com/design/2GZkA2lC9ZpJcwhBqWAK7d/Holidaze?node-id=125-19194&t=X0A9K3twfDvNOxAK-1)**
+### Design Preview
 
-```
+<p align="center">
+<img width="1493" height="1278" alt="image" src="https://github.com/user-attachments/assets/0da9c32e-ffd0-4b1e-bcf8-b4450fe28d16" />
+
+</p>
