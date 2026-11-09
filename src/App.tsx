@@ -1,22 +1,15 @@
-import { useEffect } from "react";
-import { fetchVenues } from "./api/venues";
+import VenueListPage from "./pages/VenueListPage";
+import { Routes, Route } from "react-router-dom";
+import VenueDetailsPage from "./pages/VenueDetailsPage";
+import HomePage from "./pages/HomePage";
 
 function App() {
-  useEffect(() => {
-    fetchVenues()
-      .then((result) => {
-        console.log(result.data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }, []);
-
-  // return <h1>Holidaze</h1>;
   return (
-    <div>
-      <h1>Holidaze</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/venues" element={<VenueListPage />} />
+      <Route path="/venues/:id" element={<VenueDetailsPage />} />
+    </Routes>
   );
 }
 
