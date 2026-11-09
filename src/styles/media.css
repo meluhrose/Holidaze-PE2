@@ -1,0 +1,22 @@
+@media (max-width: 760px) {
+    .venue-gallery__main {
+      max-width: 100%;
+    }
+    
+  .venue-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .venue-detail-main {
+    width: 100%;
+  }
+
+  .booking-panel {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
