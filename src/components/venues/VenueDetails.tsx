@@ -11,7 +11,7 @@ function VenueDetails({ venue }: VenueDetailsProps) {
         <main className="container py-4">
 
             {/* Venue Image */}
-            <div className="image-container">
+            <div className="venue-image">
                 {image?.url ? (
                     <img src={image.url} alt={image.alt || venue.name} className="img-fluid mb-4" />
                 ) : (
