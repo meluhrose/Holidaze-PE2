@@ -1,50 +1,118 @@
+import { useState } from "react";
 import type { Venue } from "../../types/venue";
+import BookingPanel from "../booking/BookingPanel";
+import "../venues/VenueDetail.css";
 
 interface VenueDetailsProps {
   venue: Venue;
 }
 
 function VenueDetails({ venue }: VenueDetailsProps) {
-    const image = venue.media?.[0];
+  const [activeImage, setActiveImage] = useState(0);
+  const images = venue.media ?? [];
+  const selectedImage = images[activeImage] ?? images[0];
+  const amenities = [
+    { label: "WiFi", available: venue.meta.wifi },
+    { label: "Free parking", available: venue.meta.parking },
+    { label: "Breakfast", available: venue.meta.breakfast },
+    { label: "Pet friendly", available: venue.meta.pets },
+  ].filter((amenity) => amenity.available);
 
-    return (
-        <main className="container py-4">
-
-            {/* Venue Image */}
-            <div className="venue-image">
-                {image?.url ? (
-                    <img src={image.url} alt={image.alt || venue.name} className="img-fluid mb-4" />
-                ) : (
-                    <p>No image available</p>
+  return (
+    <main className="venue-detail-main">
+      <a href="/venues" className="back-link">
+        &larr; Back to venues
+      </a>
+      <div className="venue-detail-layout">
+        <div className="venue-detail-content">
+          <section className="venue-gallery" aria-label="Venue photos">
+            {selectedImage ? (
+              <>
+                <img
+                  className="venue-gallery__main"
+                  src={selectedImage.url}
+                  alt={selectedImage.alt || venue.name}
+                />
+                {images.length > 1 && (
+                  <div className="venue-gallery__thumbnails">
+                    {images.slice(0, 3).map((image, index) => (
+                      <button
+                        key={`${image.url}-${index}`}
+                        type="button"
+                        className={`venue-gallery__thumbnail ${
+                          index === activeImage ? "is-active" : ""
+                        }`}
+                        aria-label={`Show photo ${index + 1}`}
+                        aria-pressed={index === activeImage}
+                        onClick={() => setActiveImage(index)}
+                      >
+                        <img
+                          src={image.url}
+                          alt={image.alt || `${venue.name} photo ${index + 1}`}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 )}
-            </div>
+              </>
+            ) : (
+              <div className="venue-gallery__placeholder">
+                No photos available
+              </div>
+            )}
+          </section>
 
-            {/* Venue Details */}
-            <div className="venue-details">
-            <h1>{venue.name}</h1>
-            <p>Location: {venue.location.city}, {venue.location.country}</p>
-            <p>Rating: {venue.rating}</p>
-            <p>{venue.description}</p>
-            <p>Price: {venue.price} NOK / night</p>
-            <p>Max Guests: {venue.maxGuests}</p>
-            </div>
+          <section className="venue-intro">
+            <h1 className="venue-title">{venue.name}</h1>
+            <p className="venue-location">
+              <span className="venue-location__pin" aria-hidden="true">
+                ●
+              </span>
+              {[venue.location?.city, venue.location?.country]
+                .filter(Boolean)
+                .join(", ") || "Location not provided"}
+              <span aria-hidden="true"> · </span>
+              <span aria-label={`Rating ${venue.rating} out of 5`}>
+                ★ {venue.rating}
+              </span>
+            </p>
 
-            <div className="venue-amenities">
-                <h2>Amenities</h2>
-                <ul>
-                    {venue.meta.wifi ? <li>WiFi</li> : null}
-                    {venue.meta.parking ? <li>Parking</li> : null}
-                    {venue.meta.breakfast ? <li>Breakfast</li> : null}
-                    {venue.meta.pets ? <li>Pets</li> : null}
-                </ul>
-            </div>
+            <p className="venue-price">
+              <strong className="venue-price-amount">${venue.price}</strong>
+              <span>/ night</span>
+            </p>
 
-            <div className="booking-section">
-                <h2>Make it your next escape</h2>
-                <p>Check in availability coming soon</p>
-            </div>
-        </main>
-    )
+            <h2 className="venue-subtitle">A slower pace awaits</h2>
+            <p className="venue-meta">
+              Entire venue · Up to {venue.maxGuests} guests
+            </p>
+            <p className="venue-description">{venue.description}</p>
+          </section>
+
+          <section
+            className="venue-amenities"
+            aria-labelledby="amenities-title"
+          >
+            <h2 id="amenities-title">Amenities</h2>
+            {amenities.length > 0 ? (
+              <ul className="amenities-grid">
+                {amenities.map((amenity) => (
+                  <li className="amenity" key={amenity.label}>
+                    <span aria-hidden="true">✓</span>
+                    {amenity.label}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="venue-meta">No amenities listed.</p>
+            )}
+          </section>
+        </div>
+
+        <BookingPanel venue={venue} />
+      </div>
+    </main>
+  );
 }
 
 export default VenueDetails;
