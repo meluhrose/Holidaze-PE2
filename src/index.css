@@ -1,30 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap');
 
-.app {
-  font-family: var(--sans);
-  color: var(--text);
-  background: var(--bg);
+/* Root variables*/
+
+:root {
+  /* Fonts */
+  --font-body: 'Momo Trust Sans', sans-serif;
+  --font-display: 'Momo Trust Display', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font sizes */
+  --fs-h1: 3rem;
+  --fs-h2: 2.5rem;
+  --fs-h3: 1.75rem;
+  --fs-h4: 1.5rem;
+  --fs-h5: 1.25rem;
+  --fs-body-lg: 1.125rem;
+  --fs-body-md: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-button: 1rem;
+
+  /* Brand colors */
+  --color-primary: #423e37;
+  --color-accent: #006b75;
+  --color-accent-secondary: #B2675E;
+
+  /* Background colors */
+  --color-background: #edebd7;
+  --color-surface: #ffffff;
+
+  /* Text colors */
+  --color-text: #423e37;
+  --color-text-muted: #6E675F;
+  --color-text-light: #ffffff;
+
+  /* Border colors */
+  --border: #6E675F;
+
+  /* Button colors */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-text: var(--color-text-light);
+  --btn-accent-bg: var(--color-accent);
+  --btn-danger-bg: var(--color-accent-secondary);
+
+ /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 25px;
+  --radius-pill: 50px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    /* Bootstrap integration */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-background);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius-md);
+  --bs-link-color: var(--color-accent);
+  --bs-link-hover-color: var(--color-primary);
 }
 
+/* Global styles */
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--fs-body-md);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* Links */
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Buttons */
+
+.primary-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.primary-cyan-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  background-color: var(--btn-background);
+  color: var(--btn-secondary-text);
+  border: var(--btn-secondary-border) 1px solid;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.disabled-btn {
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  border: var(--btn-disabled-border) 1px solid;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: not-allowed;
+}
+
+.delete-btn {
+  background-color: var(--btn-delete-bg);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* Venue list styles */
+
 .venue-list {
-  display: grid;
+   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   padding: 20px;
-  justify-items: center;
   align-items: start;
   word-wrap: break-word;
 }
 
-.venue_card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
+.venue-card {
+   width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   padding: 16px;
-  background: var(--card-bg);
-  width: 100%;
+  box-shadow: var(--shadow-sm);
   box-sizing: border-box;
 }
 
-.venue-list img {
-  max-width: 100%;
-  height: auto;
+.venue-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/*Venue Detail Page Styles */
+.venue-image {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
 }

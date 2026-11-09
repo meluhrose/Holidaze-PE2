@@ -36,7 +36,7 @@ export default function VenueListPage() {
             <h1>Holidaze Venues</h1>
             <div className="venue-list">
             {venues?.data.map((venue) => (
-                <div className="venue_card" key={venue.id}>
+                <div className="venue-card" key={venue.id}>
                     {venue.media && venue.media.length > 0 && (
                         <img src={venue.media[0].url} alt={venue.media[0].alt} />
                     )}
