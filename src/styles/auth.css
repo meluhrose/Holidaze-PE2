@@ -1,0 +1,114 @@
+
+.auth-form-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 2rem auto;
+}
+
+.auth-form-container .form-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.auth-form-container .form-control {
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+}
+
+.auth-form-container input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.auth-form-container input:focus {
+
+  box-shadow: none;
+  outline: 2px solid var(--border-accent);
+}
+
+.auth-form-container a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-form-container a:hover {
+  text-decoration: underline;
+}
+
+.auth-form-container {
+  min-height: 48px;
+  border: none;
+  font-weight: 600;
+}
+
+.account-type {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-type legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0.6rem;
+  color: var(--color-text);
+  font-size: var(--fs-body-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.account-type__option {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.account-type__label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 55px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--btn-disabled-bg);
+  border-radius: 15px;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.account-type__label::before {
+  content: "";
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.account-type .btn-check:checked + .account-type__label {
+  border: 2px solid var(--color-accent);
+  padding: calc(0.7rem - 1px) calc(0.9rem - 1px);
+}
+
+.account-type .btn-check:checked + .account-type__label::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-background);
+}
+
+.account-type .btn-check:focus-visible + .account-type__label {
+  outline: 2px solid var(--border-accent);
+  outline-offset: 3px;
+}
+
+.account-type__terms {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-regular);
+}
