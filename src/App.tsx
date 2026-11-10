@@ -2,9 +2,9 @@ import VenueListPage from "./pages/VenueListPage";
 import { Routes, Route } from "react-router-dom";
 import VenueDetailsPage from "./pages/VenueDetailsPage";
 import HomePage from "./pages/HomePage";
-import About from "./pages/About";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import About from "./pages/AboutPage";
+import Login from "./pages/LoginPage";
+import Register from "./pages/RegisterPage";
 
 function App() {
   return (

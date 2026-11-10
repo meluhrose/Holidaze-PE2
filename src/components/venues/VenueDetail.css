@@ -30,7 +30,7 @@
   aspect-ratio: 1.45;
   border-radius: var(--radius-md);
   object-fit: cover;
-  background: rgba(66, 62, 55, 0.08);
+  background: var(--color-background);
 }
 
 .venue-gallery__placeholder {

@@ -19,6 +19,7 @@
   --fs-body-lg: 1.125rem;
   --fs-body-md: 1rem;
   --fs-body-sm: 0.875rem;
+  --font-size-xs: 0.6rem;
   --fs-button: 1rem;
 
   /* Brand colors */
@@ -46,7 +47,11 @@
   --btn-primary-accent-bg: var(--color-accent);
   --btn-disabled-bg: #d9d6c5;
   --btn-disabled-text: var(--color-text-muted);
-  --btn-danger-bg: var(--color-accent-secondary);
+  --btn-secondary-bg: var(--color-surface);
+  --btn-secondary-bg-hover: var(--color-background);
+  --btn-secondary-text: var(--color-text);
+  --btn-secondary-border: var(--color-text);
+  --btn-delete-bg: var(--color-accent-secondary);
 
  /* Radius */
   --radius-sm: 6px;
@@ -55,8 +60,8 @@
   --radius-pill: 50px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.404);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.404);
 
     /* Bootstrap integration */
   --bs-body-font-family: var(--font-body);

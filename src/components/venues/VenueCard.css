@@ -1,0 +1,75 @@
+.card.venue-card {
+  --bs-card-bg: var(--color-surface);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.venue-card:hover {
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.venue-card__image {
+  aspect-ratio: 1.7;
+  overflow: hidden;
+}
+
+.venue-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue-card__rating {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.venue-card .card-body {
+  padding: 0.7rem 0.85rem 0.6rem;
+}
+
+.venue-card .card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.venue-card__location {
+  margin: 0.25rem 0 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+.venue-card__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.65rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}
+
+.venue-card__price {
+  text-align: right;
+}
+
+.venue-card__price strong {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.venue-card__price span {
+  margin-left: 0.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.55rem;
+}

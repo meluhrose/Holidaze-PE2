@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { fetchVenues } from "../api/venues";
 import type { VenueResponse } from "../types/venue";
-import { Link } from "react-router-dom";
+import VenueCard from "../components/venues/VenueCard";
 
 export default function VenueListPage() {
     const [venues, setVenues] = useState<VenueResponse | null>(null);
@@ -32,19 +32,12 @@ export default function VenueListPage() {
     }
 
     return (
-        <div>
+        <div className="container-fluid py-4">
             <h1>Holidaze Venues</h1>
-            <div className="venue-list">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
             {venues?.data.map((venue) => (
-                <div className="venue-card" key={venue.id}>
-                    {venue.media && venue.media.length > 0 && (
-                        <img src={venue.media[0].url} alt={venue.media[0].alt} />
-                    )}
-                    <h2>{venue.name}</h2>
-                    <p>{venue.description}</p>
-                    <p>Price: {venue.price}</p>
-                    <p>Max Guests: {venue.maxGuests}</p>
-                    <Link to={`/venues/${venue.id}`}>View Details</Link>
+                <div className="col" key={venue.id}>
+                    <VenueCard venue={venue} />
                 </div>
             ))}
             </div>
