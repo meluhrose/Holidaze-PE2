@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import BookingPanel from "../booking/BookingPanel";
 import "../venues/VenueDetail.css";
@@ -19,22 +20,22 @@ function VenueDetails({ venue }: VenueDetailsProps) {
   ].filter((amenity) => amenity.available);
 
   return (
-    <main className="venue-detail-main">
-      <a href="/venues" className="back-link">
+    <main className="venue-detail-main container py-4 flex-grow-1">
+      <Link to="/venues" className="back-link d-inline-block mb-3">
         &larr; Back to venues
-      </a>
-      <div className="venue-detail-layout">
-        <div className="venue-detail-content">
+      </Link>
+      <div className="row g-4 g-lg-5">
+        <div className="col-12 col-md-8">
           <section className="venue-gallery" aria-label="Venue photos">
             {selectedImage ? (
               <>
                 <img
-                  className="venue-gallery__main"
+                  className="venue-gallery__main img-fluid w-100"
                   src={selectedImage.url}
                   alt={selectedImage.alt || venue.name}
                 />
                 {images.length > 1 && (
-                  <div className="venue-gallery__thumbnails">
+                  <div className="venue-gallery__thumbnails d-flex gap-2 mt-2">
                     {images.slice(0, 3).map((image, index) => (
                       <button
                         key={`${image.url}-${index}`}
@@ -95,9 +96,9 @@ function VenueDetails({ venue }: VenueDetailsProps) {
           >
             <h2 id="amenities-title">Amenities</h2>
             {amenities.length > 0 ? (
-              <ul className="amenities-grid">
+              <ul className="row row-cols-2 g-2 list-unstyled mt-2 mb-0">
                 {amenities.map((amenity) => (
-                  <li className="amenity" key={amenity.label}>
+                  <li className="amenity col" key={amenity.label}>
                     <span aria-hidden="true">✓</span>
                     {amenity.label}
                   </li>
@@ -109,7 +110,9 @@ function VenueDetails({ venue }: VenueDetailsProps) {
           </section>
         </div>
 
-        <BookingPanel venue={venue} />
+        <div className="col-12 col-md-4">
+          <BookingPanel venue={venue} />
+        </div>
       </div>
     </main>
   );

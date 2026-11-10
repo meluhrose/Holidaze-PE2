@@ -1,39 +1,41 @@
-import { useState } from "react";
-import type { Venue } from "../../types/venue";
+import { useEffect, useState, useRef } from "react";
+import { getVenueBookings } from "../../api/venues";
+import type { Booking, Venue } from "../../types/venue";
+import AvailabilityCalendar from "../booking/AvailabilityCalendar";
 import "./BookingPanel.css";
 
 interface BookingPanelProps {
   venue: Venue;
 }
 
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const INITIAL_CHECK_IN = "2026-12-02";
-const INITIAL_CHECK_OUT = "2026-12-04";
-
 function parseDate(value: string) {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);
 }
 
-function toDateValue(date: Date) {
-  const year = date.getFullYear();
+function toInputValue(date: Date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function toRanges(bookings: Booking[]) {
+  return bookings.map((booking) => ({
+    from: booking.dateFrom.slice(0, 10),
+    to: booking.dateTo.slice(0, 10),
+  }));
+}
+
+function isNightBooked(value: string, bookings: Booking[]) {
+  return toRanges(bookings).some(
+    (range) => range.from <= value && value < range.to,
+  );
+}
+
+function stayIsFree(checkIn: string, checkOut: string, bookings: Booking[]) {
+  return !toRanges(bookings).some(
+    (range) => range.from < checkOut && range.to > checkIn,
+  );
 }
 
 function formatDate(value: string) {
@@ -45,47 +47,93 @@ function formatDate(value: string) {
 }
 
 function BookingPanel({ venue }: BookingPanelProps) {
-  const [checkIn, setCheckIn] = useState(INITIAL_CHECK_IN);
-  const [checkOut, setCheckOut] = useState(INITIAL_CHECK_OUT);
-  const [guests, setGuests] = useState(() => Math.min(2, venue.maxGuests));
-  const [visibleMonth, setVisibleMonth] = useState(
-    () => new Date(2026, 11, 1),
-  );
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
-  const firstDay = new Date(
-    visibleMonth.getFullYear(),
-    visibleMonth.getMonth(),
-    1,
+  useEffect(() => {
+    let isActive = true;
+
+    getVenueBookings(venue.id)
+      .then((data) => {
+        if (!isActive) return;
+        setBookings(data);
+        setError(null);
+      })
+      .catch((err) => {
+        console.error("Error fetching bookings:", err);
+        if (isActive) setError("Could not load availability.");
+      })
+      .finally(() => {
+        if (isActive) setLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [venue.id, attempt]);
+
+  function retryBookings() {
+    setLoading(true);
+    setError(null);
+    setAttempt((count) => count + 1);
+  }
+
+  const [guests, setGuests] = useState(() =>
+    Math.min(2, venue.maxGuests),
   );
-  const calendarStart = new Date(
-    firstDay.getFullYear(),
-    firstDay.getMonth(),
-    1 - firstDay.getDay(),
-  );
-  const dates = Array.from({ length: 42 }, (_, index) => {
-    const date = new Date(
-      calendarStart.getFullYear(),
-      calendarStart.getMonth(),
-      calendarStart.getDate() + index,
-    );
-    return date;
-  });
 
   const nights =
     checkIn && checkOut
       ? Math.round(
-          (parseDate(checkOut).getTime() - parseDate(checkIn).getTime()) /
+          (parseDate(checkOut).getTime() -
+            parseDate(checkIn).getTime()) /
             86_400_000,
         )
       : 0;
-  const total = venue.price * nights;
-  const canBook = Boolean(checkIn && checkOut) && nights > 0;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
-  function chooseDate(date: Date) {
-    const value = toDateValue(date);
-    if (!checkIn || checkOut || value <= checkIn) {
+  const total = venue.price * nights;
+  const todayValue = toInputValue(new Date());
+
+  function getDateError() {
+    if (checkIn && checkIn < todayValue) return "Check-in cannot be in the past.";
+    if (checkIn && isNightBooked(checkIn, bookings)) {
+      return "Check-in date is already booked.";
+    }
+    if (checkIn && checkOut) {
+      if (checkOut <= checkIn) return "Check-out must be after check-in.";
+      if (!stayIsFree(checkIn, checkOut, bookings)) {
+        return "Those dates overlap an existing booking.";
+      }
+    }
+    return "";
+  }
+
+  const dateError = getDateError();
+  const canBook =
+    Boolean(checkIn && checkOut) && nights > 0 && !dateError && !loading;
+
+  function handleCheckInChange(value: string) {
+    setCheckIn(value);
+    if (checkOut && value && checkOut <= value) setCheckOut("");
+  }
+
+  function handleDateSelect(value: string) {
+    if (value === checkIn) {
+      setCheckIn("");
+      setCheckOut("");
+      return;
+    }
+
+    if (value === checkOut) {
+      setCheckOut("");
+      return;
+    }
+
+    if(!checkIn || checkOut || value < checkIn) {
       setCheckIn(value);
       setCheckOut("");
       return;
@@ -94,200 +142,151 @@ function BookingPanel({ venue }: BookingPanelProps) {
     setCheckOut(value);
   }
 
-  function changeMonth(amount: number) {
-    setVisibleMonth(
-      new Date(
-        visibleMonth.getFullYear(),
-        visibleMonth.getMonth() + amount,
-        1,
-      ),
-    );
+  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function cancelPendingClick() {
+    if (clickTimer.current) {
+      clearTimeout(clickTimer.current);
+      clickTimer.current = null;
+    }
   }
+
+  // Delay single clicks so a double-click can cancel them
+  function handleClickDate(value: string) {
+    cancelPendingClick();
+    clickTimer.current = setTimeout(() => {
+      handleDateSelect(value);
+      clickTimer.current = null;
+    }, 200);
+  }
+
+  function handleDateDoubleClick(value: string) {
+    cancelPendingClick();
+
+    if (value === checkIn || value === checkOut) {
+      setCheckIn("");
+      setCheckOut("");
+      return;
+    }
+
+    handleDateSelect(value);
+  }
+
+  useEffect(() => cancelPendingClick, []);
 
   return (
     <aside className="booking-panel" aria-label="Book this venue">
       <h2>Make it your next escape</h2>
 
-      <div className="booking-dates">
-        <div>
-          <label className="booking-label" htmlFor="check-in">
+      <div className="row g-2">
+        <div className="col-6">
+          <label className="booking-label form-label" htmlFor="check-in">
             Check-in
           </label>
-          <input
+
+<input
             id="check-in"
-            className="booking-input"
-            type="text"
-            value={checkIn ? formatDate(checkIn) : ""}
-            placeholder="Select date"
-            readOnly
-            aria-label="Check-in date"
+            className="booking-input form-control"
+            type="date"
+            min={todayValue}
+            value={checkIn}
+            onChange={(event) => handleCheckInChange(event.target.value)}
           />
         </div>
-        <div>
-          <label className="booking-label" htmlFor="check-out">
+        <div className="col-6">
+          <label className="booking-label form-label" htmlFor="check-out">
             Check-out
           </label>
+
           <input
             id="check-out"
-            className="booking-input"
-            type="text"
-            value={checkOut ? formatDate(checkOut) : ""}
-            placeholder="Select date"
-            readOnly
-            aria-label="Check-out date"
+            className="booking-input form-control"
+            type="date"
+            min={checkIn || todayValue}
+            value={checkOut}
+            onChange={(event) => setCheckOut(event.target.value)}
           />
         </div>
       </div>
 
-      <div className="booking-field">
-        <label className="booking-label" htmlFor="guests">
+      {dateError && (
+        <p className="booking-error" role="alert">
+          {dateError}
+        </p>
+      )}
+
+      <div className="booking-field mt-3">
+        <label className="booking-label form-label" htmlFor="guests">
           Guests
         </label>
+
         <select
           id="guests"
-          className="booking-input"
+          className="booking-input form-select"
           value={guests}
           onChange={(event) => setGuests(Number(event.target.value))}
         >
-          {Array.from({ length: venue.maxGuests }, (_, index) => index + 1).map(
-            (number) => (
-              <option key={number} value={number}>
-                {number} {number === 1 ? "adult" : "adults"}
-              </option>
-            ),
-          )}
+          {Array.from(
+            { length: venue.maxGuests },
+            (_, index) => index + 1,
+          ).map((number) => (
+            <option key={number} value={number}>
+              {number} {number === 1 ? "adult" : "adults"}
+            </option>
+          ))}
         </select>
       </div>
 
-      <button
-        type="button"
-        className={`booking-submit ${canBook ? "primary-accent-btn" : "disabled-btn"}`}
-        disabled={!canBook}
-      >
-        Book now
-      </button>
-
-      <div className="booking-calendar" aria-label="Choose your dates">
-        <div className="calendar-heading">
-          <button
-            type="button"
-            className="calendar-nav"
-            aria-label="Previous month"
-            onClick={() => changeMonth(-1)}
-          >
-            ‹
-          </button>
-          <select
-            aria-label="Month"
-            value={visibleMonth.getMonth()}
-            onChange={(event) =>
-              setVisibleMonth(
-                new Date(
-                  visibleMonth.getFullYear(),
-                  Number(event.target.value),
-                  1,
-                ),
-              )
-            }
-          >
-            {MONTHS.map((month, index) => (
-              <option key={month} value={index}>
-                {month.slice(0, 3)}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Year"
-            value={visibleMonth.getFullYear()}
-            onChange={(event) =>
-              setVisibleMonth(
-                new Date(
-                  Number(event.target.value),
-                  visibleMonth.getMonth(),
-                  1,
-                ),
-              )
-            }
-          >
-            {Array.from(
-              { length: 5 },
-              (_, index) => new Date().getFullYear() + index - 1,
-            ).map((year) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
-          <button
-            type="button"
-            className="calendar-nav"
-            aria-label="Next month"
-            onClick={() => changeMonth(1)}
-          >
-            ›
-          </button>
-        </div>
-
-        <div className="calendar-grid" role="grid" aria-label="Calendar dates">
-          {WEEKDAYS.map((day) => (
-            <span className="calendar-weekday" key={day} role="columnheader">
-              {day}
-            </span>
-          ))}
-          {dates.map((date) => {
-            const value = toDateValue(date);
-            const isSelected = value === checkIn || value === checkOut;
-            const isInRange =
-              checkIn && checkOut && value > checkIn && value < checkOut;
-            const isOutsideMonth =
-              date.getMonth() !== visibleMonth.getMonth();
-            const isPast = date < today;
-
-            return (
-              <button
-                type="button"
-                key={value}
-                role="gridcell"
-                className={[
-                  "calendar-day",
-                  isOutsideMonth && "is-outside-month",
-                  isSelected && "is-selected",
-                  isInRange && "is-in-range",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                aria-pressed={isSelected}
-                aria-label={new Intl.DateTimeFormat("en", {
-                  dateStyle: "full",
-                }).format(date)}
-                disabled={isPast}
-                onClick={() => chooseDate(date)}
-              >
-                {date.getDate()}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <AvailabilityCalendar
+        bookings={bookings}
+        loading={loading}
+        error={error}
+        onRetry={retryBookings}
+        checkIn={checkIn}
+        checkOut={checkOut}
+        onDateSelect={handleClickDate}
+        onDateDoubleClick={handleDateDoubleClick}
+      />
 
       <p className="booking-summary">
         {nights > 0
-          ? `Selected: ${formatDate(checkIn)} – ${formatDate(checkOut)} · ${nights} ${
+          ? `Selected: ${formatDate(checkIn)} – ${formatDate(
+              checkOut,
+            )} · ${nights} ${
               nights === 1 ? "night" : "nights"
             }`
           : "Select check-in and check-out dates"}
       </p>
+
       {nights > 0 && (
         <div className="booking-total">
           <span>
-            ${venue.price} × {nights} {nights === 1 ? "night" : "nights"}
+            ${venue.price} × {nights}{" "}
+            {nights === 1 ? "night" : "nights"}
           </span>
+
           <strong>${total.toFixed(2)}</strong>
+
           <span className="booking-total__label">Total</span>
-          <strong className="booking-total__amount">${total.toFixed(2)}</strong>
+
+          <strong className="booking-total__amount">
+            ${total.toFixed(2)}
+          </strong>
+          <p className="booking-note">
+        Available for your dates. No charge yet.
+      </p>
         </div>
       )}
-      <p className="booking-note">Available for your dates. No charge yet.</p>
+
+      <button
+        type="button"
+        className={`booking-submit btn w-100 ${
+          canBook ? "primary-accent-btn" : "disabled-btn"
+        }`}
+        disabled={!canBook}
+      >
+        Book now
+      </button>
     </aside>
   );
 }
