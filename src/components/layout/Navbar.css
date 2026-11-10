@@ -1,0 +1,116 @@
+.navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.navbar-logo img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-links a {
+    font-family: var(--font-display);
+    color: var(--bs-body-color);
+    font-size: var(--fs-body-md);
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+  color: var(--bs-link-hover-color);
+}
+
+.navbar-links a.active {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.navbar-register-btn {
+  font-size: var(--fs-body-md);
+  font-weight: var(--fw-bold);
+  background-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.navbar-hamburger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.navbar-hamburger__bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar-hamburger__bar:nth-child(1) { top: 12px; }
+.navbar-hamburger__bar:nth-child(2) { top: 19px; }
+.navbar-hamburger__bar:nth-child(3) { top: 26px; }
+
+.is-open .navbar-hamburger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.is-open .navbar-hamburger__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.is-open .navbar-hamburger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 760px) {
+  .navbar-main {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .navbar-hamburger {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    padding: 0.75rem 0 1rem;
+    text-align: center;
+  }
+
+  .is-open .navbar-links {
+    display: flex;
+  }
+
+  .navbar-links li:last-child {
+    width: 100%;
+  }
+
+  .navbar-register-btn {
+    width: 100%;
+  }
+}

@@ -1,5 +1,7 @@
+
 body {
-  margin: 0;
+  max-width: 1200px;
+  margin: 0 auto;
   font-family: var(--font-body);
   font-weight: var(--font-weight-regular);
   font-size: var(--fs-body-md);
@@ -9,6 +11,7 @@ body {
 
 main {
   padding: 20px;
+  flex:1;
 }
 
 h1, h2, h3, h4, h5, h6 {
