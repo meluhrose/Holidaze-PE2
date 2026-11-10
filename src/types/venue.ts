@@ -1,3 +1,10 @@
+export interface Booking {
+    id: string
+    dateFrom: string;
+    dateTo: string;
+    guests: number;
+}
+
 export interface Venue {
     id: string;
     name: string;
@@ -22,6 +29,7 @@ export interface Venue {
         zipCode: string;
         continent: string;
     };
+    bookings?: Booking[];
 }
 
     export interface VenueResponse {
