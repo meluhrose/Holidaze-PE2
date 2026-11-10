@@ -1,49 +1,72 @@
 /* Buttons */
 
-.primary-btn {
-  background-color: var(--btn-primary-accent-bg);
-  color: var(--btn-primary-text);
-  border: none;
+.primary-btn,
+.primary-accent-btn,
+.secondary-btn,
+.disabled-btn,
+.delete-btn {
+  display: inline-block;
+  box-sizing: border-box;
   padding: 10px 20px;
-  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.primary-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.primary-btn:hover {
+  color: var(--btn-primary-text);
+  opacity: 0.9;
 }
 
 .primary-accent-btn {
   background-color: var(--btn-primary-accent-bg);
-  color: var(--btn-primary-text);
-  border: none;
-  padding: 10px 20px;
-  border-radius: var(--radius-lg);
-  cursor: pointer;
+  color: var(--color-text-light);
+}
+
+.primary-accent-btn:hover {
+  background-color: var(--color-background);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .secondary-btn {
-  background-color: var(--btn-background);
+  background-color: var(--btn-secondary-bg);
   color: var(--btn-secondary-text);
-  border: var(--btn-secondary-border) 1px solid;
-  padding: 10px 20px;
-  border-radius: var(--radius-lg);
-  cursor: pointer;
+  border-color: var(--btn-secondary-border);
+}
+
+.secondary-btn:hover {
+  background-color: var(--btn-secondary-bg-hover);
+  color: var(--btn-secondary-text);
 }
 
 .disabled-btn {
   background-color: var(--btn-disabled-bg);
   color: var(--btn-disabled-text);
-  border: var(--border) 1px solid;
-  margin: 0;
-  padding: 10px 20px;
-  border-radius: var(--radius-lg);
+  border-color: var(--border);
   cursor: not-allowed;
 }
 
 .delete-btn {
   background-color: var(--btn-delete-bg);
   color: var(--color-text-light);
-  border: none;
-  padding: 10px 20px;
-  border-radius: var(--radius-lg);
-  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: var(--color-text-light);
+  opacity: 0.9;
 }
 
 /* Venue list styles */
@@ -57,19 +80,3 @@
   word-wrap: break-word;
 }
 
-.venue-card {
-   width: 100%;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
-  box-sizing: border-box;
-}
-
-.venue-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-}

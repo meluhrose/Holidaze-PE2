@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import logo from "../../assets/images/Logo.jpg";
 import "./Navbar.css";
 
@@ -8,39 +8,54 @@ function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className={`navbar-main ${isOpen ? "is-open" : ""}`}>
-      <a href="/" className="navbar-logo" aria-label="Holidaze home">
-        <img src={logo} alt="Holidaze" />
-      </a>
+    <nav className={`navbar navbar-expand-md navbar-main ${isOpen ? "is-open" : ""}`}>
+      <div className="container-fluid flex-column flex-md-row">
+        <Link to="/" className="navbar-brand m-0" aria-label="Holidaze home">
+          <img src={logo} alt="Holidaze" />
+        </Link>
 
-      <button
-        type="button"
-        className="navbar-hamburger"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
-        aria-expanded={isOpen}
-        aria-controls="navbar-menu"
-        onClick={() => setIsOpen((open) => !open)}
-      >
-        <span className="navbar-hamburger__bar" />
-        <span className="navbar-hamburger__bar" />
-        <span className="navbar-hamburger__bar" />
-      </button>
+        <button
+          type="button"
+          className="navbar-toggler navbar-hamburger border-0 d-md-none"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="navbar-menu"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <span className="navbar-hamburger__bar" />
+          <span className="navbar-hamburger__bar" />
+          <span className="navbar-hamburger__bar" />
+        </button>
 
-      <ul id="navbar-menu" className="navbar-links">
-        <li><NavLink to="/" end onClick={closeMenu}>Home</NavLink></li>
-        <li><NavLink to="/venues" onClick={closeMenu}>Venues</NavLink></li>
-        <li><NavLink to="/about" onClick={closeMenu}>About</NavLink></li>
-        <li><NavLink to="/login" onClick={closeMenu}>Login</NavLink></li>
-        <li>
-          <button
-            type="button"
-            className="primary-btn navbar-register-btn"
-            onClick={() => window.location.href = "/register"}
-          >
-            Register
-          </button>
-        </li>
-      </ul>
+        <div
+          id="navbar-menu"
+          className={`collapse navbar-collapse w-100 justify-content-md-end ${isOpen ? "show" : ""}`}
+        >
+          <ul className="navbar-nav align-items-center gap-3 gap-md-4 py-3 py-md-0">
+            <li className="nav-item">
+              <NavLink to="/" end className="nav-link" onClick={closeMenu}>Home</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/venues" className="nav-link" onClick={closeMenu}>Venues</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/about" className="nav-link" onClick={closeMenu}>About</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/login" className="nav-link" onClick={closeMenu}>Login</NavLink>
+            </li>
+            <li className="nav-item w-100">
+              <Link
+                to="/register"
+                className="primary-btn navbar-register-btn d-block"
+                onClick={closeMenu}
+              >
+                Register
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
   );
 }
