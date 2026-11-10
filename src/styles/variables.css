@@ -64,6 +64,6 @@
   --bs-body-bg: var(--color-background);
   --bs-border-color: var(--color-border);
   --bs-border-radius: var(--radius-md);
-  --bs-link-color: var(--color-accent);
-  --bs-link-hover-color: var(--color-primary);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-accent);
 }
