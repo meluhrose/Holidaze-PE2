@@ -1,6 +1,5 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import CustomerNavigation from "../components/auth/CustomerNavigation";
 
 export default function CustomerDashboard() {
   const { isLoggedIn, user } = useAuth();
