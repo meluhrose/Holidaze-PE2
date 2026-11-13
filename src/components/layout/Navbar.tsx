@@ -2,10 +2,14 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import logo from "../../assets/images/Logo.jpg";
 import "./Navbar.css";
+import { useAuth } from "../../context/AuthContext.tsx";
+import LogoutButton from "../auth/LogoutButton.tsx";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = () => setIsOpen(false);
+
+  const { isLoggedIn } = useAuth();
 
   return (
     <nav className={`navbar navbar-expand-md navbar-main ${isOpen ? "is-open" : ""}`}>
@@ -41,18 +45,31 @@ function Navbar() {
             <li className="nav-item">
               <NavLink to="/about" className="nav-link" onClick={closeMenu}>About</NavLink>
             </li>
-            <li className="nav-item">
-              <NavLink to="/login" className="nav-link" onClick={closeMenu}>Login</NavLink>
-            </li>
-            <li className="nav-item w-100">
-              <Link
-                to="/register"
-                className="primary-btn navbar-register-btn d-block"
-                onClick={closeMenu}
-              >
-                Register
-              </Link>
-            </li>
+            {!isLoggedIn ? (
+              <>
+                <li className="nav-item">
+                  <NavLink to="/login" className="nav-link" onClick={closeMenu}>Login</NavLink>
+                </li>
+                <li className="nav-item w-100">
+                  <Link
+                    to="/register"
+                    className="primary-btn navbar-register-btn d-block"
+                    onClick={closeMenu}
+                  >
+                    Register
+                  </Link>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-item">
+                  <NavLink to="/dashboard" className="nav-link" onClick={closeMenu}>Dashboard</NavLink>
+                </li>
+                <li className="nav-item">
+                  <LogoutButton />
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </div>
