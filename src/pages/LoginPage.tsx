@@ -1,5 +1,7 @@
 import { LoginForm } from "../components/auth/LoginForm";
 import "../styles/auth.css";
+import { Link } from "react-router-dom";
+
 
 export default function LoginPage() {
   return (
@@ -10,7 +12,7 @@ export default function LoginPage() {
       Log in to your account to continue.
     </p>
     <LoginForm />
-    <p className="text-center">Don't have an account? <a href="/register">Register</a></p>
+    <p className="text-center">Don't have an account? <Link to="/register">Register</Link></p>
   </div>
 </div>
   );

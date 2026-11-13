@@ -8,14 +8,18 @@ import "./styles/utilities.css";
 import "./styles/variables.css";
 import Navbar from './components/layout/Navbar.tsx';
 import Footer from './components/layout/Footer.tsx';
+import { AuthProvider } from './context/AuthContext.tsx';
+
 import "./styles/media.css";
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Router>
-      <Navbar />
-      <App />
-      <Footer />
+      <AuthProvider>
+        <Navbar />
+        <App />
+        <Footer />
+      </AuthProvider>
     </Router>
   </StrictMode>,
 );
