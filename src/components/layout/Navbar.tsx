@@ -9,7 +9,7 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = () => setIsOpen(false);
 
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user } = useAuth();
 
   return (
     <nav className={`navbar navbar-expand-md navbar-main ${isOpen ? "is-open" : ""}`}>
@@ -63,7 +63,7 @@ function Navbar() {
             ) : (
               <>
                 <li className="nav-item">
-                  <NavLink to="/dashboard" className="nav-link" onClick={closeMenu}>Dashboard</NavLink>
+                  <NavLink to={user?.venueManager ? "/managerdashboard" : "/customerdashboard"} className="nav-link" onClick={closeMenu}>Dashboard</NavLink>
                 </li>
                 <li className="nav-item">
                   <LogoutButton />
