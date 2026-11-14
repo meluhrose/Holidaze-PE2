@@ -3,9 +3,10 @@ import { Routes, Route } from "react-router-dom";
 import VenueDetailsPage from "./pages/VenueDetailsPage";
 import HomePage from "./pages/HomePage";
 import About from "./pages/AboutPage";
-import Login from "./pages/LoginPage";
-import Register from "./pages/RegisterPage";
-import CustomerDashboard from "./pages/CustomerDashboard";
+import Login from "./pages/auth/LoginPage";
+import Register from "./pages/auth/RegisterPage";
+import CustomerDashboard from "./pages/customer/CustomerDashboard";
+import ManagerDashboard from "./pages/manager/ManagerDashboard";
 
 function App() {
   return (
@@ -16,8 +17,8 @@ function App() {
       <Route path="/about" element={<About />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<CustomerDashboard />} />
-      <Route path="/account" element={<CustomerDashboard />} />
+      <Route path="/customerdashboard" element={<CustomerDashboard />} />
+      <Route path="/managerdashboard" element={<ManagerDashboard />} />
     </Routes>
   );
 }

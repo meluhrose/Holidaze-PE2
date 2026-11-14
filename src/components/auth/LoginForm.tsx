@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { loginUser } from "../../api/auth";
 import { useAuth } from "../../context/AuthContext.tsx";
 
 export function LoginForm() {
@@ -15,27 +16,10 @@ export function LoginForm() {
     setError("");
     setIsLoading(true);
 
-    const mockEmail = "example@stud.noroff.no";
-    const mockPassword = "password123";
-
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      if (email !== mockEmail || password !== mockPassword) {
-        throw new Error("Invalid email or password");
-      }
-
-      const mockToken = "mock-access-token-" + Date.now();
-      const userData = {
-        name: "Mock User",
-        email: mockEmail,
-        avatar: "",
-        venueManager: false,
-      };
-
-      login(userData, mockToken);
-      console.log("User logged in successfully");
-      navigate("/dashboard");
+      const { accessToken, ...userData } = await loginUser({ email, password });
+      login(userData, accessToken);
+      navigate(userData.venueManager ? "/managerdashboard" : "/customerdashboard");
     } catch (error) {
       console.error(error);
       setError(error instanceof Error ? error.message : "An unexpected error occurred");

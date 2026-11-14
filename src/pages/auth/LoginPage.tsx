@@ -1,5 +1,5 @@
-import { LoginForm } from "../components/auth/LoginForm";
-import "../styles/auth.css";
+import { LoginForm } from "../../components/auth/LoginForm";
+import "../../styles/auth.css";
 import { Link } from "react-router-dom";
 
 

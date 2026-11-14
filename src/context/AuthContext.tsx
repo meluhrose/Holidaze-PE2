@@ -1,11 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-
-interface User {
-    name: string;
-    email: string;
-    avatar?: string;
-    venueManager?: boolean;
-}
+import type { User } from "../api/auth";
 
 interface AuthContextType {
     isLoggedIn: boolean;
@@ -24,8 +18,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Initialize from localStorage on mount
     useEffect(() => {
-        if (typeof window === "undefined") return;
-
         try {
             const storedToken = localStorage.getItem("accessToken");
             const storedName = localStorage.getItem("name");
@@ -34,31 +26,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const storedVenueManager = localStorage.getItem("venueManager");
 
             if (storedToken && storedEmail) {
-                setAccessToken(storedToken as string);
+                // eslint-disable-next-line react-hooks/set-state-in-effect
+                setAccessToken(storedToken);
+
                 setUser({
                     name: storedName || "",
                     email: storedEmail,
-                    avatar: storedAvatar || undefined,
+                    avatar: storedAvatar ? JSON.parse(storedAvatar) : undefined,
                     venueManager: storedVenueManager === "true",
                 });
                 setIsLoggedIn(true);
             }
         } catch (error) {
-            console.error("Error loading auth state from localStorage:", error);
+            console.error("Error restoring auth state from localStorage:", error);
         }
     }, []);
 
     const login = (userData: User, token: string) => {
         try {
-            if (typeof window !== "undefined") {
                 localStorage.setItem("accessToken", token);
                 localStorage.setItem("name", userData.name);
                 localStorage.setItem("email", userData.email);
-                localStorage.setItem("avatar", userData.avatar || "");
+                localStorage.setItem("avatar", JSON.stringify(userData.avatar || {}));
                 localStorage.setItem("venueManager", String(userData.venueManager || false));
                 localStorage.setItem("isLoggedIn", "true");
             }
-        } catch (error) {
+        catch (error) {
             console.error("Error saving auth state to localStorage:", error);
         }
         
@@ -69,15 +62,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const logout = () => {
         try {
-            if (typeof window !== "undefined") {
                 localStorage.removeItem("accessToken");
                 localStorage.removeItem("name");
                 localStorage.removeItem("email");
                 localStorage.removeItem("avatar");
                 localStorage.removeItem("venueManager");
-                localStorage.removeItem("isLoggedIn");
             }
-        } catch (error) {
+        catch (error) {
             console.error("Error clearing auth state from localStorage:", error);
         }
         
@@ -93,10 +84,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
     const context = useContext(authContext);
+    
     if (!context) {
         throw new Error("useAuth must be used within an AuthProvider");
     }
     return context;
 }
+    

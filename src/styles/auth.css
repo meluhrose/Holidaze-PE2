@@ -112,3 +112,18 @@
   font-size: var(--fs-body-sm);
   font-weight: var(--font-weight-regular);
 }
+
+.registration-toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1050;
+
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  max-width: calc(100vw - 3rem);
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
