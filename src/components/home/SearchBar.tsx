@@ -1,4 +1,11 @@
 
+import { useState } from "react";
+import { DateRange } from "react-date-range";
+import type { Range, RangeKeyDict } from "react-date-range";
+import { format } from "date-fns";
+import "react-date-range/dist/styles.css";
+import "react-date-range/dist/theme/default.css";
+
 const iconProps = {
   viewBox: "0 0 24 24",
   width: 18,
@@ -10,11 +17,71 @@ const iconProps = {
   strokeLinejoin: "round" as const,
 };
 
-export default function HomeSearch() {
+export interface SearchParams {
+  location: string;
+  checkIn: Date | null;
+  checkOut: Date | null;
+  guests: string;
+}
+
+interface SearchBarProps {
+  searchParams: SearchParams;
+  onSearchChange: (params: SearchParams) => void;
+  onSearch: () => void;
+  onClear?: () => void;
+}
+
+export default function HomeSearch({ searchParams, onSearchChange, onSearch, onClear }: SearchBarProps) {
+  const [showCalendar, setShowCalendar] = useState(false);
+
+  const handleClear = () => {
+    onSearchChange({
+      location: "",
+      checkIn: null,
+      checkOut: null,
+      guests: "",
+    });
+    if (onClear) {
+      onClear();
+    }
+  };
+
+  const handleDateRangeChange = (ranges: Range) => {
+    onSearchChange({
+      ...searchParams,
+      checkIn: ranges.startDate || null,
+      checkOut: ranges.endDate || null,
+    });
+  };
+
+  const handleChange = (field: Exclude<keyof SearchParams, "checkIn" | "checkOut">, value: string) => {
+    onSearchChange({
+      ...searchParams,
+      [field]: value,
+    });
+  };
+
+  const dateRange: Range = {
+    startDate: searchParams.checkIn || new Date(),
+    endDate: searchParams.checkOut || new Date(),
+    key: "selection",
+  };
+
+  const formatDateDisplay = () => {
+    if (!searchParams.checkIn || !searchParams.checkOut) {
+      return "Check in - Check out";
+    }
+    return `${format(searchParams.checkIn, "MMM dd")} - ${format(searchParams.checkOut, "MMM dd")}`;
+  };
+
   return (
     <form
       className="home-search"
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setShowCalendar(false);
+        onSearch();
+      }}
     >
       <div className="home-search__field">
         <span className="home-search__icon" aria-hidden="true">
@@ -28,13 +95,15 @@ export default function HomeSearch() {
           <span className="home-search__label">Where</span>
           <input
             id="home-where"
-            type="text"
-            placeholder="Explore destinations"
+            type="search"
+            placeholder="Search venues"
+            value={searchParams.location}
+            onChange={(e) => handleChange("location", e.target.value)}
           />
         </label>
       </div>
 
-      <div className="home-search__field">
+      <div className="home-search__field" style={{ position: "relative" }}>
         <span className="home-search__icon" aria-hidden="true">
           <svg {...iconProps}>
             <rect x="4" y="5" width="16" height="15" rx="2" />
@@ -42,14 +111,28 @@ export default function HomeSearch() {
           </svg>
         </span>
 
-        <label htmlFor="home-when">
+        <label htmlFor="home-dates">
           <span className="home-search__label">When</span>
           <input
-            id="home-when"
+            id="home-dates"
             type="text"
-            placeholder="Add your dates"
+            placeholder="Check in - Check out"
+            value={formatDateDisplay()}
+            readOnly
+            onClick={() => setShowCalendar(!showCalendar)}
+            style={{ cursor: "pointer" }}
           />
         </label>
+
+        {showCalendar && (
+          <div style={{ position: "absolute", top: "100%", left: 0, zIndex: 1000, marginTop: "8px" }}>
+            <DateRange
+              ranges={[dateRange]}
+              onChange={(item: RangeKeyDict) => handleDateRangeChange(item.selection)}
+              minDate={new Date()}
+            />
+          </div>
+        )}
       </div>
 
       <div className="home-search__field">
@@ -60,12 +143,15 @@ export default function HomeSearch() {
           </svg>
         </span>
 
-        <label htmlFor="home-who">
-          <span className="home-search__label">Who</span>
+        <label htmlFor="home-guests">
+          <span className="home-search__label">Guests</span>
           <input
-            id="home-who"
-            type="text"
-            placeholder="2 guests"
+            id="home-guests"
+            type="number"
+            min="1"
+            placeholder="Number of guests"
+            value={searchParams.guests}
+            onChange={(e) => handleChange("guests", e.target.value)}
           />
         </label>
       </div>
@@ -73,17 +159,25 @@ export default function HomeSearch() {
       <button
         type="submit"
         className="home-search__submit"
-        aria-label="Search"
-      >
+        aria-label="Search">
         <svg
           {...iconProps}
           width={20}
           height={20}
-          strokeWidth={2}
-        >
+          strokeWidth={2}>
+
           <circle cx="11" cy="11" r="6" />
           <path d="m20 20-4.2-4.2" />
         </svg>
+      </button>
+
+      <button
+        type="button"
+        className="home-search__submit"
+        aria-label="Clear search"
+        onClick={handleClear}
+        style={{ marginLeft: "8px", backgroundColor: "#ccc", color: "#333" }}>
+        ✕
       </button>
     </form>
   );
