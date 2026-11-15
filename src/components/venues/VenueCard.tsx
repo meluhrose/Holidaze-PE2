@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import "./VenueCard.css";
 
@@ -18,9 +18,10 @@ function formatLocation(venue: Venue) {
 
 export default function VenueCard({ venue }: VenueCardProps) {
   const image = venue.media?.[0];
+  const [searchParams] = useSearchParams();
 
   return (
-    <Link to={`/venues/${venue.id}`} className="venue-card card h-100">
+    <Link to={`/venues/${venue.id}?${searchParams.toString()?searchParams.toString():""}`} className="venue-card card h-100">
       <div className="venue-card__image position-relative">
         {image && (
           <img

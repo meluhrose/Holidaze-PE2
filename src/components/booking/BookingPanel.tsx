@@ -6,6 +6,9 @@ import "./BookingPanel.css";
 
 interface BookingPanelProps {
   venue: Venue;
+  initialCheckIn: string | null;
+  initialCheckOut: string | null;
+  initialGuests: string | null;
 }
 
 function parseDate(value: string) {
@@ -46,9 +49,13 @@ function formatDate(value: string) {
   }).format(parseDate(value));
 }
 
-function BookingPanel({ venue }: BookingPanelProps) {
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }: BookingPanelProps) {
+  // const initialCheckIn = searchParams.get("checkIn") || "";
+  // const initialCheckOut = searchParams.get("checkOut") || "";
+  // const initialGuests = searchParams.get("guests") || ""; 
+  const [checkIn, setCheckIn] = useState(initialCheckIn || "");
+  const [checkOut, setCheckOut] = useState(initialCheckOut || "");
+  const [guests, setGuests] = useState(initialGuests ? Math.min(Number(initialGuests), venue.maxGuests) : Math.min(2, venue.maxGuests));
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -82,9 +89,9 @@ function BookingPanel({ venue }: BookingPanelProps) {
     setAttempt((count) => count + 1);
   }
 
-  const [guests, setGuests] = useState(() =>
-    Math.min(2, venue.maxGuests),
-  );
+  // const [guests, setGuests] = useState(() =>
+  //   initialGuests ? Math.min(Number(initialGuests), venue.maxGuests) : Math.min(2, venue.maxGuests),
+  // );
 
   const nights =
     checkIn && checkOut

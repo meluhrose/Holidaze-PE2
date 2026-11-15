@@ -6,9 +6,12 @@ import "../venues/VenueDetail.css";
 
 interface VenueDetailsProps {
   venue: Venue;
+  initialCheckIn: string | null;
+  initialCheckOut: string | null;
+  initialGuests: string | null;
 }
 
-function VenueDetails({ venue }: VenueDetailsProps) {
+function VenueDetails({ venue, initialCheckIn, initialCheckOut, initialGuests }: VenueDetailsProps) {
   const [activeImage, setActiveImage] = useState(0);
   const images = venue.media ?? [];
   const selectedImage = images[activeImage] ?? images[0];
@@ -111,7 +114,11 @@ function VenueDetails({ venue }: VenueDetailsProps) {
         </div>
 
         <div className="col-12 col-md-4">
-          <BookingPanel venue={venue} />
+          <BookingPanel venue={venue} 
+            initialCheckIn={initialCheckIn}
+            initialCheckOut={initialCheckOut}
+            initialGuests={initialGuests}
+          />
         </div>
       </div>
     </main>
