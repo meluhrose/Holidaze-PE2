@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { UpdatedAvatarData, User } from "../api/auth";
+import type { UpdatedAvatarData, User } from "../types/auth";
 import { updateUserAvatar as updateUserAvatarAPI, getUserProfile } from "../api/auth";
 
 interface AuthContextType {
