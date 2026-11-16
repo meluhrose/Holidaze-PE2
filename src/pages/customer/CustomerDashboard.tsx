@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
 import "./customerdashboard.css";
 
 export default function CustomerDashboard() {
@@ -10,10 +11,12 @@ export default function CustomerDashboard() {
   }
 
   const initials = user.name
-    .split(" ")
+    .trim()
+    .split(/\s+/)
     .map((part) => part[0])
-    .join("")
+    .filter(Boolean)
     .slice(0, 2)
+    .join("")
     .toUpperCase();
 
   return (
@@ -31,17 +34,21 @@ export default function CustomerDashboard() {
             <div className="card border-0 shadow-sm mb-4 dashboard-card">
               <div className="card-body p-4">
                 <div className="mb-4">
-                  <div className="avatar-circle">
-                    {user.avatar?.url ? (
-                      <img 
-                        src={user.avatar.url} 
-                        alt={user.avatar.alt || `${user.name}'s avatar`} 
-                        className="avatar-image"
-                      />
-                    ) : (
-                      <span className="avatar-initials">{initials}</span>
-                    )}
-                  </div>
+      <div className="profile-avatar-wrapper">
+  {user.avatar?.url ? (
+    <img
+      src={user.avatar.url}
+      alt={user.avatar.alt || "Profile avatar"}
+      className="profile-avatar"
+    />
+  ) : (
+    <div className="profile-avatar-placeholder">
+      {initials}
+    </div>
+  )}
+
+  <AvatarUpdate />
+</div>
                   <h4 className="mb-1 fw-bold">{user.name}</h4>
                   <p className="text-muted small mb-1">{user.email}</p>
                   <p className="text-muted small">Member since 2023</p>
