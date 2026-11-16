@@ -13,3 +13,9 @@ export interface BookingResponse {
     created: string;
     updated: string;
 }
+
+export interface BookingDetails {
+    checkIn: string;
+    checkOut: string;
+    guests: number;
+}

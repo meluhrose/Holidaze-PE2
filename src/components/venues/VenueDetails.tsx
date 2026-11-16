@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LocationIcon from "../../assets/images/icons/location-icon.svg";
 import { Link } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import BookingPanel from "../booking/BookingPanel";
@@ -69,9 +70,7 @@ function VenueDetails({ venue, initialCheckIn, initialCheckOut, initialGuests }:
           <section className="venue-intro">
             <h1 className="venue-title">{venue.name}</h1>
             <p className="venue-location">
-              <span className="venue-location__pin" aria-hidden="true">
-                ●
-              </span>
+              <img className="location-icon" src={LocationIcon} alt="location icon" /> 
               {[venue.location?.city, venue.location?.country]
                 .filter(Boolean)
                 .join(", ") || "Location not provided"}

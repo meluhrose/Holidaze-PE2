@@ -37,8 +37,9 @@
   --color-text-light: #ffffff;
 
   /* Border colors */
-  --border: #6E675F;
-  --border-accent: #006b75;
+  --border: #6e675f;
+  --color-border: #dedbd0;
+  --border-accent: var(--color-accent);
 
   /* Button colors */
   --btn-primary-bg: var(--color-primary);

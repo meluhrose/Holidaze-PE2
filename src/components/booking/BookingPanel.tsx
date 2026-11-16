@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import { useVenueAvailability } from "../../hooks/useVenueAvailability";
 import { useCreateBooking } from "../../hooks/UseCreateBooking";
@@ -18,6 +19,7 @@ interface BookingPanelProps {
 }
 
 function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }: BookingPanelProps) {
+  const navigate = useNavigate();
   const [checkIn, setCheckIn] = useState(initialCheckIn || "");
   const [checkOut, setCheckOut] = useState(initialCheckOut || "");
   const [guests, setGuests] = useState(
@@ -69,7 +71,7 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
     guests >= 1 &&
     guests <= venue.maxGuests;
 
-  const { handleBooking, isSubmitting, bookingError, bookingSuccess } = useCreateBooking({
+  const { isSubmitting, bookingError, bookingSuccess } = useCreateBooking({
     venue,
     checkIn,
     checkOut,
@@ -140,6 +142,18 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
   }
 
   useEffect(() => () => cancelPendingClick(), []);
+
+  function handleContinueToBooking() {
+    if (!canBook) return;
+
+    navigate(`/booking/${venue.id}`, {
+      state: {
+        checkIn,
+        checkOut,
+        guests,
+      },
+    });
+  }
 
   return (
     <aside className="booking-panel" aria-label="Book this venue">
@@ -214,8 +228,8 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
       <button
         type="button"
         className={`booking-submit btn w-100 ${canBook ? "primary-accent-btn" : "disabled-btn"}`}
-        disabled={!canBook || isSubmitting}
-        onClick={handleBooking}>
+        onClick={handleContinueToBooking}
+        disabled={!canBook || isSubmitting}>
         {isSubmitting ? "Creating booking..." : "Book now"}
       </button>
 
