@@ -6,6 +6,7 @@ export interface Avatar {
     alt: string;
 }
 
+
 export interface UserVerificationRequirement {
     verified: boolean;
 }
@@ -39,6 +40,10 @@ export interface RegisterData {
     venueManager: boolean;
 }
 
+export interface UpdatedAvatarData {
+    avatar: Avatar;
+}
+
 function getErrorMessage(result: { errors?: unknown }, fallback: string): string {
     const messages = Array.isArray(result.errors)
         ? result.errors
@@ -54,7 +59,9 @@ export async function loginUser(
     const response = await fetch(`${API_BASE_URL}/auth/login?_holidaze=true`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY
+            
         },
         body: JSON.stringify({
             email: loginData.email.trim(),
@@ -87,7 +94,8 @@ export async function registerUser(
     const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY
         },
         body: JSON.stringify(registerData)
     });
@@ -99,6 +107,60 @@ export async function registerUser(
 
         throw new Error(getErrorMessage(result, `Failed to register (HTTP ${response.status})`));
     };
+
+    return result.data;
+}
+
+
+export async function updateUserAvatar(
+    name: string,
+    avatarData: UpdatedAvatarData,
+    accessToken: string
+): Promise<UpdatedAvatarData> {
+    const response = await fetch(
+        `${API_BASE_URL}/holidaze/profiles/${encodeURIComponent(name)}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+                "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+            },
+            body: JSON.stringify(avatarData),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            getErrorMessage(result, "Failed to update avatar")
+        );
+    }
+
+    return result.data;
+}
+
+
+export async function getUserProfile(
+    name: string,
+    accessToken: string,
+): Promise<User> {
+    const response = await fetch(
+        `${API_BASE_URL}/holidaze/profiles/${encodeURIComponent(name)}`,
+        {
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+            },
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch user profile");
+    }
+
+    const result = await response.json();
 
     return result.data;
 }

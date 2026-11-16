@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { User } from "../api/auth";
+import type { UpdatedAvatarData, User } from "../api/auth";
+import { updateUserAvatar as updateUserAvatarAPI, getUserProfile } from "../api/auth";
 
 interface AuthContextType {
     isLoggedIn: boolean;
     user: User | null;
     accessToken: string | null;
-    login: (userData: User, token: string) => void;
+    login: (userData: User, token: string) => Promise<void>;
+    updateUserAvatar: (avatarData: UpdatedAvatarData) => Promise<void>;
     logout: () => void;
 }
 
@@ -42,23 +44,69 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
-    const login = (userData: User, token: string) => {
-        try {
-                localStorage.setItem("accessToken", token);
-                localStorage.setItem("name", userData.name);
-                localStorage.setItem("email", userData.email);
-                localStorage.setItem("avatar", JSON.stringify(userData.avatar || {}));
-                localStorage.setItem("venueManager", String(userData.venueManager || false));
-                localStorage.setItem("isLoggedIn", "true");
-            }
-        catch (error) {
-            console.error("Error saving auth state to localStorage:", error);
-        }
-        
+    const login = async (userData: User, token: string) => {
+    try {
+        const latestProfile = await getUserProfile(
+            userData.name,
+            token
+        );
+
+        const updatedUser = {
+            ...userData,
+            ...latestProfile,
+        };
+
+        localStorage.setItem("accessToken", token);
+        localStorage.setItem("name", updatedUser.name);
+        localStorage.setItem("email", updatedUser.email);
+        localStorage.setItem(
+            "avatar",
+            JSON.stringify(updatedUser.avatar || {})
+        );
+        localStorage.setItem(
+            "venueManager",
+            String(updatedUser.venueManager || false)
+        );
+
         setAccessToken(token);
-        setUser(userData);
+        setUser(updatedUser);
         setIsLoggedIn(true);
+
+    } catch (error) {
+        console.error("Error restoring latest profile:", error);
+        throw error;
+    }
     };
+
+    const updateUserAvatar = async (avatarData: UpdatedAvatarData) => {
+    if (!user || !accessToken) {
+        throw new Error("User must be logged in to update avatar");
+    }
+
+    try {
+        const updatedAvatar = await updateUserAvatarAPI(
+            user.name,
+            avatarData,
+            accessToken
+        );
+
+        const updatedUser = {
+            ...user,
+            avatar: updatedAvatar.avatar,
+        };
+
+        setUser(updatedUser);
+
+        localStorage.setItem(
+            "avatar",
+            JSON.stringify(updatedAvatar.avatar)
+        );
+
+    } catch (error) {
+        console.error("Error updating avatar:", error);
+        throw error;
+    }
+};
 
     const logout = () => {
         try {
@@ -78,7 +126,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     return (
-        <authContext.Provider value={{ isLoggedIn, user, accessToken, login, logout }}>
+        <authContext.Provider value={{ isLoggedIn, user, accessToken, login, logout, updateUserAvatar }}>
             {children}
         </authContext.Provider>
     );
@@ -86,11 +134,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
-    const context = useContext(authContext);
-    
-    if (!context) {
-        throw new Error("useAuth must be used within an AuthProvider");
-    }
-    return context;
+  const context = useContext(authContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+
+  return context;
 }
     

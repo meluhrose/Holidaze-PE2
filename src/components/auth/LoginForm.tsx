@@ -19,7 +19,7 @@ export function LoginForm() {
     try {
       const { accessToken, ...userData } = await loginUser({ email, password });
       login(userData, accessToken);
-      navigate(userData.venueManager ? "/managerdashboard" : "/customerdashboard");
+      navigate(userData.venueManager ? "/managerdashboard" : "/customerdashboard", { replace: true });
     } catch (error) {
       console.error(error);
       setError(error instanceof Error ? error.message : "An unexpected error occurred");
