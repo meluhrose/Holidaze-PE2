@@ -10,6 +10,7 @@ import type { GuestDetails } from "../components/booking/GuestDetailsForm";
 import BookingProgress from "../components/booking/BookingProgress";
 import BookingStepOne from "../components/booking/BookingStepOne";
 import BookingStepTwo from "../components/booking/BookingStepTwo";
+import BookingConfirmation from "../components/booking/BookingConfirmation";
 
 import "./BookingPage.css";
 
@@ -99,13 +100,11 @@ export function BookingPage() {
 
         {/* Step 3: Booking confirmation */}
         {step === 3 && (
-          <section className="booking-page-card booking-card bg-white border rounded-3 p-3 p-md-4">
-            <h2>Booking confirmation</h2>
-            <p>
-              Your booking confirmation will appear here
-              after a successful reservation.
-            </p>
-          </section>
+          <BookingConfirmation
+            venue={venue}
+            stayDetails={currentStay}
+            guestDetails={guestDetails}
+          />
         )}
       </div>
     </main>
