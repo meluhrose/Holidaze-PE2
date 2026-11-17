@@ -1,57 +1,121 @@
 
 import type { Venue } from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
+import type { GuestDetails } from "./GuestDetailsForm";
 
 import StaySummaryCard from "./StaySummaryCard";
+import "../../pages/BookingPage.css"
 
 interface BookingStepTwoProps {
   venue: Venue;
   stayDetails: BookingDetails;
+  guestDetails: GuestDetails;
   onBack: () => void;
+  onConfirm: () => void;
 }
 
 export default function BookingStepTwo({
   venue,
   stayDetails,
+  guestDetails,
   onBack,
+  onConfirm,
 }: BookingStepTwoProps) {
+  const nights = Math.round(
+    (new Date(`${stayDetails.checkOut}T00:00:00`).getTime() -
+      new Date(`${stayDetails.checkIn}T00:00:00`).getTime()) /
+      86_400_000
+  );
+
+  const total = venue.price * nights;
+
   return (
-    <section className="booking-page-card mt-4">
-      <h2>Review & payment</h2>
+    <div className="row g-4 mt-2">
+      {/* Left column: Guest details */}
+      <div className="col-12 col-lg-6">
+        <div className="d-flex flex-column gap-4">
 
-      <p>
-        Review your booking details before confirming.
-      </p>
+          <section className="booking-card bg-white border rounded-4 p-4">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="booking-section-title mb-0">
+                Your details
+              </h2>
 
-      <StaySummaryCard
-        venue={venue}
-        checkIn={stayDetails.checkIn}
-        checkOut={stayDetails.checkOut}
-        guests={stayDetails.guests}
-      />
+              <button
+                type="button"
+                className="booking-edit-btn"
+                onClick={onBack}
+              >
+                Edit
+              </button>
+            </div>
 
-      <div className="booking-page-actions mt-4">
-        <button
-          type="button"
-          className="booking-back-btn"
-          onClick={onBack}
-        >
-          ← Back to details
-        </button>
+            <div className="row g-3">
+              {/* Contact information */}
+              <div className="col-12 col-md-6">
+                <p className="fw-semibold mb-1">
+                  {guestDetails.firstName} {guestDetails.lastName}
+                </p>
 
-        <button
-          type="button"
-          className="primary-accent-btn"
-          disabled
-        >
-          Confirm booking
-        </button>
+                <p className="small text-secondary mb-0">
+                  {guestDetails.email}
+                </p>
+
+                <p className="small text-secondary mb-0">
+                  {guestDetails.phone}
+                </p>
+              </div>
+
+              {/* Stay information */}
+              <div className="col-12 col-md-6">
+                <p className="fw-semibold mb-1">
+                  {venue.name}
+                </p>
+
+                <p className="small text-secondary mb-0">
+                  {stayDetails.checkIn} – {stayDetails.checkOut}
+                </p>
+
+                <p className="small text-secondary mb-0">
+                  {nights} {nights === 1 ? "night" : "nights"} ·{" "}
+                  {stayDetails.guests}{" "}
+                  {stayDetails.guests === 1 ? "guest" : "guests"}
+                </p>
+              </div>
+            </div>
+
+            <hr className="my-3" />
+
+            <p className="small text-secondary mb-0">
+              Special request:{" "}
+              {guestDetails.specialRequests.trim() || "None"}
+            </p>
+          </section>
+
+          {/* Confirmation action */}
+          <div className="px-3">
+            <button
+              type="button"
+              className="btn primary-accent-btn rounded-pill w-100 py-2"
+              onClick={onConfirm}
+              disabled
+            >
+              Confirm & pay ${total.toFixed(2)}
+            </button>
+          </div>
+
+        </div>
       </div>
 
-      <p className="text-muted small mt-3">
-        Booking submission will be connected to the API
-        in the next step.
-      </p>
-    </section>
+      {/* Right column: Stay summary */}
+      <div className="col-12 col-lg-6">
+        <StaySummaryCard
+          venue={venue}
+          checkIn={stayDetails.checkIn}
+          checkOut={stayDetails.checkOut}
+          guests={stayDetails.guests}
+        />
+      </div>
+    </div>
   );
 }

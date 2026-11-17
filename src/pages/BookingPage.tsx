@@ -91,7 +91,9 @@ export function BookingPage() {
           <BookingStepTwo
             venue={venue}
             stayDetails={currentStay}
+            guestDetails={guestDetails}
             onBack={() => setStep(1)}
+            onConfirm={() => setStep(3)}
           />
         )}
 
