@@ -3,6 +3,7 @@ import type { Venue } from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
 import type { GuestDetails } from "./GuestDetailsForm";
 
+
 import StaySummaryCard from "./StaySummaryCard";
 import "../../pages/BookingPage.css"
 
@@ -21,6 +22,7 @@ export default function BookingStepTwo({
   onBack,
   onConfirm,
 }: BookingStepTwoProps) {
+  
   const nights = Math.round(
     (new Date(`${stayDetails.checkOut}T00:00:00`).getTime() -
       new Date(`${stayDetails.checkIn}T00:00:00`).getTime()) /
@@ -115,7 +117,10 @@ export default function BookingStepTwo({
           checkOut={stayDetails.checkOut}
           guests={stayDetails.guests}
         />
+
       </div>
     </div>
+
+
   );
 }
