@@ -132,6 +132,24 @@
   border-radius: var(--radius-lg);
 }
 
+/* Booking step two */
+
+/* Edit button */
+
+.booking-edit-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.booking-edit-btn:hover {
+  text-decoration: underline;
+}
+
 /* Responsive layout */
 
 @media (max-width: 767px) {
