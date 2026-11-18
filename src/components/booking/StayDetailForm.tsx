@@ -1,5 +1,6 @@
-
 import type { ChangeEvent } from "react";
+import type { BookingValidationErrors } from "../../utils/bookingValidation";
+import { toInputValue } from "../../utils/bookingUtils";
 import "../../pages/BookingPage.css";
 
 interface StayDetailsFormProps {
@@ -10,6 +11,7 @@ interface StayDetailsFormProps {
   onCheckInChange: (value: string) => void;
   onCheckOutChange: (value: string) => void;
   onGuestsChange: (value: number) => void;
+  validationErrors: BookingValidationErrors;
 }
 
 export default function StayDetailsForm({
@@ -20,7 +22,10 @@ export default function StayDetailsForm({
   onCheckInChange,
   onCheckOutChange,
   onGuestsChange,
+  validationErrors,
 }: StayDetailsFormProps) {
+  const today = toInputValue(new Date());
+
   const handleGuestsChange = (
     event: ChangeEvent<HTMLSelectElement>
   ) => {
@@ -29,53 +34,95 @@ export default function StayDetailsForm({
 
   return (
     <section className="booking-card bg-white border rounded-4 p-4">
-        <h2 className="booking-section-title mb-3">
-            Your stay details
-            </h2>
+      <h2 className="booking-section-title mb-3">
+        Your stay details
+      </h2>
+
       <div className="row g-3 mt-1">
+        {/* Check-in */}
         <div className="col-12 col-md-6">
-          <label htmlFor="checkIn" className="booking-form-label">
+          <label htmlFor="checkIn" className="booking-form-label fw-semibold">
             Check-in
           </label>
+
           <input
             id="checkIn"
             type="date"
-            className="booking-form-input"
+            className={`booking-form-input form-control booking-input ${
+              validationErrors.checkIn ? "is-invalid" : ""
+            }`}
             value={checkIn}
+            min={today}
             onChange={(event) =>
               onCheckInChange(event.target.value)
             }
-            required
-          />
+            aria-invalid={Boolean(validationErrors.checkIn)}
+            aria-describedby={
+              validationErrors.checkIn ? "checkIn-error" : undefined
+            }
+            required/>
+
+          {validationErrors.checkIn && (
+            <div
+              id="checkIn-error"
+              className="invalid-feedback d-block"
+              role="alert">
+              {validationErrors.checkIn}
+            </div>
+          )}
         </div>
 
+        {/* Check-out */}
         <div className="col-12 col-md-6">
-          <label htmlFor="checkOut" className="booking-form-label">
+          <label htmlFor="checkOut" className="booking-form-label fw-semibold">
             Check-out
           </label>
+
           <input
             id="checkOut"
             type="date"
-            className="booking-form-input"
+            className={`booking-form-input form-control booking-input ${
+              validationErrors.checkOut ? "is-invalid" : ""
+            }`}
             value={checkOut}
-            min={checkIn}
+            min={checkIn > today ? checkIn : today}
             onChange={(event) =>
               onCheckOutChange(event.target.value)
             }
-            required
-          />
+            aria-invalid={Boolean(validationErrors.checkOut)}
+            aria-describedby={
+              validationErrors.checkOut ? "checkOut-error" : undefined
+            }
+            required/>
+
+          {validationErrors.checkOut && (
+            <div
+              id="checkOut-error"
+              className="invalid-feedback d-block"
+              role="alert"
+            >
+              {validationErrors.checkOut}
+            </div>
+          )}
         </div>
 
+        {/* Guests */}
         <div className="col-12 col-md-6">
-          <label htmlFor="guests" className="booking-form-label">
+          <label htmlFor="guests" className="booking-form-label fw-semibold">
             Guests
           </label>
+
           <select
             id="guests"
-            className="booking-form-input"
+            className={`booking-form-input form-select booking-input ${
+              validationErrors.guests ? "is-invalid" : ""
+            }`}
             value={guests}
             onChange={handleGuestsChange}
-          >
+            aria-invalid={Boolean(validationErrors.guests)}
+            aria-describedby={
+              validationErrors.guests ? "guests-error" : undefined
+            }>
             {Array.from(
               { length: maxGuests },
               (_, index) => index + 1
@@ -85,22 +132,40 @@ export default function StayDetailsForm({
               </option>
             ))}
           </select>
+
+          {validationErrors.guests && (
+            <div
+              id="guests-error"
+              className="invalid-feedback d-block"
+              role="alert"
+            >
+              {validationErrors.guests}
+            </div>
+          )}
         </div>
 
+        {/* Room type - currently unavailable */}
         <div className="col-12 col-md-6">
-          <label htmlFor="roomType" className="booking-form-label">
+          <label htmlFor="roomType" className="booking-form-label fw-semibold">
             Room type
           </label>
+
           <select
             id="roomType"
-            className="booking-form-input"
+            className="booking-form-input form-select booking-input"
             defaultValue=""
-            disabled
-          >
+            disabled>
             <option value="">Not available</option>
           </select>
         </div>
       </div>
+
+      {/* Availability validation */}
+      {validationErrors.availability && (
+        <div className="alert alert-danger mt-3 mb-0" role="alert">
+          {validationErrors.availability}
+        </div>
+      )}
     </section>
   );
 }

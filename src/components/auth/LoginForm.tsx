@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { loginUser } from "../../api/auth";
 import { useAuth } from "../../context/AuthContext.tsx";
 
@@ -9,7 +9,17 @@ export function LoginForm() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
+
+  const redirectState = location.state as {
+    from?: string;
+    bookingDetails?: {
+      checkIn: string;
+      checkOut: string;
+      guests: number;
+    };
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,7 +29,8 @@ export function LoginForm() {
     try {
       const { accessToken, ...userData } = await loginUser({ email, password });
       login(userData, accessToken);
-      navigate(userData.venueManager ? "/managerdashboard" : "/customerdashboard", { replace: true });
+      const from = redirectState?.from || (userData.venueManager ? "/managerdashboard" : "/customerdashboard");
+      navigate(from, { replace: true });
     } catch (error) {
       console.error(error);
       setError(error instanceof Error ? error.message : "An unexpected error occurred");

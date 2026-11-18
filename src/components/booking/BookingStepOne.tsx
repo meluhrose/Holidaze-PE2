@@ -1,10 +1,10 @@
 
 import { Link } from "react-router-dom";
-
 import type { Venue } from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
 import type { GuestDetails } from "./GuestDetailsForm";
-
+import type { BookingValidationErrors } from "../../utils/bookingValidation";
+import type { GuestValidationErrors } from "../../utils/guestValidation";
 import StayDetailsForm from "./StayDetailForm";
 import GuestDetailsForm from "./GuestDetailsForm";
 import StaySummaryCard from "./StaySummaryCard";
@@ -16,6 +16,8 @@ interface BookingStepOneProps {
   onStayChange: (details: BookingDetails) => void;
   onGuestChange: (details: GuestDetails) => void;
   onContinue: () => void;
+  validationErrors: BookingValidationErrors;
+  guestValidationErrors: GuestValidationErrors;
 }
 
 export default function BookingStepOne({
@@ -25,10 +27,11 @@ export default function BookingStepOne({
   onStayChange,
   onGuestChange,
   onContinue,
+  validationErrors,
+  guestValidationErrors,
 }: BookingStepOneProps) {
   return (
     <div className="row g-4 mt-2">
-
       {/* Left column: Forms */}
       <div className="col-12 col-lg-6 order-2 order-lg-1">
         <div className="d-flex flex-column gap-3">
@@ -46,11 +49,13 @@ export default function BookingStepOne({
             onGuestsChange={(value) =>
               onStayChange({ ...stayDetails, guests: value })
             }
+            validationErrors={validationErrors}
           />
 
           <GuestDetailsForm
             details={guestDetails}
             onChange={onGuestChange}
+            validationErrors={guestValidationErrors}
           />
 
           {/* Navigation buttons */}

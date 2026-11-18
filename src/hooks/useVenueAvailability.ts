@@ -10,25 +10,33 @@ export function useVenueAvailability(venueId: string) {
 
   useEffect(() => {
     let active = true;
+    
+    if (!venueId) return;
 
     getVenueBookings(venueId)
       .then((data) => {
+        
         if (!active) return;
+
         setBookings(data);
         setError(null);
       })
       .catch(() => {
-        if (active) setError("Could not load availability.");
+        if (!active) return;
+
+        setError("Could not load availability.");
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       });
 
     return () => {
       active = false;
     };
   }, [venueId, attempt]);
-
+  
   function retryBookings() {
     setLoading(true);
     setError(null);
