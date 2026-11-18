@@ -14,9 +14,12 @@ interface AuthContextType {
 const authContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-    const [user, setUser] = useState<User | null>(null);
-    const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+
+  // Determine authentication status from user and token
+  const isLoggedIn = Boolean(user && accessToken);
+
 
     // Initialize from localStorage on mount
     useEffect(() => {
@@ -37,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                     avatar: storedAvatar ? JSON.parse(storedAvatar) : undefined,
                     venueManager: storedVenueManager === "true",
                 });
-                setIsLoggedIn(true);
+                // setIsLoggedIn(true);
             }
         } catch (error) {
             console.error("Error restoring auth state from localStorage:", error);
@@ -70,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         setAccessToken(token);
         setUser(updatedUser);
-        setIsLoggedIn(true);
+        // setIsLoggedIn(true);
 
     } catch (error) {
         console.error("Error restoring latest profile:", error);
@@ -122,7 +125,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         
         setAccessToken(null);
         setUser(null);
-        setIsLoggedIn(false);
+        // setIsLoggedIn(false);
     };
 
     return (

@@ -35,6 +35,8 @@
   --color-text: #423e37;
   --color-text-muted: #6E675F;
   --color-text-light: #ffffff;
+  --color-text-error: #B2675E;
+  --color-text-success: #4CAF50;
 
   /* Border colors */
   --border: #6e675f;
@@ -72,4 +74,6 @@
   --bs-border-radius: var(--radius-md);
   --bs-link-color: var(--color-primary);
   --bs-link-hover-color: var(--color-accent);
+  --bs-form-invalid-color: var(--color-text-error);
+  --bs-form-invalid-border-color: var(--color-text-error);
 }

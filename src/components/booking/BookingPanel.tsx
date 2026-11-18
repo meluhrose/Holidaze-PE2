@@ -1,9 +1,8 @@
 import { useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { Venue } from "../../types/venue";
+import { useAuth } from "../../context/AuthContext";
 import { useVenueAvailability } from "../../hooks/useVenueAvailability";
-import { useCreateBooking } from "../../hooks/UseCreateBooking";
 import { parseDate, toInputValue, isNightBooked, stayIsFree } from "../../utils/bookingUtils";
 import AvailabilityCalendar from "../booking/AvailabilityCalendar";
 import BookingSummary from "./BookingSummary";
@@ -19,13 +18,15 @@ interface BookingPanelProps {
 }
 
 function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }: BookingPanelProps) {
+  const { isLoggedIn } = useAuth();
+  const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
   const [checkIn, setCheckIn] = useState(initialCheckIn || "");
   const [checkOut, setCheckOut] = useState(initialCheckOut || "");
   const [guests, setGuests] = useState(
     initialGuests ? Math.min(Number(initialGuests), venue.maxGuests) : Math.min(2, venue.maxGuests)
   );
-  const { bookings, setBookings, loading, error, retryBookings } = useVenueAvailability(venue.id);
+  const { bookings, loading, error, retryBookings } = useVenueAvailability(venue.id);
 
   const nights =
     checkIn && checkOut
@@ -69,22 +70,7 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
     !error &&
     Number.isInteger(guests) &&
     guests >= 1 &&
-    guests <= venue.maxGuests;
-
-  const { isSubmitting, bookingError, bookingSuccess } = useCreateBooking({
-    venue,
-    checkIn,
-    checkOut,
-    guests,
-    nights,
-    dateError,
-    loading,
-    error,
-    setBookings,
-    setCheckIn,
-    setCheckOut,
-    retryBookings,
-  });
+    guests <= venue.maxGuests;;
 
   function handleCheckInChange(value: string) {
     setCheckIn(value);
@@ -120,6 +106,14 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
       clickTimer.current = null;
     }
   }
+  useEffect(() => {
+    return () => {
+      if (clickTimer.current !== null) {
+        clearTimeout(clickTimer.current);
+      }
+    };
+  }, []);
+  
 
   function handleClickDate(value: string) {
     cancelPendingClick();
@@ -129,31 +123,27 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
     }, DOUBLE_CLICK_DELAY);
   }
 
-  function handleDateDoubleClick(value: string) {
-    cancelPendingClick();
-
-    if (value === checkIn || value === checkOut) {
-      setCheckIn("");
-      setCheckOut("");
-      return;
-    }
-
-    handleDateSelect(value);
+  
+function handleContinueToBooking() {
+  // Check authentication first
+  if (!isLoggedIn) {
+    setLoginError("Only logged-in users can book a venue.");
+    return;
   }
 
-  useEffect(() => () => cancelPendingClick(), []);
+  // Check booking details
+  if (!canBook) return;
 
-  function handleContinueToBooking() {
-    if (!canBook) return;
+  setLoginError("");
 
-    navigate(`/booking/${venue.id}`, {
-      state: {
-        checkIn,
-        checkOut,
-        guests,
-      },
-    });
-  }
+  navigate(`/booking/${venue.id}`, {
+    state: {
+      checkIn,
+      checkOut,
+      guests,
+    },
+  });
+}
 
   return (
     <aside className="booking-panel" aria-label="Book this venue">
@@ -220,36 +210,42 @@ function BookingPanel({ venue, initialCheckIn, initialCheckOut, initialGuests }:
         checkIn={checkIn}
         checkOut={checkOut}
         onDateSelect={handleClickDate}
-        onDateDoubleClick={handleDateDoubleClick}
+        onDateDoubleClick={handleDateSelect}
       />
 
       <BookingSummary checkIn={checkIn} checkOut={checkOut} nights={nights} price={venue.price} />
 
-      <button
-        type="button"
-        className={`booking-submit btn w-100 ${canBook ? "primary-accent-btn" : "disabled-btn"}`}
-        onClick={handleContinueToBooking}
-        disabled={!canBook || isSubmitting}>
-        {isSubmitting ? "Creating booking..." : "Book now"}
-      </button>
+<button
+  type="button"
+  className={`booking-submit btn w-100 ${
+          canBook || !isLoggedIn ? "primary-accent-btn" : "disabled-btn"
+  }`}
+  onClick={handleContinueToBooking}
+        disabled={isLoggedIn && !canBook}
+>
+  Book now
+</button>
 
-      {bookingError && (
-        <p className="booking-error mt-3" role="alert">
-          {bookingError}
-          {bookingError === "Please log in to make a booking." && (
-            <>
-              {" "}
-              <Link to="/login">Log in here</Link>
-            </>
-          )}
-        </p>
-      )}
-
-      {bookingSuccess && <p className="booking-success mt-3" role="status">
-        {bookingSuccess}
-      </p>}
-    </aside>
-  );
+{loginError && (
+  <p className="booking-error mt-3" role="alert">
+    {loginError}{" "}
+    <Link
+      to="/login"
+      state={{
+        from: `/booking/${venue.id}`,
+        bookingDetails: {
+          checkIn,
+          checkOut,
+          guests,
+        },
+      }}
+    >
+      Click here to log in.
+    </Link>
+  </p>
+)}
+</aside>
+);
 }
 
 export default BookingPanel;
