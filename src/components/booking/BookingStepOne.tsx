@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import type { Venue } from "../../types/venue";
+import type { Venue, Booking } from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
 import type { GuestDetails } from "./GuestDetailsForm";
 import type { BookingValidationErrors } from "../../utils/bookingValidation";
@@ -13,6 +13,10 @@ interface BookingStepOneProps {
   venue: Venue;
   stayDetails: BookingDetails;
   guestDetails: GuestDetails;
+  bookings: Booking[];
+  availabilityLoading: boolean;
+  availabilityError: string | null;
+  onRetryAvailability: () => void;
   onStayChange: (details: BookingDetails) => void;
   onGuestChange: (details: GuestDetails) => void;
   onContinue: () => void;
@@ -24,6 +28,10 @@ export default function BookingStepOne({
   venue,
   stayDetails,
   guestDetails,
+  bookings,
+  availabilityLoading,
+  availabilityError,
+  onRetryAvailability,
   onStayChange,
   onGuestChange,
   onContinue,
@@ -40,6 +48,10 @@ export default function BookingStepOne({
             checkOut={stayDetails.checkOut}
             guests={stayDetails.guests}
             maxGuests={venue.maxGuests}
+            bookings={bookings}
+            availabilityLoading={availabilityLoading}
+            availabilityError={availabilityError}
+            onRetryAvailability={onRetryAvailability}
             onCheckInChange={(value) =>
               onStayChange({ ...stayDetails, checkIn: value })
             }
