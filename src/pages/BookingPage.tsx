@@ -41,6 +41,8 @@ export function BookingPage() {
   // Current booking step
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
+  const [isSubmitting] = useState(false);
+
   // Original booking details from BookingPanel
   const bookingDetails = location.state as BookingDetails | null;
 
@@ -181,6 +183,10 @@ const handleContinue = () => {
             venue={venue}
             stayDetails={currentStay}
             guestDetails={guestDetails}
+            bookings={bookings}
+            availabilityLoading={availabilityLoading}
+            availabilityError={availabilityError}
+            onRetryAvailability={retryBookings}
             onStayChange={handleStayChange}
             onGuestChange={handleGuestChange}
             onContinue={handleContinue}
@@ -190,13 +196,19 @@ const handleContinue = () => {
         )}
 
         {/* Step 2: Review and payment */}
-        {step === 2 && (
+        {step === 2 && currentStay && (
           <BookingStepTwo
             venue={venue}
             stayDetails={currentStay}
             guestDetails={guestDetails}
+            bookings={bookings}
+            availabilityLoading={availabilityLoading}
+            availabilityError={availabilityError}
+            onRetryAvailability={retryBookings}
             onBack={() => setStep(1)}
             onConfirm={() => setStep(3)}
+            canConfirm={true}
+            isSubmitting={isSubmitting}
           />
         )}
 

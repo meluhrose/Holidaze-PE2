@@ -1,26 +1,38 @@
 
-import type { Venue } from "../../types/venue";
+import type { Venue, Booking } from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
 import type { GuestDetails } from "./GuestDetailsForm";
 
-
 import StaySummaryCard from "./StaySummaryCard";
+import AvailabilityCalendar from "./AvailabilityCalendar";
 import "../../pages/BookingPage.css"
 
 interface BookingStepTwoProps {
   venue: Venue;
   stayDetails: BookingDetails;
   guestDetails: GuestDetails;
+  bookings: Booking[];
+  availabilityLoading: boolean;
+  availabilityError: string | null;
+  onRetryAvailability: () => void;
   onBack: () => void;
   onConfirm: () => void;
+  canConfirm: boolean;
+  isSubmitting: boolean;
 }
 
 export default function BookingStepTwo({
   venue,
   stayDetails,
   guestDetails,
+  bookings,
+  availabilityLoading,
+  availabilityError,
+  onRetryAvailability,
   onBack,
   onConfirm,
+  canConfirm,
+  isSubmitting,
 }: BookingStepTwoProps) {
   
   const nights = Math.round(
@@ -95,32 +107,50 @@ export default function BookingStepTwo({
           </section>
 
           {/* Confirmation action */}
+          
           <div className="px-3">
             <button
-              type="button"
-              className="btn primary-accent-btn rounded-pill w-100 py-2"
-              onClick={onConfirm}
-              disabled
-            >
-              Confirm & pay ${total.toFixed(2)}
-            </button>
-          </div>
+            type="button"
+            className="btn primary-accent-btn rounded-pill w-100 py-2"
+            onClick={() => void onConfirm()}
+            disabled={!canConfirm || isSubmitting}>
+              {isSubmitting ? "Confirming..." : `Confirm & pay $${total.toFixed(2)}`}
+              </button>
+            </div>
 
         </div>
       </div>
 
-      {/* Right column: Stay summary */}
+      {/* Right column: Calendar and stay summary */}
       <div className="col-12 col-lg-6">
-        <StaySummaryCard
-          venue={venue}
-          checkIn={stayDetails.checkIn}
-          checkOut={stayDetails.checkOut}
-          guests={stayDetails.guests}
-        />
+        <div className="d-flex flex-column gap-4">
+          <section className="booking-card bg-white border rounded-4 p-4">
+            <h2 className="booking-section-title mb-3">
+              Your booking dates
+            </h2>
+            <p className="small text-secondary mb-3">
+              Booked dates are highlighted below. You can edit your dates by clicking the Edit button above.
+            </p>
+            <AvailabilityCalendar
+              bookings={bookings}
+              loading={availabilityLoading}
+              error={availabilityError}
+              onRetry={onRetryAvailability}
+              checkIn={stayDetails.checkIn}
+              checkOut={stayDetails.checkOut}
+              onDateSelect={() => {}}
+              onDateDoubleClick={() => {}}
+            />
+          </section>
 
+          <StaySummaryCard
+            venue={venue}
+            checkIn={stayDetails.checkIn}
+            checkOut={stayDetails.checkOut}
+            guests={stayDetails.guests}
+          />
+        </div>
       </div>
     </div>
-
-
   );
 }
