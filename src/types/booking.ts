@@ -1,6 +1,26 @@
 import type { Booking, Venue } from "./venue";
 import type { BookingValidationErrors } from "../utils/bookingValidation";
-import type {  GuestValidationErrors } from "../utils/guestValidation";
+import type { GuestValidationErrors } from "../utils/guestValidation";
+
+// Customer Booking
+export interface CustomerBooking {
+  id: string;
+  dateFrom: string;
+  dateTo: string;
+  guests: number;
+  created?: string;
+  updated?: string;
+  venue?: Venue;
+}
+
+// Response structure for customer bookings API
+export interface CustomerBookingResponse {
+  data: CustomerBooking[];
+  meta?: {
+    isLastPage: boolean;
+    nextPage: number | null;
+  };
+}
 
 // Props for the booking panel component
 export interface BookingPanelProps {

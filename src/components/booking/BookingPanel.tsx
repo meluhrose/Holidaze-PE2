@@ -70,9 +70,7 @@ export default function BookingPanel({
 
       <div className="row g-2">
         <div className="col-6">
-          <label
-            className="booking-label form-label"
-            htmlFor="check-in">
+          <label className="booking-label form-label" htmlFor="check-in">
             Check-in
           </label>
 
@@ -82,15 +80,12 @@ export default function BookingPanel({
             type="date"
             min={todayValue}
             value={checkIn}
-            onChange={(event) =>
-              handleCheckInChange(event.target.value)
-            }/>
+            onChange={(event) => handleCheckInChange(event.target.value)}
+          />
         </div>
 
         <div className="col-6">
-          <label
-            className="booking-label form-label"
-            htmlFor="check-out">
+          <label className="booking-label form-label" htmlFor="check-out">
             Check-out
           </label>
 
@@ -100,9 +95,7 @@ export default function BookingPanel({
             type="date"
             min={checkIn || todayValue}
             value={checkOut}
-            onChange={(event) =>
-              handleDateSelect(event.target.value)
-            }
+            onChange={(event) => handleDateSelect(event.target.value)}
           />
         </div>
       </div>
@@ -114,9 +107,7 @@ export default function BookingPanel({
       )}
 
       <div className="booking-field mt-3">
-        <label
-          className="booking-label form-label"
-          htmlFor="guests">
+        <label className="booking-label form-label" htmlFor="guests">
           Guests
         </label>
 
@@ -124,17 +115,15 @@ export default function BookingPanel({
           id="guests"
           className="booking-input form-select"
           value={guests}
-          onChange={(event) =>
-            setGuests(Number(event.target.value))
-          }>
-          {Array.from(
-            { length: venue.maxGuests },
-            (_, index) => index + 1
-          ).map((number) => (
-            <option key={number} value={number}>
-              {number} {number === 1 ? "adult" : "adults"}
-            </option>
-          ))}
+          onChange={(event) => setGuests(Number(event.target.value))}
+        >
+          {Array.from({ length: venue.maxGuests }, (_, index) => index + 1).map(
+            (number) => (
+              <option key={number} value={number}>
+                {number} {number === 1 ? "adult" : "adults"}
+              </option>
+            ),
+          )}
         </select>
       </div>
 
@@ -159,12 +148,11 @@ export default function BookingPanel({
       <button
         type="button"
         className={`booking-submit btn w-100 ${
-          canBook || !isLoggedIn
-            ? "primary-accent-btn"
-            : "disabled-btn"
+          canBook || !isLoggedIn ? "primary-accent-btn" : "disabled-btn"
         }`}
         onClick={handleContinueToBooking}
-        disabled={isLoggedIn && !canBook}>
+        disabled={isLoggedIn && !canBook}
+      >
         Book now
       </button>
 

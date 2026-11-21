@@ -14,8 +14,9 @@ const defaultSearchParams: SearchParams = {
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useState<SearchParams>(defaultSearchParams);
-  
+  const [searchParams, setSearchParams] =
+    useState<SearchParams>(defaultSearchParams);
+
   const handleSearch = () => {
     // Build query string from search params
     const queryParams = new URLSearchParams();
@@ -23,15 +24,21 @@ export default function HomePage() {
       queryParams.append("location", searchParams.location);
     }
     if (searchParams.checkIn) {
-      queryParams.append("checkIn", searchParams.checkIn.toISOString().split('T')[0]);
+      queryParams.append(
+        "checkIn",
+        searchParams.checkIn.toISOString().split("T")[0],
+      );
     }
     if (searchParams.checkOut) {
-      queryParams.append("checkOut", searchParams.checkOut.toISOString().split('T')[0]);
+      queryParams.append(
+        "checkOut",
+        searchParams.checkOut.toISOString().split("T")[0],
+      );
     }
     if (searchParams.guests) {
       queryParams.append("guests", searchParams.guests);
     }
-    
+
     // Navigate to venues page with search params
     navigate(`/venues?${queryParams.toString()}`);
   };
@@ -46,12 +53,11 @@ export default function HomePage() {
         <h1>Your next adventure awaits</h1>
 
         <p>
-          Find your next destination and discover
-          places you'll never forget.
+          Find your next destination and discover places you'll never forget.
         </p>
 
-        <HomeSearch 
-          searchParams={searchParams} 
+        <HomeSearch
+          searchParams={searchParams}
           onSearchChange={setSearchParams}
           onSearch={handleSearch}
           onClear={handleClear}

@@ -28,9 +28,7 @@ export default function BookingSummary({
 
           <span className="booking-total__label">Total</span>
 
-          <strong className="booking-total__amount">
-            ${total.toFixed(2)}
-          </strong>
+          <strong className="booking-total__amount">${total.toFixed(2)}</strong>
 
           <p className="booking-note">
             Available for your dates. No charge yet.

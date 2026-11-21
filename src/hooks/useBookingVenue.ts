@@ -26,7 +26,7 @@ export function useBookingVenue(venueId?: string) {
           setError(
             err instanceof Error
               ? err.message
-              : "Could not load venue details."
+              : "Could not load venue details.",
           );
         }
       })

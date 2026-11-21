@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap");
 
 /* Root variables*/
 
 :root {
   /* Fonts */
-  --font-body: 'Momo Trust Sans', sans-serif;
-  --font-display: 'Momo Trust Display', sans-serif;
+  --font-body: "Momo Trust Sans", sans-serif;
+  --font-display: "Momo Trust Display", sans-serif;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -25,7 +25,7 @@
   /* Brand colors */
   --color-primary: #423e37;
   --color-accent: #006b75;
-  --color-accent-secondary: #B2675E;
+  --color-accent-secondary: #b2675e;
 
   /* Background colors */
   --color-background: #edebd7;
@@ -33,10 +33,10 @@
 
   /* Text colors */
   --color-text: #423e37;
-  --color-text-muted: #6E675F;
+  --color-text-muted: #6e675f;
   --color-text-light: #ffffff;
-  --color-text-error: #B2675E;
-  --color-text-success: #4CAF50;
+  --color-text-error: #b2675e;
+  --color-text-success: #4caf50;
 
   /* Border colors */
   --border: #6e675f;
@@ -56,7 +56,7 @@
   --btn-secondary-border: var(--color-text);
   --btn-delete-bg: var(--color-accent-secondary);
 
- /* Radius */
+  /* Radius */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 25px;
@@ -66,7 +66,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.404);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.404);
 
-    /* Bootstrap integration */
+  /* Bootstrap integration */
   --bs-body-font-family: var(--font-body);
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-background);

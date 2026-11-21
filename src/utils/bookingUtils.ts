@@ -23,19 +23,17 @@ export function formatDate(value: string) {
 export function isNightBooked(value: string, bookings: Booking[]) {
   return bookings.some(
     ({ dateFrom, dateTo }) =>
-      dateFrom.slice(0, 10) <= value &&
-      value < dateTo.slice(0, 10)
+      dateFrom.slice(0, 10) <= value && value < dateTo.slice(0, 10),
   );
 }
 
 export function stayIsFree(
   checkIn: string,
   checkOut: string,
-  bookings: Booking[]
+  bookings: Booking[],
 ) {
   return !bookings.some(
     ({ dateFrom, dateTo }) =>
-      dateFrom.slice(0, 10) < checkOut &&
-      dateTo.slice(0, 10) > checkIn
+      dateFrom.slice(0, 10) < checkOut && dateTo.slice(0, 10) > checkIn,
   );
 }

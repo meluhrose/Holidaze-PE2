@@ -2,20 +2,11 @@ interface BookingProgressProps {
   currentStep: 1 | 2 | 3;
 }
 
-const steps = [
-  "Guest & stay details",
-  "Review & payment",
-  "Confirmation",
-];
+const steps = ["Guest & stay details", "Review & payment", "Confirmation"];
 
-export default function BookingProgress({
-  currentStep,
-}: BookingProgressProps) {
+export default function BookingProgress({ currentStep }: BookingProgressProps) {
   return (
-    <nav
-      className="booking-progress"
-      aria-label="Booking progress"
-    >
+    <nav className="booking-progress" aria-label="Booking progress">
       {steps.map((label, index) => {
         const stepNumber = index + 1;
         const isActive = currentStep === stepNumber;
@@ -33,9 +24,7 @@ export default function BookingProgress({
               {isCompleted ? "✓" : stepNumber}
             </span>
 
-            <span className="booking-progress-label">
-              {label}
-            </span>
+            <span className="booking-progress-label">{label}</span>
           </div>
         );
       })}

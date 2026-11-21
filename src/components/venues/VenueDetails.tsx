@@ -12,7 +12,12 @@ interface VenueDetailsProps {
   initialGuests: string | null;
 }
 
-function VenueDetails({ venue, initialCheckIn, initialCheckOut, initialGuests }: VenueDetailsProps) {
+function VenueDetails({
+  venue,
+  initialCheckIn,
+  initialCheckOut,
+  initialGuests,
+}: VenueDetailsProps) {
   const [activeImage, setActiveImage] = useState(0);
   const images = venue.media ?? [];
   const selectedImage = images[activeImage] ?? images[0];
@@ -70,7 +75,11 @@ function VenueDetails({ venue, initialCheckIn, initialCheckOut, initialGuests }:
           <section className="venue-intro">
             <h1 className="venue-title">{venue.name}</h1>
             <p className="venue-location">
-              <img className="location-icon" src={LocationIcon} alt="location icon" /> 
+              <img
+                className="location-icon"
+                src={LocationIcon}
+                alt="location icon"
+              />
               {[venue.location?.city, venue.location?.country]
                 .filter(Boolean)
                 .join(", ") || "Location not provided"}
@@ -113,7 +122,8 @@ function VenueDetails({ venue, initialCheckIn, initialCheckOut, initialGuests }:
         </div>
 
         <div className="col-12 col-md-4">
-          <BookingPanel venue={venue} 
+          <BookingPanel
+            venue={venue}
             initialCheckIn={initialCheckIn}
             initialCheckOut={initialCheckOut}
             initialGuests={initialGuests}

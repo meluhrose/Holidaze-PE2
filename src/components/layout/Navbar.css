@@ -53,12 +53,20 @@
   right: 8px;
   height: 2px;
   background: var(--color-text);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.navbar-hamburger__bar:nth-child(1) { top: 12px; }
-.navbar-hamburger__bar:nth-child(2) { top: 19px; }
-.navbar-hamburger__bar:nth-child(3) { top: 26px; }
+.navbar-hamburger__bar:nth-child(1) {
+  top: 12px;
+}
+.navbar-hamburger__bar:nth-child(2) {
+  top: 19px;
+}
+.navbar-hamburger__bar:nth-child(3) {
+  top: 26px;
+}
 
 .is-open .navbar-hamburger__bar:nth-child(1) {
   transform: translateY(7px) rotate(45deg);

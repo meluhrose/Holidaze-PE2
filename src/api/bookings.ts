@@ -1,12 +1,71 @@
-import type { CreateBookingData, BookingResponse } from "../types/booking";
+import type {
+  CreateBookingData,
+  BookingResponse,
+  CustomerBooking,
+  CustomerBookingResponse,
+} from "../types/booking";
 
 const API_BASE_URL = "https://v2.api.noroff.dev";
+
+export async function getCustomerBookings(
+  name: string,
+  accessToken: string,
+  signal?: AbortSignal,
+): Promise<CustomerBooking[]> {
+  const apiKey = import.meta.env.VITE_NOROFF_API_KEY;
+
+  if (!name || !accessToken) {
+    throw new Error("You must be logged in to view your bookings.");
+  }
+
+  if (!apiKey) {
+    throw new Error("Booking service is not configured.");
+  }
+
+  const allBookings: CustomerBooking[] = [];
+  let page = 1;
+
+  while (true) {
+    const response = await fetch(
+      `https://v2.api.noroff.dev/holidaze/profiles/${encodeURIComponent(name)}/bookings?_venue=true&page=${page}&limit=100`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "X-Noroff-API-Key": apiKey,
+        },
+        signal,
+      },
+    );
+
+    const result: CustomerBookingResponse & {
+      errors?: { message: string }[];
+    } = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.errors?.[0]?.message ||
+          "Unable to load your bookings. Please try again.",
+      );
+    }
+
+    allBookings.push(...result.data);
+
+    if (!result.meta?.nextPage) {
+      break;
+    }
+
+    page = result.meta.nextPage;
+  }
+
+  return allBookings;
+}
 
 export class BookingStatusUnknownError extends Error {
   constructor(cause?: unknown) {
     super(
       "We could not confirm whether your booking was created. Check your bookings before trying again.",
-      { cause }
+      { cause },
     );
     this.name = "BookingStatusUnknownError";
   }
@@ -14,26 +73,23 @@ export class BookingStatusUnknownError extends Error {
 
 export async function createBooking(
   bookingData: CreateBookingData,
-  accessToken: string
+  accessToken: string,
 ): Promise<BookingResponse> {
   if (!accessToken) {
     throw new Error("You must be logged in to create a booking.");
   }
-  
+
   let response: Response;
   try {
-    response = await fetch(
-      `${API_BASE_URL}/holidaze/bookings`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-          "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
-        },
-        body: JSON.stringify(bookingData),
-      }
-    );
+    response = await fetch(`${API_BASE_URL}/holidaze/bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+      },
+      body: JSON.stringify(bookingData),
+    });
   } catch (error) {
     throw new BookingStatusUnknownError(error);
   }
@@ -49,7 +105,11 @@ export async function createBooking(
       throw new Error(fallback, { cause: error });
     }
     const errorMessage = result?.errors?.[0]?.message;
-    throw new Error(typeof errorMessage === "string" && errorMessage ? errorMessage : fallback);
+    throw new Error(
+      typeof errorMessage === "string" && errorMessage
+        ? errorMessage
+        : fallback,
+    );
   }
 
   let result: { data?: BookingResponse };

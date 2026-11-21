@@ -17,10 +17,7 @@
   color: var(--color-text-light);
 
   background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.45),
-      rgba(0, 0, 0, 0.45)
-    ),
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
     url("../assets/images/hero-image.jpg");
 
   background-position: center;

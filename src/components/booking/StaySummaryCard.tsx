@@ -10,13 +10,13 @@ export default function StaySummaryCard({
   guests,
 }: StaySummaryCardProps) {
   // Calculate number of nights
-  const nights = checkIn && checkOut
-    ? Math.round(
-        (parseDate(checkOut).getTime() -
-          parseDate(checkIn).getTime()) /
-          86_400_000
-      )
-    : null;
+  const nights =
+    checkIn && checkOut
+      ? Math.round(
+          (parseDate(checkOut).getTime() - parseDate(checkIn).getTime()) /
+            86_400_000,
+        )
+      : null;
 
   // Calculate total price
   const total = nights === null ? null : venue.price * nights;
@@ -24,18 +24,13 @@ export default function StaySummaryCard({
   // Venue information
   const venueImage = venue.media?.[0];
 
-  const location = [
-    venue.location?.city,
-    venue.location?.country,
-  ]
+  const location = [venue.location?.city, venue.location?.country]
     .filter(Boolean)
     .join(", ");
 
   return (
     <aside className="stay-summary-card bg-white border rounded-4 p-4">
-      <h2 className="booking-section-title mb-3">
-        Your stay
-      </h2>
+      <h2 className="booking-section-title mb-3">Your stay</h2>
 
       {/* Venue image */}
       {venueImage && (
@@ -48,9 +43,7 @@ export default function StaySummaryCard({
 
       {/* Venue information */}
       <div className="mt-3">
-        <h3 className="stay-summary-venue-title mb-2">
-          {venue.name}
-        </h3>
+        <h3 className="stay-summary-venue-title mb-2">{venue.name}</h3>
 
         {location && (
           <p className="d-flex align-items-center gap-2 small text-secondary mb-0">
@@ -71,19 +64,25 @@ export default function StaySummaryCard({
       <div className="d-flex flex-column gap-3">
         <div className="d-flex justify-content-between gap-3">
           <span>Check-in</span>
-          <strong className="text-end">{checkIn ? formatDate(checkIn) : "Not selected"}</strong>
+          <strong className="text-end">
+            {checkIn ? formatDate(checkIn) : "Not selected"}
+          </strong>
         </div>
 
         <div className="d-flex justify-content-between gap-3">
           <span>Check-out</span>
-          <strong className="text-end">{checkOut ? formatDate(checkOut) : "Not selected"}</strong>
+          <strong className="text-end">
+            {checkOut ? formatDate(checkOut) : "Not selected"}
+          </strong>
         </div>
 
         <div className="d-flex justify-content-between gap-3">
           <span>Stay</span>
           <strong className="text-end">
-            {nights === null ? "Dates not selected" : `${nights} ${nights === 1 ? "night" : "nights"}`} ·{" "}
-            {guests} {guests === 1 ? "guest" : "guests"}
+            {nights === null
+              ? "Dates not selected"
+              : `${nights} ${nights === 1 ? "night" : "nights"}`}{" "}
+            · {guests} {guests === 1 ? "guest" : "guests"}
           </strong>
         </div>
       </div>
@@ -93,7 +92,9 @@ export default function StaySummaryCard({
       {/* Price breakdown */}
       <div className="d-flex justify-content-between gap-3">
         <span>
-          {nights === null ? "Select dates for pricing" : `$${venue.price} × ${nights} ${nights === 1 ? "night" : "nights"}`}
+          {nights === null
+            ? "Select dates for pricing"
+            : `$${venue.price} × ${nights} ${nights === 1 ? "night" : "nights"}`}
         </span>
 
         <strong className="text-end">

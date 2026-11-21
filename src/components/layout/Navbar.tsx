@@ -12,7 +12,9 @@ function Navbar() {
   const { isLoggedIn, user } = useAuth();
 
   return (
-    <nav className={`navbar navbar-expand-md navbar-main ${isOpen ? "is-open" : ""}`}>
+    <nav
+      className={`navbar navbar-expand-md navbar-main ${isOpen ? "is-open" : ""}`}
+    >
       <div className="container-fluid flex-column flex-md-row">
         <Link to="/" className="navbar-brand m-0" aria-label="Holidaze home">
           <img src={logo} alt="Holidaze" />
@@ -37,18 +39,26 @@ function Navbar() {
         >
           <ul className="navbar-nav align-items-center gap-3 gap-md-4 py-3 py-md-0">
             <li className="nav-item">
-              <NavLink to="/" end className="nav-link" onClick={closeMenu}>Home</NavLink>
+              <NavLink to="/" end className="nav-link" onClick={closeMenu}>
+                Home
+              </NavLink>
             </li>
             <li className="nav-item">
-              <NavLink to="/venues" className="nav-link" onClick={closeMenu}>Venues</NavLink>
+              <NavLink to="/venues" className="nav-link" onClick={closeMenu}>
+                Venues
+              </NavLink>
             </li>
             <li className="nav-item">
-              <NavLink to="/about" className="nav-link" onClick={closeMenu}>About</NavLink>
+              <NavLink to="/about" className="nav-link" onClick={closeMenu}>
+                About
+              </NavLink>
             </li>
             {!isLoggedIn ? (
               <>
                 <li className="nav-item">
-                  <NavLink to="/login" className="nav-link" onClick={closeMenu}>Login</NavLink>
+                  <NavLink to="/login" className="nav-link" onClick={closeMenu}>
+                    Login
+                  </NavLink>
                 </li>
                 <li className="nav-item w-100">
                   <Link
@@ -63,7 +73,17 @@ function Navbar() {
             ) : (
               <>
                 <li className="nav-item">
-                  <NavLink to={user?.venueManager ? "/managerdashboard" : "/customerdashboard"} className="nav-link" onClick={closeMenu}>Dashboard</NavLink>
+                  <NavLink
+                    to={
+                      user?.venueManager
+                        ? "/managerdashboard"
+                        : "/customerdashboard"
+                    }
+                    className="nav-link"
+                    onClick={closeMenu}
+                  >
+                    Dashboard
+                  </NavLink>
                 </li>
                 <li className="nav-item">
                   <LogoutButton />

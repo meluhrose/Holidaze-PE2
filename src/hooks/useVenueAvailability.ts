@@ -10,12 +10,11 @@ export function useVenueAvailability(venueId: string) {
 
   useEffect(() => {
     let active = true;
-    
+
     if (!venueId) return;
 
     getVenueBookings(venueId)
       .then((data) => {
-        
         if (!active) return;
 
         setBookings(data);
@@ -36,7 +35,7 @@ export function useVenueAvailability(venueId: string) {
       active = false;
     };
   }, [venueId, attempt]);
-  
+
   function retryBookings() {
     setLoading(true);
     setError(null);

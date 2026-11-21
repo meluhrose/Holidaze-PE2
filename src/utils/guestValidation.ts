@@ -8,7 +8,7 @@ export interface GuestValidationErrors {
 }
 
 export function validateGuestDetails(
-  details: GuestDetails
+  details: GuestDetails,
 ): GuestValidationErrors {
   const errors: GuestValidationErrors = {};
   const phoneDigits = details.phone.replace(/\D/g, "");
@@ -38,7 +38,7 @@ export function validateGuestDetails(
   if (!details.phone.trim()) {
     errors.phone = "Please enter a phone number.";
   } else if (phoneDigits.length !== 8) {
-    errors.phone = "Phone number must be 8 digits.";  
+    errors.phone = "Phone number must be 8 digits.";
   }
 
   return errors;

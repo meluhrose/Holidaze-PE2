@@ -30,18 +30,22 @@ interface SearchBarProps {
   onClear?: () => void;
 }
 
-export default function HomeSearch({ searchParams, onSearchChange, onSearch }: SearchBarProps) {
+export default function HomeSearch({
+  searchParams,
+  onSearchChange,
+  onSearch,
+}: SearchBarProps) {
   const [showCalendar, setShowCalendar] = useState(false);
 
- const handleClear = () => {
-  onSearchChange({
-    ...searchParams,
-    checkIn: null,
-    checkOut: null,
-  });
+  const handleClear = () => {
+    onSearchChange({
+      ...searchParams,
+      checkIn: null,
+      checkOut: null,
+    });
 
-  setShowCalendar(false);
-};
+    setShowCalendar(false);
+  };
 
   const handleDateRangeChange = (ranges: Range) => {
     onSearchChange({
@@ -51,7 +55,10 @@ export default function HomeSearch({ searchParams, onSearchChange, onSearch }: S
     });
   };
 
-  const handleChange = (field: Exclude<keyof SearchParams, "checkIn" | "checkOut">, value: string) => {
+  const handleChange = (
+    field: Exclude<keyof SearchParams, "checkIn" | "checkOut">,
+    value: string,
+  ) => {
     onSearchChange({
       ...searchParams,
       [field]: value,
@@ -122,10 +129,20 @@ export default function HomeSearch({ searchParams, onSearchChange, onSearch }: S
         </label>
 
         {showCalendar && (
-          <div style={{ position: "absolute", top: "100%", left: 0, zIndex: 1000, marginTop: "8px" }}>
+          <div
+            style={{
+              position: "absolute",
+              top: "100%",
+              left: 0,
+              zIndex: 1000,
+              marginTop: "8px",
+            }}
+          >
             <DateRange
               ranges={[dateRange]}
-              onChange={(item: RangeKeyDict) => handleDateRangeChange(item.selection)}
+              onChange={(item: RangeKeyDict) =>
+                handleDateRangeChange(item.selection)
+              }
               minDate={new Date()}
             />
           </div>
@@ -153,16 +170,8 @@ export default function HomeSearch({ searchParams, onSearchChange, onSearch }: S
         </label>
       </div>
 
-      <button
-        type="submit"
-        className="home-search__submit"
-        aria-label="Search">
-        <svg
-          {...iconProps}
-          width={20}
-          height={20}
-          strokeWidth={2}>
-
+      <button type="submit" className="home-search__submit" aria-label="Search">
+        <svg {...iconProps} width={20} height={20} strokeWidth={2}>
           <circle cx="11" cy="11" r="6" />
           <path d="m20 20-4.2-4.2" />
         </svg>
@@ -177,7 +186,8 @@ export default function HomeSearch({ searchParams, onSearchChange, onSearch }: S
           marginLeft: "8px",
           backgroundColor: "#ccc",
           color: "#333",
-        }}>
+        }}
+      >
         ✕
       </button>
     </form>
