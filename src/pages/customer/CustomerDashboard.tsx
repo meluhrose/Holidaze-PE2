@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { categoriseBookings } from "../../utils/categoriseBookings";
 import { useCustomerBookings } from "../../hooks/useCustomerBookings";
 import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
 import BookingCard from "../../components/dashboard/BookingCard";
@@ -13,10 +14,15 @@ export default function CustomerDashboard() {
     accessToken,
   );
 
+  // Categorize bookings
+  const { upcomingBookings, completedBookings } = categoriseBookings(bookings);
+
+  // Redirect unauthenticated users
   if (!isLoggedIn || !user) {
     return <Navigate to="/login" replace />;
   }
 
+  // Generate user initials
   const initials = user.name
     .trim()
     .split(/\s+/)
@@ -25,21 +31,6 @@ export default function CustomerDashboard() {
     .slice(0, 2)
     .join("")
     .toUpperCase();
-
-  // Separate upcoming and completed bookings
-  const now = new Date();
-
-  const upcomingBookings = bookings
-    .filter((booking) => new Date(booking.dateTo) >= now)
-    .sort(
-      (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime(),
-    );
-
-  const pastBookings = bookings
-    .filter((booking) => new Date(booking.dateTo) < now)
-    .sort(
-      (a, b) => new Date(b.dateTo).getTime() - new Date(a.dateTo).getTime(),
-    );
 
   return (
     <main className="flex-grow-1 py-5 dashboard-main">
@@ -82,9 +73,9 @@ export default function CustomerDashboard() {
             </div>
 
             {/* Profile Details Card */}
-            <div className="card border-0 shadow-sm dashboard-card">
+            <div className="card border-0  border-1 shadow-sm dashboard-card">
               <div className="card-body p-4">
-                <h5 className="card-title fw-bold mb-3">Profile details</h5>
+                <h3 className="card-title fw-bold mb-3">Profile details</h3>
 
                 <div className="mb-3">
                   <label
@@ -152,7 +143,7 @@ export default function CustomerDashboard() {
             <section className="card border-0 shadow-sm mb-4 dashboard-card">
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between align-items-center mb-4">
-                  <h5 className="card-title fw-bold mb-0">Your next escape</h5>
+                  <h2 className="card-title fw-bold mb-0">Your next escape</h2>
 
                   {upcomingBookings.length > 0 && (
                     <span className="badge-upcoming">Upcoming</span>
@@ -177,7 +168,6 @@ export default function CustomerDashboard() {
                     </button>
                   </div>
                 )}
-
                 {!loading && !error && upcomingBookings.length === 0 && (
                   <p className="text-muted mb-0">
                     You don't have any upcoming bookings.
@@ -199,17 +189,15 @@ export default function CustomerDashboard() {
             {/* Booking History */}
             <section className="card border-0 shadow-sm dashboard-card">
               <div className="card-body p-4">
-                <h5 className="card-title fw-bold mb-4">Booking history</h5>
-
-                {!loading && !error && pastBookings.length === 0 && (
+                <h2 className="card-title fw-bold mb-4">Booking history</h2>
+                {!loading && !error && completedBookings.length === 0 && (
                   <p className="text-muted mb-0">
                     You don't have any previous stays.
                   </p>
                 )}
-
                 {!loading &&
                   !error &&
-                  pastBookings.map((booking) => (
+                  completedBookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
                       booking={booking}

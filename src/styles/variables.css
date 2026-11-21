@@ -39,7 +39,7 @@
   --color-text-success: #4caf50;
 
   /* Border colors */
-  --border: #6e675f;
+  --border: #6E675F;
   --color-border: #dedbd0;
   --border-accent: var(--color-accent);
 
@@ -70,7 +70,7 @@
   --bs-body-font-family: var(--font-body);
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-background);
-  --bs-border-color: var(--color-border);
+  --bs-border-color: var(--border);
   --bs-border-radius: var(--radius-md);
   --bs-link-color: var(--color-primary);
   --bs-link-hover-color: var(--color-accent);
