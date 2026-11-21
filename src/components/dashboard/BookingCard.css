@@ -44,6 +44,28 @@
   color: var(--color-accent);
 }
 
+/* Hover state */
+.btn.delete-btn:hover:not(:disabled) {
+  background-color: var(--secondary-background);
+  color: var(--color-text-error);
+  border-color: var(--btn-delete-bg);
+  filter: brightness(0.85);
+}
+
+/* Disabled state */
+.btn.delete-btn:disabled {
+  background-color: var(--btn-disabled-bg);
+  color: var(--color-text-error);
+  border-color: var(--btn-disabled-bg);
+  cursor: not-allowed;
+}
+
+/* Keyboard focus */
+.btn.delete-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 /* Responsive styles */
 @media (max-width: 575.98px) {
   .customer-booking-image,

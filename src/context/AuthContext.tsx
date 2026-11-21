@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import type { UpdatedAvatarData, User } from "../types/auth";
 import {
   updateUserAvatar as updateUserAvatarAPI,
@@ -23,38 +17,52 @@ interface AuthContextType {
 const authContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(() =>
+    localStorage.getItem("accessToken"),
+  );
 
-  // Determine authentication status from user and token
-  const isLoggedIn = Boolean(user && accessToken);
+  const [user, setUser] = useState<User | null>(() => {
+    const token = localStorage.getItem("accessToken");
+    const name = localStorage.getItem("name");
+    const email = localStorage.getItem("email");
+    const storedAvatar = localStorage.getItem("avatar");
+    const storedVenueManager = localStorage.getItem("venueManager");
 
-  // Initialize from localStorage on mount
-  useEffect(() => {
-    try {
-      const storedToken = localStorage.getItem("accessToken");
-      const storedName = localStorage.getItem("name");
-      const storedEmail = localStorage.getItem("email");
-      const storedAvatar = localStorage.getItem("avatar");
-      const storedVenueManager = localStorage.getItem("venueManager");
-
-      if (storedToken && storedEmail) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setAccessToken(storedToken);
-
-        setUser({
-          name: storedName || "",
-          email: storedEmail,
-          avatar: storedAvatar ? JSON.parse(storedAvatar) : undefined,
-          venueManager: storedVenueManager === "true",
-        });
-        // setIsLoggedIn(true);
-      }
-    } catch (error) {
-      console.error("Error restoring auth state from localStorage:", error);
+    if (!token || !name || !email) {
+      return null;
     }
-  }, []);
 
+    let avatar: User["avatar"] = undefined;
+
+    if (storedAvatar) {
+      try {
+        const parsedAvatar = JSON.parse(storedAvatar);
+
+        if (
+          parsedAvatar &&
+          typeof parsedAvatar.url === "string" &&
+          parsedAvatar.url
+        ) {
+          avatar = {
+            url: parsedAvatar.url,
+            alt: parsedAvatar.alt || "Profile avatar",
+          };
+        }
+      } catch (error) {
+        console.error("Error restoring avatar:", error);
+      }
+    }
+
+    return {
+      name,
+      email,
+      avatar,
+      venueManager: storedVenueManager === "true",
+    };
+  });
+
+  // Determine authentication status
+  const isLoggedIn = Boolean(user && accessToken);
   const login = async (userData: User, token: string) => {
     try {
       const latestProfile = await getUserProfile(userData.name, token);
