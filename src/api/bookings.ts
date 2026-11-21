@@ -123,3 +123,58 @@ export async function createBooking(
   }
   return result.data;
 }
+
+export async function cancelBooking(
+  bookingId: string,
+  accessToken: string,
+): Promise<void> {
+  if (!bookingId) {
+    throw new Error("A booking ID is required to cancel a booking.");
+  }
+
+  if (!accessToken) {
+    throw new Error("You must be logged in to cancel a booking.");
+  }
+
+  const apiKey = import.meta.env.VITE_NOROFF_API_KEY;
+  if (!apiKey) {
+    throw new Error("Booking service is not configured.");
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(
+      `${API_BASE_URL}/holidaze/bookings/${encodeURIComponent(bookingId)}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "X-Noroff-API-Key": apiKey,
+        },
+      },
+    );
+  } catch (error) {
+    throw new Error("Unable to cancel your booking. Please try again.", {
+      cause: error,
+    });
+  }
+
+  if (!response.ok) {
+    const body = await response.text();
+    let result: { errors?: { message?: string }[] };
+    try {
+      result = JSON.parse(body);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      throw new Error(`Failed to cancel booking (HTTP ${response.status}).`, {
+        cause: error,
+      });
+    }
+    const errorMessage = result?.errors?.[0]?.message;
+    throw new Error(
+      typeof errorMessage === "string" && errorMessage
+        ? errorMessage
+        : `Failed to cancel booking (HTTP ${response.status}).`,
+    );
+  }
+}

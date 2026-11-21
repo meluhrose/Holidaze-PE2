@@ -5,21 +5,17 @@ import "./BookingCard.css";
 interface BookingCardProps {
   booking: CustomerBooking;
   status: "Upcoming" | "Completed";
+  onCancel?: (bookingId: string) => void;
+  isCancelling?: boolean;
 }
 
-export default function BookingCard({ booking, status }: BookingCardProps) {
+export default function BookingCard({
+  booking,
+  status,
+  onCancel,
+  isCancelling = false,
+}: BookingCardProps) {
   const venue = booking.venue;
-
-  const formatDate = (date: string) =>
-    new Date(date).toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    });
-
-  const checkIn = formatDate(booking.dateFrom);
-  const checkOut = formatDate(booking.dateTo);
 
   const nights = Math.max(
     0,
@@ -35,6 +31,13 @@ export default function BookingCard({ booking, status }: BookingCardProps) {
   const location = [venue?.location?.city, venue?.location?.country]
     .filter(Boolean)
     .join(", ");
+
+  // Only future bookings can be cancelled
+  const today = new Date().toISOString().slice(0, 10);
+  const checkInDate = booking.dateFrom.slice(0, 10);
+  const checkOutDate = booking.dateTo.slice(0, 10);
+
+  const canCancel = status === "Upcoming" && checkInDate > today;
 
   return (
     <article className="customer-booking-card">
@@ -69,7 +72,7 @@ export default function BookingCard({ booking, status }: BookingCardProps) {
           )}
 
           <p className="customer-booking-dates mb-2">
-            {checkIn} – {checkOut} · {booking.guests} guests
+            {checkInDate} – {checkOutDate} · {booking.guests} guests
           </p>
 
           {venue && (
@@ -78,11 +81,24 @@ export default function BookingCard({ booking, status }: BookingCardProps) {
             </p>
           )}
 
-          {venue && (
-            <Link to={`/venues/${venue.id}`} className="btn secondary-btn ">
-              View booking
-            </Link>
-          )}
+          <div className="d-flex flex-wrap gap-2">
+            {venue && (
+              <Link to={`/venues/${venue.id}`} className="btn secondary-btn">
+                View booking
+              </Link>
+            )}
+
+            {canCancel && onCancel && (
+              <button
+                type="button"
+                className="btn delete-btn"
+                onClick={() => onCancel(booking.id)}
+                disabled={isCancelling}
+              >
+                {isCancelling ? "Cancelling..." : "Cancel booking"}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </article>

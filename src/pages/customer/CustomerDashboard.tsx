@@ -1,5 +1,7 @@
+import { useState, useRef } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { cancelBooking } from "../../api/bookings";
 import { categoriseBookings } from "../../utils/categoriseBookings";
 import { useCustomerBookings } from "../../hooks/useCustomerBookings";
 import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
@@ -8,6 +10,22 @@ import "./customerdashboard.css";
 
 export default function CustomerDashboard() {
   const { isLoggedIn, user, accessToken } = useAuth();
+  const [cancellingBookingId, setCancellingBookingId] = useState<string | null>(
+    null,
+  );
+  const [cancellationError, setCancellationError] = useState<string | null>(
+    null,
+  );
+
+  const [bookingToCancel, setBookingToCancel] = useState<string | null>(null);
+
+  const [cancelledBookingIds, setCancelledBookingIds] = useState<string[]>([]);
+
+  const [cancellationSuccess, setCancellationSuccess] = useState<string | null>(
+    null,
+  );
+
+  const cancellationInProgress = useRef(false);
 
   const { bookings, loading, error, retryBookings } = useCustomerBookings(
     user?.name,
@@ -15,7 +33,78 @@ export default function CustomerDashboard() {
   );
 
   // Categorize bookings
-  const { upcomingBookings, completedBookings } = categoriseBookings(bookings);
+  const visibleBookings = bookings.filter(
+    (booking) => !cancelledBookingIds.includes(booking.id),
+  );
+
+  const { upcomingBookings, completedBookings } =
+    categoriseBookings(visibleBookings);
+
+  function handleCancelBooking(bookingId: string) {
+    if (cancellationInProgress.current) return;
+
+    const booking = upcomingBookings.find((item) => item.id === bookingId);
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (!booking || booking.dateFrom.slice(0, 10) <= today) {
+      setCancellationError("This booking can no longer be cancelled.");
+      return;
+    }
+
+    setCancellationError(null);
+    setCancellationSuccess(null);
+    setBookingToCancel(bookingId);
+  }
+
+  async function handleConfirmCancellation() {
+    if (!bookingToCancel || cancellationInProgress.current) return;
+
+    if (!accessToken) {
+      setCancellationError("You must be logged in to cancel a booking.");
+      setBookingToCancel(null);
+      return;
+    }
+
+    const booking = upcomingBookings.find(
+      (item) => item.id === bookingToCancel,
+    );
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (!booking || booking.dateFrom.slice(0, 10) <= today) {
+      setCancellationError("This booking can no longer be cancelled.");
+      setBookingToCancel(null);
+      return;
+    }
+
+    const bookingId = bookingToCancel;
+
+    cancellationInProgress.current = true;
+    setCancellingBookingId(bookingId);
+    setCancellationError(null);
+
+    try {
+      await cancelBooking(bookingId, accessToken);
+
+      setCancelledBookingIds((previous) => [...previous, bookingId]);
+
+      setCancellationSuccess("Your booking has been cancelled successfully.");
+
+      setBookingToCancel(null);
+      retryBookings();
+    } catch (err) {
+      setCancellationError(
+        err instanceof Error
+          ? err.message
+          : "Unable to cancel your booking. Please try again.",
+      );
+      setBookingToCancel(null);
+    } finally {
+      cancellationInProgress.current = false;
+      setCancellingBookingId(null);
+    }
+  }
 
   // Redirect unauthenticated users
   if (!isLoggedIn || !user) {
@@ -73,7 +162,7 @@ export default function CustomerDashboard() {
             </div>
 
             {/* Profile Details Card */}
-            <div className="card border-0  border-1 shadow-sm dashboard-card">
+            <div className="card border-0 border-1 shadow-sm dashboard-card">
               <div className="card-body p-4">
                 <h3 className="card-title fw-bold mb-3">Profile details</h3>
 
@@ -87,7 +176,7 @@ export default function CustomerDashboard() {
                   <input
                     id="profile-name"
                     type="text"
-                    className="form-control details-form-input"
+                    className="form-control details-form-input booking-input"
                     value={user.name}
                     readOnly
                   />
@@ -103,7 +192,7 @@ export default function CustomerDashboard() {
                   <input
                     id="profile-email"
                     type="email"
-                    className="form-control details-form-input"
+                    className="form-control details-form-input booking-input"
                     value={user.email}
                     readOnly
                   />
@@ -119,7 +208,7 @@ export default function CustomerDashboard() {
                   <input
                     id="profile-phone"
                     type="tel"
-                    className="form-control details-form-input"
+                    className="form-control details-form-input booking-input"
                     placeholder="Not provided"
                     readOnly
                   />
@@ -174,6 +263,18 @@ export default function CustomerDashboard() {
                   </p>
                 )}
 
+                {cancellationSuccess && (
+                  <div className="alert alert-success" role="status">
+                    {cancellationSuccess}
+                  </div>
+                )}
+
+                {cancellationError && (
+                  <div className="alert alert-danger" role="alert">
+                    {cancellationError}
+                  </div>
+                )}
+
                 {!loading &&
                   !error &&
                   upcomingBookings.map((booking) => (
@@ -181,6 +282,8 @@ export default function CustomerDashboard() {
                       key={booking.id}
                       booking={booking}
                       status="Upcoming"
+                      onCancel={handleCancelBooking}
+                      isCancelling={cancellingBookingId === booking.id}
                     />
                   ))}
               </div>
@@ -209,6 +312,59 @@ export default function CustomerDashboard() {
           </div>
         </div>
       </div>
+
+      {bookingToCancel && (
+        <div className="cancel-modal-overlay">
+          <div
+            className="cancel-modal"
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-modal-title"
+            aria-describedby="cancel-modal-description"
+          >
+            <div className="cancel-modal-header">
+              <h2 id="cancel-modal-title">Cancel booking?</h2>
+              <button
+                type="button"
+                className="cancel-modal-close"
+                onClick={() => setBookingToCancel(null)}
+                disabled={cancellingBookingId !== null}
+                aria-label="Close confirmation"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div className="cancel-modal-body">
+              <p id="cancel-modal-description">
+                Are you sure you want to cancel your booking? This action cannot
+                be undone.
+              </p>
+            </div>
+
+            <div className="cancel-modal-footer">
+              <button
+                type="button"
+                className="btn secondary-btn"
+                onClick={() => setBookingToCancel(null)}
+                disabled={cancellingBookingId !== null}
+              >
+                Keep booking
+              </button>
+
+              <button
+                type="button"
+                className="btn delete-btn"
+                onClick={handleConfirmCancellation}
+                disabled={cancellingBookingId !== null}
+              >
+                {cancellingBookingId ? "Cancelling..." : "Yes, cancel booking"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
