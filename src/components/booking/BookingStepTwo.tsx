@@ -1,17 +1,15 @@
 
-import type { Venue, Booking } from "../../types/venue";
+import type { Venue} from "../../types/venue";
 import type { BookingDetails } from "../../types/booking";
 import type { GuestDetails } from "./GuestDetailsForm";
 
 import StaySummaryCard from "./StaySummaryCard";
-import AvailabilityCalendar from "./AvailabilityCalendar";
 import "../../pages/BookingPage.css"
 
 interface BookingStepTwoProps {
   venue: Venue;
   stayDetails: BookingDetails;
   guestDetails: GuestDetails;
-  bookings: Booking[];
   availabilityLoading: boolean;
   availabilityError: string | null;
   onRetryAvailability: () => void;
@@ -25,10 +23,6 @@ export default function BookingStepTwo({
   venue,
   stayDetails,
   guestDetails,
-  bookings,
-  availabilityLoading,
-  availabilityError,
-  onRetryAvailability,
   onBack,
   onConfirm,
   canConfirm,
@@ -121,28 +115,9 @@ export default function BookingStepTwo({
         </div>
       </div>
 
-      {/* Right column: Calendar and stay summary */}
+      {/* Right column: Stay summary */}
       <div className="col-12 col-lg-6">
         <div className="d-flex flex-column gap-4">
-          <section className="booking-card bg-white border rounded-4 p-4">
-            <h2 className="booking-section-title mb-3">
-              Your booking dates
-            </h2>
-            <p className="small text-secondary mb-3">
-              Booked dates are highlighted below. You can edit your dates by clicking the Edit button above.
-            </p>
-            <AvailabilityCalendar
-              bookings={bookings}
-              loading={availabilityLoading}
-              error={availabilityError}
-              onRetry={onRetryAvailability}
-              checkIn={stayDetails.checkIn}
-              checkOut={stayDetails.checkOut}
-              onDateSelect={() => {}}
-              onDateDoubleClick={() => {}}
-            />
-          </section>
-
           <StaySummaryCard
             venue={venue}
             checkIn={stayDetails.checkIn}

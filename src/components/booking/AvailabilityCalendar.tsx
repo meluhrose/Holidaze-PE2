@@ -126,21 +126,27 @@ export default function AvailabilityCalendar({
   }
 
   function getStatus(date: Date) {
-    const value = toDateValue(date);
-    const isBooked = isNightBooked(value, ranges);
+  const value = toDateValue(date);
 
-    if (date < today) return "past";
+  // Past dates cannot be selected
+  if (date < today) return "past";
 
-    if (choosingCheckOut) {
-      if (value > checkIn && stayIsFree(checkIn, value, ranges)) {
-        return "available";
-      }
-
-      return isBooked ? "booked" : "past";
-    }
-
-    return isBooked ? "booked" : "available";
+  // Existing booked nights are unavailable
+  if (isNightBooked(value, ranges)) {
+    return "booked";
   }
+
+  // When choosing checkout, only allow valid ranges
+  if (choosingCheckOut) {
+    if (value <= checkIn) return "past";
+
+    if (!stayIsFree(checkIn, value, ranges)) {
+      return "past";
+    }
+  }
+
+  return "available";
+}
 
   return (
     <div
@@ -225,9 +231,8 @@ export default function AvailabilityCalendar({
         {dates.map((date) => {
           const value = toDateValue(date);
           const status = getStatus(date);
-          const isSelected = value === checkIn || value === checkOut;
-          const isInRange =
-          Boolean(checkIn && checkOut) && value > checkIn && value < checkOut;
+          const isSelected = status !== "booked" && (value === checkIn || value === checkOut);
+          const isInRange = status !== "booked" && checkIn && checkOut && value > checkIn && value < checkOut;
           const isOutsideMonth = date.getMonth() !== visibleMonth.getMonth();
           const isDisabled = isLocked || status !== "available";
 
@@ -239,8 +244,8 @@ export default function AvailabilityCalendar({
               className={[
                 "calendar-day",
                 isOutsideMonth && "is-outside-month",
-                !isLocked && !isSelected && status === "booked" && "is-booked",
-                !isLocked && !isSelected && status === "past" && "is-past",
+                !isSelected && status === "booked" && "is-booked",
+                !isSelected && status === "past" && "is-past",
                 isSelected && "is-selected",
                 isInRange && "is-in-range",
               ]

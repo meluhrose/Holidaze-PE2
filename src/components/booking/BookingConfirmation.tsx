@@ -77,14 +77,14 @@ export default function BookingConfirmation({
           <div className="d-flex flex-wrap gap-3">
             <Link
               to="/customerdashboard"
-              className="btn btn-accent rounded-pill px-4 py-2"
+              className="btn primary-accent-btn rounded-pill px-4 py-2"
             >
               View my bookings
             </Link>
 
             <Link
               to="/venues"
-              className="btn btn-outline-secondary rounded-pill px-4 py-2"
+              className="btn secondary-btn rounded-pill px-4 py-2"
             >
               Keep exploring
             </Link>
