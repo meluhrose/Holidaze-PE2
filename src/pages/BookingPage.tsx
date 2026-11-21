@@ -3,6 +3,9 @@ import { useParams, useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useBookingVenue } from "../hooks/useBookingVenue";
 import { useVenueAvailability } from "../hooks/useVenueAvailability";
+import { createBooking } from "../api/bookings";
+import { getVenueBookings } from "../api/venues";
+import { stayIsFree } from "../utils/bookingUtils";
 
 import type { BookingDetails } from "../types/booking";
 import type { GuestDetails } from "../components/booking/GuestDetailsForm";
@@ -24,7 +27,7 @@ import "./BookingPage.css";
 
 export function BookingPage() {
   const { venueId } = useParams<{ venueId: string }>();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user, accessToken } = useAuth();
   const location = useLocation();
 
   // Fetch selected venue
@@ -33,6 +36,7 @@ export function BookingPage() {
   // Fetch existing venue bookings
   const {
     bookings,
+    setBookings,
     loading: availabilityLoading,
     error: availabilityError,
     retryBookings,
@@ -41,7 +45,8 @@ export function BookingPage() {
   // Current booking step
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
-  const [isSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [confirmationError, setConfirmationError] = useState<string | null>(null);
 
   // Original booking details from BookingPanel
   const bookingDetails = location.state as BookingDetails | null;
@@ -113,6 +118,55 @@ const handleContinue = () => {
   if (hasGuestErrors || hasStayErrors) return;
 
   setStep(2);
+};
+
+const handleConfirm = async () => {
+  if (!venue || !currentStay || !isLoggedIn || !user || !accessToken) {
+    setConfirmationError("Please log in to complete this booking.");
+    return;
+  }
+
+  if (user.venueManager) {
+    setConfirmationError("Venue managers cannot create bookings.");
+    return;
+  }
+
+  setConfirmationError(null);
+  setIsSubmitting(true);
+
+  try {
+    const latestBookings = await getVenueBookings(venue.id);
+    setBookings(latestBookings);
+
+    if (!stayIsFree(currentStay.checkIn, currentStay.checkOut, latestBookings)) {
+      setConfirmationError(
+        "These dates are no longer available. Please go back and select another date range."
+      );
+      return;
+    }
+
+    await createBooking(
+      {
+        dateFrom: currentStay.checkIn,
+        dateTo: currentStay.checkOut,
+        guests: currentStay.guests,
+        venueId: venue.id,
+      },
+      accessToken
+    );
+
+    retryBookings();
+    setStep(3);
+  } catch (err) {
+    console.error("Booking error:", err);
+    setConfirmationError(
+      err instanceof Error
+        ? err.message
+        : "Something went wrong while creating your booking."
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
 };
 
   // Redirect if booking details are missing
@@ -197,19 +251,25 @@ const handleContinue = () => {
 
         {/* Step 2: Review and payment */}
         {step === 2 && currentStay && (
-          <BookingStepTwo
-            venue={venue}
-            stayDetails={currentStay}
-            guestDetails={guestDetails}
-            bookings={bookings}
-            availabilityLoading={availabilityLoading}
-            availabilityError={availabilityError}
-            onRetryAvailability={retryBookings}
-            onBack={() => setStep(1)}
-            onConfirm={() => setStep(3)}
-            canConfirm={true}
-            isSubmitting={isSubmitting}
-          />
+          <>
+            {confirmationError && (
+              <div className="alert alert-danger mt-4" role="alert">
+                {confirmationError}
+              </div>
+            )}
+            <BookingStepTwo
+              venue={venue}
+              stayDetails={currentStay}
+              guestDetails={guestDetails}
+              availabilityLoading={availabilityLoading}
+              availabilityError={availabilityError}
+              onRetryAvailability={retryBookings}
+              onBack={() => setStep(1)}
+              onConfirm={handleConfirm}
+              canConfirm={!availabilityLoading && !availabilityError}
+              isSubmitting={isSubmitting}
+            />
+          </>
         )}
 
         {/* Step 3: Booking confirmation */}

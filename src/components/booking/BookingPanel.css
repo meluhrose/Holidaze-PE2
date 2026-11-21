@@ -160,11 +160,25 @@
   text-decoration: line-through;
 }
 
-.calendar-day.is-booked,
-.calendar-legend__swatch.is-booked {
-  background: var(--color-accent-secondary);
+/* Booked dates */
+.calendar-day.is-booked {
+  background-color: var(--color-accent-secondary);
   color: var(--color-text-light);
+  border-radius: var(--radius-pill);
+  cursor: not-allowed;
   opacity: 1;
+}
+
+/* Keep booked dates visually unchanged on hover */
+.calendar-day.is-booked:hover {
+  background-color: var(--color-accent-secondary);
+  color: var(--color-text-light);
+}
+
+/* Booked dates in the legend */
+.calendar-legend__swatch.is-booked {
+  background-color: var(--color-accent-secondary);
+  border-color: var(--color-accent-secondary);
 }
 
 .calendar-status {
