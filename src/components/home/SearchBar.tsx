@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { DateRange } from "react-date-range";
 import type { Range, RangeKeyDict } from "react-date-range";
@@ -31,20 +30,18 @@ interface SearchBarProps {
   onClear?: () => void;
 }
 
-export default function HomeSearch({ searchParams, onSearchChange, onSearch, onClear }: SearchBarProps) {
+export default function HomeSearch({ searchParams, onSearchChange, onSearch }: SearchBarProps) {
   const [showCalendar, setShowCalendar] = useState(false);
 
-  const handleClear = () => {
-    onSearchChange({
-      location: "",
-      checkIn: null,
-      checkOut: null,
-      guests: "",
-    });
-    if (onClear) {
-      onClear();
-    }
-  };
+ const handleClear = () => {
+  onSearchChange({
+    ...searchParams,
+    checkIn: null,
+    checkOut: null,
+  });
+
+  setShowCalendar(false);
+};
 
   const handleDateRangeChange = (ranges: Range) => {
     onSearchChange({
@@ -174,9 +171,13 @@ export default function HomeSearch({ searchParams, onSearchChange, onSearch, onC
       <button
         type="button"
         className="home-search__submit"
-        aria-label="Clear search"
+        aria-label="Clear dates"
         onClick={handleClear}
-        style={{ marginLeft: "8px", backgroundColor: "#ccc", color: "#333" }}>
+        style={{
+          marginLeft: "8px",
+          backgroundColor: "#ccc",
+          color: "#333",
+        }}>
         ✕
       </button>
     </form>

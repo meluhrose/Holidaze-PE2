@@ -1,18 +1,4 @@
-import type { GuestValidationErrors } from "../../utils/guestValidation";
-
-export interface GuestDetails {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  specialRequests: string;
-}
-
-interface GuestDetailsFormProps {
-  details: GuestDetails;
-  onChange: (details: GuestDetails) => void;
-  validationErrors: GuestValidationErrors;
-}
+import type { GuestDetailsFormProps, GuestDetails } from "../../types/booking";
 
 export default function GuestDetailsForm({
   details,

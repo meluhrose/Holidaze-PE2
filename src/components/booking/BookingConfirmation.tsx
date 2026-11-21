@@ -1,16 +1,7 @@
-
 import { Link } from "react-router-dom";
-import type { Venue } from "../../types/venue";
-import type { BookingDetails } from "../../types/booking";
-import type { GuestDetails } from "./GuestDetailsForm";
+import type { BookingConfirmationProps } from "../../types/booking";
 import StaySummaryCard from "./StaySummaryCard";
 import "./BookingConfirmation.css";
-
-interface BookingConfirmationProps {
-  venue: Venue;
-  stayDetails: BookingDetails;
-  guestDetails: GuestDetails;
-}
 
 export default function BookingConfirmation({
   venue,

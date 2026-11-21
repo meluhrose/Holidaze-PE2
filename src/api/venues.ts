@@ -18,5 +18,14 @@ export async function getVenueBookings(id: string): Promise<Booking[]> {
         `/holidaze/venues/${id}?_bookings=true`
     );
 
-    return response.data.bookings ?? [];
+    if (!Array.isArray(response.data?.bookings) || response.data.bookings.some(
+        (booking) => typeof booking?.dateFrom !== "string" ||
+            typeof booking?.dateTo !== "string" ||
+            !/^\d{4}-\d{2}-\d{2}/.test(booking.dateFrom) ||
+            !/^\d{4}-\d{2}-\d{2}/.test(booking.dateTo)
+    )) {
+        throw new Error("Could not verify availability. Please try again.");
+    }
+
+    return response.data.bookings;
 }

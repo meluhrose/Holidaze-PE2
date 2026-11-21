@@ -1,8 +1,6 @@
-
 import { Navigate, useLocation } from "react-router-dom";
 import type { Venue } from "../types/venue";
-import type { BookingDetails } from "../types/booking";
-import type { GuestDetails } from "../components/booking/GuestDetailsForm";
+import type { BookingDetails, GuestDetails } from "../types/booking";
 import BookingConfirmation from "../components/booking/BookingConfirmation";
 
 interface ConfirmationState {

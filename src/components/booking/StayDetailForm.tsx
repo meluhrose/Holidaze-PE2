@@ -1,24 +1,8 @@
 import type { ChangeEvent } from "react";
-import type { Booking } from "../../types/venue";
-import type { BookingValidationErrors } from "../../utils/bookingValidation";
+import type { StayDetailsFormProps } from "../../types/booking";
 import { toInputValue } from "../../utils/bookingUtils";
 import AvailabilityCalendar from "./AvailabilityCalendar";
 import "../../pages/BookingPage.css";
-
-interface StayDetailsFormProps {
-  checkIn: string;
-  checkOut: string;
-  guests: number;
-  maxGuests: number;
-  bookings: Booking[];
-  availabilityLoading: boolean;
-  availabilityError: string | null;
-  onRetryAvailability: () => void;
-  onCheckInChange: (value: string) => void;
-  onCheckOutChange: (value: string) => void;
-  onGuestsChange: (value: number) => void;
-  validationErrors: BookingValidationErrors;
-}
 
 export default function StayDetailsForm({
   checkIn,
@@ -185,8 +169,8 @@ export default function StayDetailsForm({
           onRetry={onRetryAvailability}
           checkIn={checkIn}
           checkOut={checkOut}
-          onDateSelect={checkOut ? onCheckOutChange : onCheckInChange}
-          onDateDoubleClick={checkOut ? () => {} : onCheckOutChange}
+          onDateSelect={checkIn ? onCheckOutChange : onCheckInChange}
+          onDateDoubleClick={() => {}}
         />
       </div>
     </section>

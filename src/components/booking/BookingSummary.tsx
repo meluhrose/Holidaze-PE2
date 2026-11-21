@@ -1,11 +1,5 @@
 import { formatDate } from "../../utils/bookingUtils";
-
-interface BookingSummaryProps {
-  checkIn: string;
-  checkOut: string;
-  nights: number;
-  price: number;
-}
+import type { BookingSummaryProps } from "../../types/booking";
 
 export default function BookingSummary({
   checkIn,
