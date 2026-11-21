@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { getVenueById } from "../api/venues";
 import type { Venue } from "../types/venue";

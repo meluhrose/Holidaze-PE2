@@ -1,4 +1,4 @@
-import type { GuestDetails } from "../components/booking/GuestDetailsForm";
+import type { GuestDetails } from "../types/booking";
 
 export interface GuestValidationErrors {
   firstName?: string;

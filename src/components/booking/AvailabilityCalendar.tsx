@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Booking } from "../../types/venue";
 
-
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const MONTHS = [
   "January",
@@ -27,6 +26,7 @@ interface AvailabilityCalendarProps {
   checkOut: string;
   onDateSelect: (value: string) => void;
   onDateDoubleClick: (value: string) => void;
+  readOnly?: boolean;
 }
 
 function getToday() {
@@ -90,6 +90,7 @@ export default function AvailabilityCalendar({
   checkOut,
   onDateSelect,
   onDateDoubleClick,
+  readOnly = false,
 }: AvailabilityCalendarProps) {
     //Get today's date 
   const today = getToday();
@@ -115,7 +116,6 @@ export default function AvailabilityCalendar({
 
   // 5. Selection state
   const choosingCheckOut = Boolean(checkIn && !checkOut);
-  const isLocked = loading || Boolean(error);
   const canGoBack = visibleMonth > currentMonth;
 
   // 6. Calendar functions
@@ -234,7 +234,7 @@ export default function AvailabilityCalendar({
           const isSelected = status !== "booked" && (value === checkIn || value === checkOut);
           const isInRange = status !== "booked" && checkIn && checkOut && value > checkIn && value < checkOut;
           const isOutsideMonth = date.getMonth() !== visibleMonth.getMonth();
-          const isDisabled = isLocked || status !== "available";
+          const isDisabled = readOnly || status !== "available";
 
           return (
             <button
@@ -255,15 +255,19 @@ export default function AvailabilityCalendar({
               aria-label={`${new Intl.DateTimeFormat("en", {
                 dateStyle: "full",
               }).format(date)}${
-                !isLocked && status === "booked"
+                !readOnly && status === "booked"
                   ? ", booked"
-                  : !isLocked && status === "past"
+                  : !readOnly && status === "past"
                     ? ", unavailable"
                     : ""
               }`}
               disabled={isDisabled}
-              onClick={() => onDateSelect(value)}
-              onDoubleClick={() => onDateDoubleClick(value)}
+              onClick={() => {
+                if (!readOnly) onDateSelect(value);
+              }}
+              onDoubleClick={() => {
+                if (!readOnly) onDateDoubleClick(value);
+              }}
             >
               {date.getDate()}
             </button>

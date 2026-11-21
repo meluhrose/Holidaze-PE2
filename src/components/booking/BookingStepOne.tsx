@@ -1,28 +1,9 @@
-
 import { Link } from "react-router-dom";
-import type { Venue, Booking } from "../../types/venue";
-import type { BookingDetails } from "../../types/booking";
-import type { GuestDetails } from "./GuestDetailsForm";
-import type { BookingValidationErrors } from "../../utils/bookingValidation";
-import type { GuestValidationErrors } from "../../utils/guestValidation";
-import StayDetailsForm from "./StayDetailForm";
+import type { BookingStepOneProps } from "../../types/booking";
+
 import GuestDetailsForm from "./GuestDetailsForm";
 import StaySummaryCard from "./StaySummaryCard";
-
-interface BookingStepOneProps {
-  venue: Venue;
-  stayDetails: BookingDetails;
-  guestDetails: GuestDetails;
-  bookings: Booking[];
-  availabilityLoading: boolean;
-  availabilityError: string | null;
-  onRetryAvailability: () => void;
-  onStayChange: (details: BookingDetails) => void;
-  onGuestChange: (details: GuestDetails) => void;
-  onContinue: () => void;
-  validationErrors: BookingValidationErrors;
-  guestValidationErrors: GuestValidationErrors;
-}
+import StayDetailsForm from "./StayDetailForm";
 
 export default function BookingStepOne({
   venue,
@@ -52,13 +33,13 @@ export default function BookingStepOne({
             availabilityLoading={availabilityLoading}
             availabilityError={availabilityError}
             onRetryAvailability={onRetryAvailability}
-            onCheckInChange={(value) =>
+            onCheckInChange={(value: string) =>
               onStayChange({ ...stayDetails, checkIn: value })
             }
-            onCheckOutChange={(value) =>
+            onCheckOutChange={(value: string) =>
               onStayChange({ ...stayDetails, checkOut: value })
             }
-            onGuestsChange={(value) =>
+            onGuestsChange={(value: number) =>
               onStayChange({ ...stayDetails, guests: value })
             }
             validationErrors={validationErrors}
