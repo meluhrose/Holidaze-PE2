@@ -5,10 +5,19 @@ export default function GuestDetailsForm({
   onChange,
   validationErrors,
 }: GuestDetailsFormProps) {
+
+  function formatPhoneNumber(value: string) {
+    const digits = value.replace(/\D/g, "").slice(0, 8);
+
+    return digits
+      .replace(/^(\d{3})(\d)/, "$1-$2")
+      .replace(/^(\d{3})-(\d{2})(\d)/, "$1-$2-$3");
+  }
+
   function updateField(field: keyof GuestDetails, value: string) {
     onChange({
       ...details,
-      [field]: value,
+      [field]: field === "phone" ? formatPhoneNumber(value) : value,
     });
   }
 
@@ -35,7 +44,7 @@ export default function GuestDetailsForm({
             className={`form-control booking-input ${
               validationErrors.firstName ? "is-invalid" : ""
             }`}
-            placeholder="Jane"
+            placeholder="Name"
             autoComplete="given-name"
             value={details.firstName}
             onChange={(event) =>
@@ -71,7 +80,7 @@ export default function GuestDetailsForm({
             className={`form-control booking-input ${
               validationErrors.lastName ? "is-invalid" : ""
             }`}
-            placeholder="Doe"
+            placeholder="Surname"
             autoComplete="family-name"
             value={details.lastName}
             onChange={(event) =>
@@ -143,19 +152,18 @@ export default function GuestDetailsForm({
             className={`form-control booking-input ${
               validationErrors.phone ? "is-invalid" : ""
             }`}
-            placeholder="+1 (555) 012-3456"
-            autoComplete="tel"
+            placeholder="123-45-678"
+            autoComplete="tel-national"
+            inputMode="numeric"
+            maxLength={10}
             value={details.phone}
-            onChange={(event) =>
-              updateField("phone", event.target.value)
-            }
+            onChange={(event) => updateField("phone", event.target.value)}
             aria-invalid={Boolean(validationErrors.phone)}
             aria-describedby={
               validationErrors.phone ? "phone-error" : undefined
             }
             required
           />
-
           {validationErrors.phone && (
             <div
               id="phone-error"

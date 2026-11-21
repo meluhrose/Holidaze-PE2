@@ -11,25 +11,34 @@ export function validateGuestDetails(
   details: GuestDetails
 ): GuestValidationErrors {
   const errors: GuestValidationErrors = {};
+  const phoneDigits = details.phone.replace(/\D/g, "");
 
   if (!details.firstName.trim()) {
     errors.firstName = "First name is required.";
+  } else if (details.firstName.trim().length < 2) {
+    errors.firstName = "First name must be at least 2 characters.";
+  } else if (!/^[A-Za-z]+$/.test(details.firstName.trim())) {
+    errors.firstName = "First name must contain only letters.";
   }
 
   if (!details.lastName.trim()) {
     errors.lastName = "Last name is required.";
+  } else if (details.lastName.trim().length < 2) {
+    errors.lastName = "Last name must be at least 2 characters.";
+  } else if (!/^[A-Za-z]+$/.test(details.lastName.trim())) {
+    errors.lastName = "Last name must contain only letters.";
   }
 
   if (!details.email.trim()) {
     errors.email = "Email address is required.";
   } else if (!/^[^\s@]+@stud\.noroff\.no$/i.test(details.email.trim())) {
-    errors.email = "Please enter a valid email address.";
+    errors.email = "Must be a stud.noroff.no email.";
   }
 
   if (!details.phone.trim()) {
-    errors.phone = "Phone number is required.";
-  } else if (!/^\+?[0-9]{8,15}$/.test(details.phone.trim())) {
-    errors.phone = "Please enter a valid phone number.";
+    errors.phone = "Please enter a phone number.";
+  } else if (phoneDigits.length !== 8) {
+    errors.phone = "Phone number must be 8 digits.";  
   }
 
   return errors;

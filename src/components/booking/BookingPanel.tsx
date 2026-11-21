@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import type { BookingPanelProps } from "../../types/booking";
 import { useAuth } from "../../context/AuthContext";
@@ -173,18 +173,6 @@ export default function BookingPanel({
           {loginError}{" "}
         </p>
       )}
-          <Link
-            to="/login"
-            state={{
-              from: `/booking/${venue.id}`,
-              bookingDetails: {
-                checkIn,
-                checkOut,
-                guests,
-              },
-            }}>
-            Click here to log in.
-        </Link>
     </aside>
   );
 }
