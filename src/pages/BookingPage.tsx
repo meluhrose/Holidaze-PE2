@@ -69,7 +69,7 @@ export function BookingPage() {
       venue.maxGuests,
       bookings,
       availabilityLoading,
-      availabilityError
+      availabilityError,
     );
 
     if (isValid) {
@@ -94,11 +94,7 @@ export function BookingPage() {
   }
 
   if (loading) {
-    return (
-      <p className="text-center py-5">
-        Loading your stay...
-      </p>
-    );
+    return <p className="text-center py-5">Loading your stay...</p>;
   }
 
   if (error || !venue) {
@@ -123,10 +119,7 @@ export function BookingPage() {
         <BookingProgress currentStep={step} />
 
         {step === 1 && availabilityError && (
-          <div
-            className="alert alert-danger mt-4"
-            role="alert"
-          >
+          <div className="alert alert-danger mt-4" role="alert">
             <p className="mb-2">{availabilityError}</p>
             <button
               type="button"
@@ -159,10 +152,7 @@ export function BookingPage() {
         {step === 2 && (
           <>
             {confirmationError && (
-              <div
-                className="alert alert-danger mt-4"
-                role="alert"
-              >
+              <div className="alert alert-danger mt-4" role="alert">
                 {confirmationError}
               </div>
             )}

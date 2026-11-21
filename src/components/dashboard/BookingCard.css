@@ -1,0 +1,62 @@
+/* Booking card spacing */
+.customer-booking-card + .customer-booking-card {
+  border-top: 1px solid var(--color-border);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+/* Booking card image and placeholder styles */
+.customer-booking-image,
+.customer-booking-image-placeholder {
+  width: 104px;
+  height: 94px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.customer-booking-image-placeholder {
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+/* Booking card styles */
+.customer-booking-details {
+  min-width: 0;
+}
+
+.customer-booking-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-lg);
+}
+
+.customer-booking-location {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+.customer-booking-dates {
+  font-size: var(--fs-body-sm);
+}
+
+.customer-booking-price {
+  font-size: var(--fs-h5);
+  color: var(--color-accent);
+}
+
+/* Responsive styles */
+@media (max-width: 575.98px) {
+  .customer-booking-image,
+  .customer-booking-image-placeholder {
+    width: 85px;
+    height: 85px;
+  }
+
+  .customer-booking-name {
+    font-size: var(--fs-body-md);
+  }
+
+  .customer-booking-price {
+    font-size: var(--fs-body-lg);
+  }
+}

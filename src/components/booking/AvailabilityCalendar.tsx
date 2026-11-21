@@ -55,7 +55,7 @@ function getDatesForMonth(month: Date) {
   });
 }
 
-//Booking ranges are derived from the bookings array. 
+//Booking ranges are derived from the bookings array.
 function toRanges(bookings: Booking[]) {
   return bookings.map((booking) => ({
     from: booking.dateFrom.slice(0, 10),
@@ -92,7 +92,7 @@ export default function AvailabilityCalendar({
   onDateDoubleClick,
   readOnly = false,
 }: AvailabilityCalendarProps) {
-    //Get today's date 
+  //Get today's date
   const today = getToday();
 
   const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -126,27 +126,27 @@ export default function AvailabilityCalendar({
   }
 
   function getStatus(date: Date) {
-  const value = toDateValue(date);
+    const value = toDateValue(date);
 
-  // Past dates cannot be selected
-  if (date < today) return "past";
+    // Past dates cannot be selected
+    if (date < today) return "past";
 
-  // Existing booked nights are unavailable
-  if (isNightBooked(value, ranges)) {
-    return "booked";
-  }
-
-  // When choosing checkout, only allow valid ranges
-  if (choosingCheckOut) {
-    if (value <= checkIn) return "past";
-
-    if (!stayIsFree(checkIn, value, ranges)) {
-      return "past";
+    // Existing booked nights are unavailable
+    if (isNightBooked(value, ranges)) {
+      return "booked";
     }
-  }
 
-  return "available";
-}
+    // When choosing checkout, only allow valid ranges
+    if (choosingCheckOut) {
+      if (value <= checkIn) return "past";
+
+      if (!stayIsFree(checkIn, value, ranges)) {
+        return "past";
+      }
+    }
+
+    return "available";
+  }
 
   return (
     <div
@@ -171,7 +171,11 @@ export default function AvailabilityCalendar({
           value={visibleMonth.getMonth()}
           onChange={(event) =>
             setVisibleMonth(
-              new Date(visibleMonth.getFullYear(), Number(event.target.value), 1),
+              new Date(
+                visibleMonth.getFullYear(),
+                Number(event.target.value),
+                1,
+              ),
             )
           }
         >
@@ -201,7 +205,12 @@ export default function AvailabilityCalendar({
           ))}
         </select>
 
-        <button type="button" className="calendar-nav" aria-label="Next month" onClick={() => changeMonth(1)}>
+        <button
+          type="button"
+          className="calendar-nav"
+          aria-label="Next month"
+          onClick={() => changeMonth(1)}
+        >
           ›
         </button>
       </div>
@@ -231,8 +240,14 @@ export default function AvailabilityCalendar({
         {dates.map((date) => {
           const value = toDateValue(date);
           const status = getStatus(date);
-          const isSelected = status !== "booked" && (value === checkIn || value === checkOut);
-          const isInRange = status !== "booked" && checkIn && checkOut && value > checkIn && value < checkOut;
+          const isSelected =
+            status !== "booked" && (value === checkIn || value === checkOut);
+          const isInRange =
+            status !== "booked" &&
+            checkIn &&
+            checkOut &&
+            value > checkIn &&
+            value < checkOut;
           const isOutsideMonth = date.getMonth() !== visibleMonth.getMonth();
           const isDisabled = readOnly || status !== "available";
 

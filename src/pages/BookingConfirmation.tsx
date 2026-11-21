@@ -22,9 +22,7 @@ export default function BookingConfirmationPage() {
   return (
     <main className="booking-page flex-grow-1">
       <div className="container py-5">
-        <h1 className="booking-page-title mb-4">
-          Your booking confirmation
-        </h1>
+        <h1 className="booking-page-title mb-4">Your booking confirmation</h1>
 
         <BookingConfirmation
           venue={booking.venue}

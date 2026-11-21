@@ -1,10 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { getVenueById } from "../api/venues";
 import type { Venue } from "../types/venue";
 import VenueDetails from "../components/venues/VenueDetails";
-
 
 function VenueDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -17,7 +15,6 @@ function VenueDetailsPage() {
   const initialCheckIn = searchParams.get("checkIn");
   const initialCheckOut = searchParams.get("checkOut");
   const initialGuests = searchParams.get("guests");
-
 
   useEffect(() => {
     async function fetchVenue() {
@@ -80,11 +77,12 @@ function VenueDetailsPage() {
   }
 
   return (
-    <VenueDetails venue={venue}
-     initialCheckIn={initialCheckIn}
-     initialCheckOut={initialCheckOut}
-     initialGuests={initialGuests}
-     />
+    <VenueDetails
+      venue={venue}
+      initialCheckIn={initialCheckIn}
+      initialCheckOut={initialCheckOut}
+      initialGuests={initialGuests}
+    />
   );
 }
 

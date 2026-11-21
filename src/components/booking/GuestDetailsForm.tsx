@@ -5,7 +5,6 @@ export default function GuestDetailsForm({
   onChange,
   validationErrors,
 }: GuestDetailsFormProps) {
-
   function formatPhoneNumber(value: string) {
     const digits = value.replace(/\D/g, "").slice(0, 8);
 
@@ -23,9 +22,7 @@ export default function GuestDetailsForm({
 
   return (
     <section className="booking-card bg-white border rounded-4 p-4">
-      <h2 className="booking-section-title mb-3">
-        Guest contact information
-      </h2>
+      <h2 className="booking-section-title mb-3">Guest contact information</h2>
 
       <p className="small text-secondary mb-3">
         Your booking confirmation will be sent to this email.
@@ -47,9 +44,7 @@ export default function GuestDetailsForm({
             placeholder="Name"
             autoComplete="given-name"
             value={details.firstName}
-            onChange={(event) =>
-              updateField("firstName", event.target.value)
-            }
+            onChange={(event) => updateField("firstName", event.target.value)}
             aria-invalid={Boolean(validationErrors.firstName)}
             aria-describedby={
               validationErrors.firstName ? "firstName-error" : undefined
@@ -83,9 +78,7 @@ export default function GuestDetailsForm({
             placeholder="Surname"
             autoComplete="family-name"
             value={details.lastName}
-            onChange={(event) =>
-              updateField("lastName", event.target.value)
-            }
+            onChange={(event) => updateField("lastName", event.target.value)}
             aria-invalid={Boolean(validationErrors.lastName)}
             aria-describedby={
               validationErrors.lastName ? "lastName-error" : undefined
@@ -119,9 +112,7 @@ export default function GuestDetailsForm({
             placeholder="example@stud.noroff.no"
             autoComplete="email"
             value={details.email}
-            onChange={(event) =>
-              updateField("email", event.target.value)
-            }
+            onChange={(event) => updateField("email", event.target.value)}
             aria-invalid={Boolean(validationErrors.email)}
             aria-describedby={
               validationErrors.email ? "guestEmail-error" : undefined
@@ -177,10 +168,7 @@ export default function GuestDetailsForm({
 
         {/* Special requests - optional */}
         <div className="col-12">
-          <label
-            htmlFor="specialRequests"
-            className="form-label fw-semibold"
-          >
+          <label htmlFor="specialRequests" className="form-label fw-semibold">
             Special requests (optional)
           </label>
 

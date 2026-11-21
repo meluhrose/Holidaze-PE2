@@ -1,10 +1,17 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useCustomerBookings } from "../../hooks/useCustomerBookings";
 import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
+import BookingCard from "../../components/dashboard/BookingCard";
 import "./customerdashboard.css";
 
 export default function CustomerDashboard() {
-  const { isLoggedIn, user } = useAuth();
+  const { isLoggedIn, user, accessToken } = useAuth();
+
+  const { bookings, loading, error, retryBookings } = useCustomerBookings(
+    user?.name,
+    accessToken,
+  );
 
   if (!isLoggedIn || !user) {
     return <Navigate to="/login" replace />;
@@ -19,40 +26,58 @@ export default function CustomerDashboard() {
     .join("")
     .toUpperCase();
 
+  // Separate upcoming and completed bookings
+  const now = new Date();
+
+  const upcomingBookings = bookings
+    .filter((booking) => new Date(booking.dateTo) >= now)
+    .sort(
+      (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime(),
+    );
+
+  const pastBookings = bookings
+    .filter((booking) => new Date(booking.dateTo) < now)
+    .sort(
+      (a, b) => new Date(b.dateTo).getTime() - new Date(a.dateTo).getTime(),
+    );
+
   return (
     <main className="flex-grow-1 py-5 dashboard-main">
       <div className="container">
         {/* Dashboard Header */}
         <div className="mb-5">
           <h1 className="fw-bold mb-2 dashboard-title">Customer dashboard</h1>
-          <p className="dashboard-subtitle">Manage your profile, upcoming stays and booking history.</p>
+          <p className="dashboard-subtitle">
+            Manage your profile, upcoming stays and booking history.
+          </p>
         </div>
+
         <div className="row g-4">
-          {/* Left Column - Profile & Details */}
-          <div className="col-lg-3">
+          {/* Left Column - Profile */}
+          <div className="col-12 col-lg-3">
             {/* User Card */}
             <div className="card border-0 shadow-sm mb-4 dashboard-card">
               <div className="card-body p-4">
                 <div className="mb-4">
-      <div className="profile-avatar-wrapper">
-  {user.avatar?.url ? (
-    <img
-      src={user.avatar.url}
-      alt={user.avatar.alt || "Profile avatar"}
-      className="profile-avatar"
-    />
-  ) : (
-    <div className="profile-avatar-placeholder">
-      {initials}
-    </div>
-  )}
+                  <div className="profile-avatar-wrapper">
+                    {user.avatar?.url ? (
+                      <img
+                        src={user.avatar.url}
+                        alt={user.avatar.alt || "Profile avatar"}
+                        className="profile-avatar"
+                      />
+                    ) : (
+                      <div className="profile-avatar-placeholder">
+                        {initials}
+                      </div>
+                    )}
 
-  <AvatarUpdate />
-</div>
-                  <h4 className="mb-1 fw-bold">{user.name}</h4>
-                  <p className="text-muted small mb-1">{user.email}</p>
-                  <p className="text-muted small">Member since 2023</p>
+                    <AvatarUpdate />
+                  </div>
                 </div>
+
+                <h4 className="mb-1 fw-bold">{user.name}</h4>
+                <p className="text-muted small mb-0">{user.email}</p>
               </div>
             </div>
 
@@ -60,96 +85,139 @@ export default function CustomerDashboard() {
             <div className="card border-0 shadow-sm dashboard-card">
               <div className="card-body p-4">
                 <h5 className="card-title fw-bold mb-3">Profile details</h5>
-                
+
                 <div className="mb-3">
-                  <label className="form-label details-form-label">Full name</label>
-                  <input 
-                    type="text" 
-                    className="form-control details-form-input" 
+                  <label
+                    htmlFor="profile-name"
+                    className="form-label details-form-label"
+                  >
+                    Username
+                  </label>
+                  <input
+                    id="profile-name"
+                    type="text"
+                    className="form-control details-form-input"
                     value={user.name}
                     readOnly
                   />
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label details-form-label">E-mail</label>
-                  <input 
-                    type="email" 
-                    className="form-control details-form-input" 
+                  <label
+                    htmlFor="profile-email"
+                    className="form-label details-form-label"
+                  >
+                    E-mail
+                  </label>
+                  <input
+                    id="profile-email"
+                    type="email"
+                    className="form-control details-form-input"
                     value={user.email}
                     readOnly
                   />
                 </div>
 
                 <div className="mb-4">
-                  <label className="form-label details-form-label">Phone number</label>
-                  <input 
-                    type="tel" 
-                    className="form-control details-form-input" 
-                    placeholder="+1 (555) 012-3456"
+                  <label
+                    htmlFor="profile-phone"
+                    className="form-label details-form-label"
+                  >
+                    Phone number
+                  </label>
+                  <input
+                    id="profile-phone"
+                    type="tel"
+                    className="form-control details-form-input"
+                    placeholder="Not provided"
+                    readOnly
                   />
                 </div>
 
-                <button className="primary-accent-btn w-100 fw-bold">
-                  Save changes
+                {/* Profile editing will be implemented later */}
+                <button
+                  type="button"
+                  className="primary-accent-btn w-100 fw-bold"
+                  disabled
+                >
+                  Edit profile
                 </button>
               </div>
             </div>
           </div>
 
           {/* Right Column - Bookings */}
-          <div className="col-lg-9">
+          <div className="col-12 col-lg-9">
             {/* Your Next Escape */}
-            <div className="card border-0 shadow-sm mb-4 dashboard-card">
+            <section className="card border-0 shadow-sm mb-4 dashboard-card">
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between align-items-center mb-4">
                   <h5 className="card-title fw-bold mb-0">Your next escape</h5>
-                  <span className="badge-upcoming">Upcoming</span>
+
+                  {upcomingBookings.length > 0 && (
+                    <span className="badge-upcoming">Upcoming</span>
+                  )}
                 </div>
 
-                <div className="row align-items-center">
-                  <div className="col-md-4 mb-3 mb-md-0">
-                    <img 
-                      src="assets/oceanic-resort.jpg" 
-                      alt="Oceanic Resort" 
-                      className="img-fluid rounded booking-image" 
+                {loading && (
+                  <p className="text-muted" role="status">
+                    Loading your bookings...
+                  </p>
+                )}
+
+                {error && (
+                  <div className="alert alert-danger" role="alert">
+                    <p className="mb-2">{error}</p>
+                    <button
+                      type="button"
+                      className="btn btn-outline-danger btn-sm"
+                      onClick={retryBookings}
+                    >
+                      Try again
+                    </button>
+                  </div>
+                )}
+
+                {!loading && !error && upcomingBookings.length === 0 && (
+                  <p className="text-muted mb-0">
+                    You don't have any upcoming bookings.
+                  </p>
+                )}
+
+                {!loading &&
+                  !error &&
+                  upcomingBookings.map((booking) => (
+                    <BookingCard
+                      key={booking.id}
+                      booking={booking}
+                      status="Upcoming"
                     />
-                  </div>
-                  <div className="col-md-8">
-                    <h6 className="fw-bold mb-1">Oceanic Resort</h6>
-                    <p className="small text-muted mb-2">Outdoor suite · Room 2 · Malibu, California</p>
-                    <p className="small text-muted mb-2">07–04 December 2020 · 2 guests</p>
-                    <h5 className="fw-bold price-text mb-3">$200.00</h5>
-                    <button className="secondary-btn">View booking</button>
-                  </div>
-                </div>
+                  ))}
               </div>
-            </div>
+            </section>
 
             {/* Booking History */}
-            <div className="card border-0 shadow-sm dashboard-card">
+            <section className="card border-0 shadow-sm dashboard-card">
               <div className="card-body p-4">
                 <h5 className="card-title fw-bold mb-4">Booking history</h5>
-                
-                {/* Booking Item 1 */}
-                <div className="booking-item mb-4 pb-4">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center">
-                      <p className="booking-image">+++</p>
-                      <div>
-                        <h6 className="fw-bold mb-1">Ocean View Room</h6>
-                        <p className="small text-muted mb-1">Beachfront Resort · Miami, USA</p>
-                        <p className="small text-muted">16–29 Aug 2020 · 2 guests</p>
-                      </div>
-                    </div>
-                    <div className="text-end">
-                      <h6 className="fw-bold mb-2">$420.00</h6>
-                      <span className="badge-status">Completed</span>
-                    </div>
-                  </div>
-                </div>
+
+                {!loading && !error && pastBookings.length === 0 && (
+                  <p className="text-muted mb-0">
+                    You don't have any previous stays.
+                  </p>
+                )}
+
+                {!loading &&
+                  !error &&
+                  pastBookings.map((booking) => (
+                    <BookingCard
+                      key={booking.id}
+                      booking={booking}
+                      status="Completed"
+                    />
+                  ))}
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>

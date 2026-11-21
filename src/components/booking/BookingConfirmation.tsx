@@ -8,21 +8,22 @@ export default function BookingConfirmation({
   stayDetails,
   guestDetails,
 }: BookingConfirmationProps) {
-  const total = venue.price * Math.max(
-    0,
-    Math.round(
-      (new Date(`${stayDetails.checkOut}T00:00:00`).getTime() -
-        new Date(`${stayDetails.checkIn}T00:00:00`).getTime()) /
-        86_400_000
-    )
-  );
+  const total =
+    venue.price *
+    Math.max(
+      0,
+      Math.round(
+        (new Date(`${stayDetails.checkOut}T00:00:00`).getTime() -
+          new Date(`${stayDetails.checkIn}T00:00:00`).getTime()) /
+          86_400_000,
+      ),
+    );
 
   return (
     <div className="row g-4 mt-2">
       {/* Left column */}
       <div className="col-12 col-lg-6 order-2 order-lg-1">
         <div className="d-flex flex-column gap-3">
-
           {/* Success message */}
           <section className="booking-card bg-white border rounded-4 p-4 text-center">
             <div className="booking-success-icon d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3">
@@ -49,18 +50,14 @@ export default function BookingConfirmation({
 
             <div className="d-flex justify-content-between gap-3">
               <span>Contact email</span>
-              <strong className="text-end">
-                {guestDetails.email}
-              </strong>
+              <strong className="text-end">{guestDetails.email}</strong>
             </div>
 
             <hr className="my-3" />
 
             <div className="d-flex justify-content-between gap-3">
               <span>Total price</span>
-              <strong className="text-end">
-                ${total.toFixed(2)}
-              </strong>
+              <strong className="text-end">${total.toFixed(2)}</strong>
             </div>
           </section>
 

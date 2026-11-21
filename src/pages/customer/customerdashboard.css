@@ -46,7 +46,6 @@
   object-fit: cover;
 }
 
-
 .profile-avatar-wrapper {
   position: relative;
   width: 120px;
@@ -64,7 +63,6 @@
   border-radius: 50%;
   object-fit: cover;
 }
-
 
 .profile-avatar {
   justify-content: left;
@@ -135,7 +133,7 @@
 
 /* Badge Styling */
 .badge-upcoming {
-  background-color: #E4F0EE;
+  background-color: #e4f0ee;
   color: var(--color-accent);
   font-size: var(--fs-body-sm);
   padding: 0.35rem 0.65rem;
@@ -144,13 +142,12 @@
 }
 
 .badge-status {
-  background-color: #EDEBD7;
+  background-color: #edebd7;
   color: var(--color-text-muted);
   font-size: var(--fs-body-sm);
   padding: 0.35rem 0.65rem;
   border-radius: var(--radius-pill);
   font-weight: var(--font-weight-semibold);
-
 }
 
 /* Booking Image */
@@ -170,11 +167,10 @@
 
 /* Booking Item */
 .booking-item {
-  border: 1px solid var(--border) ;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1rem;
 }
-
 
 /* Price Text */
 .price-text {

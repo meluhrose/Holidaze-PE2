@@ -20,17 +20,13 @@ export default function StayDetailsForm({
 }: StayDetailsFormProps) {
   const today = toInputValue(new Date());
 
-  const handleGuestsChange = (
-    event: ChangeEvent<HTMLSelectElement>
-  ) => {
+  const handleGuestsChange = (event: ChangeEvent<HTMLSelectElement>) => {
     onGuestsChange(Number(event.target.value));
   };
 
   return (
     <section className="booking-card bg-white border rounded-4 p-4">
-      <h2 className="booking-section-title mb-3">
-        Your stay details
-      </h2>
+      <h2 className="booking-section-title mb-3">Your stay details</h2>
 
       <div className="row g-3 mt-1">
         {/* Check-in */}
@@ -47,20 +43,20 @@ export default function StayDetailsForm({
             }`}
             value={checkIn}
             min={today}
-            onChange={(event) =>
-              onCheckInChange(event.target.value)
-            }
+            onChange={(event) => onCheckInChange(event.target.value)}
             aria-invalid={Boolean(validationErrors.checkIn)}
             aria-describedby={
               validationErrors.checkIn ? "checkIn-error" : undefined
             }
-            required/>
+            required
+          />
 
           {validationErrors.checkIn && (
             <div
               id="checkIn-error"
               className="invalid-feedback d-block"
-              role="alert">
+              role="alert"
+            >
               {validationErrors.checkIn}
             </div>
           )}
@@ -80,14 +76,13 @@ export default function StayDetailsForm({
             }`}
             value={checkOut}
             min={checkIn > today ? checkIn : today}
-            onChange={(event) =>
-              onCheckOutChange(event.target.value)
-            }
+            onChange={(event) => onCheckOutChange(event.target.value)}
             aria-invalid={Boolean(validationErrors.checkOut)}
             aria-describedby={
               validationErrors.checkOut ? "checkOut-error" : undefined
             }
-            required/>
+            required
+          />
 
           {validationErrors.checkOut && (
             <div
@@ -116,15 +111,15 @@ export default function StayDetailsForm({
             aria-invalid={Boolean(validationErrors.guests)}
             aria-describedby={
               validationErrors.guests ? "guests-error" : undefined
-            }>
-            {Array.from(
-              { length: maxGuests },
-              (_, index) => index + 1
-            ).map((count) => (
-              <option key={count} value={count}>
-                {count} {count === 1 ? "guest" : "guests"}
-              </option>
-            ))}
+            }
+          >
+            {Array.from({ length: maxGuests }, (_, index) => index + 1).map(
+              (count) => (
+                <option key={count} value={count}>
+                  {count} {count === 1 ? "guest" : "guests"}
+                </option>
+              ),
+            )}
           </select>
 
           {validationErrors.guests && (
@@ -148,7 +143,8 @@ export default function StayDetailsForm({
             id="roomType"
             className="booking-form-input form-select booking-input"
             defaultValue=""
-            disabled>
+            disabled
+          >
             <option value="">Not available</option>
           </select>
         </div>

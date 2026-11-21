@@ -53,10 +53,7 @@ export default function BookingStepOne({
 
           {/* Navigation buttons */}
           <div className="d-flex justify-content-between align-items-center gap-3 mt-3">
-            <Link
-              to={`/venues/${venue.id}`}
-              className="booking-back-btn"
-            >
+            <Link to={`/venues/${venue.id}`} className="booking-back-btn">
               ← Back to venue
             </Link>
 

@@ -1,4 +1,3 @@
-
 ## Figma Design
 
 The Holidaze interface was designed in Figma before development. The design process included wireframes, a style guide, responsive prototypes, and reusable components to create a consistent and accessible user experience.
@@ -8,6 +7,7 @@ The Holidaze interface was designed in Figma before development. The design proc
 Wireframes were created to establish the structure and layout of the application before applying visual styling. They helped define the placement of navigation, content, venue information, booking functionality, forms, and other key elements.
 
 **Wireframe includes:**
+
 - Homepage layout
 - Venue listing and search
 - Venue details
@@ -22,6 +22,7 @@ Wireframes were created to establish the structure and layout of the application
 A reusable style guide was created to establish consistent design rules throughout the application.
 
 **The style guide includes:**
+
 - Colour palette
 - Typography
 - Buttons and interactive states
@@ -43,6 +44,7 @@ The prototypes cover the experiences of:
 ### Figma
 
 🔗 **[View the complete Holidaze Figma Design](https://www.figma.com/design/2GZkA2lC9ZpJcwhBqWAK7d/Holidaze?node-id=125-19194&t=X0A9K3twfDvNOxAK-1)**
+
 ### Design Preview
 
 <p align="center">

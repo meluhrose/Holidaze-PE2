@@ -65,7 +65,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background:var(--color-text-light);
+  background: var(--color-text-light);
 }
 
 .calendar-heading {
@@ -77,14 +77,14 @@
 }
 
 .calendar-heading select {
-    width: 87px;
-    padding: 2px 4px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--color-text-light);
-    color: var(--color-text);
-    font: inherit;
-    font-size: var(--fs-body-sm);
+  width: 87px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-text-light);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-body-sm);
 }
 
 .calendar-nav {

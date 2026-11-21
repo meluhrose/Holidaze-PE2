@@ -8,7 +8,7 @@ import Register from "./pages/auth/RegisterPage";
 import CustomerDashboard from "./pages/customer/CustomerDashboard";
 import ManagerDashboard from "./pages/manager/ManagerDashboard";
 import { BookingPage } from "./pages/BookingPage";
-import BookingConfirmationPage from "./pages/BookingConfirmation"; 
+import BookingConfirmationPage from "./pages/BookingConfirmation";
 
 function App() {
   return (
@@ -22,7 +22,10 @@ function App() {
       <Route path="/customerdashboard" element={<CustomerDashboard />} />
       <Route path="/managerdashboard" element={<ManagerDashboard />} />
       <Route path="/booking/:venueId" element={<BookingPage />} />
-      <Route path="/booking/confirmation" element={<BookingConfirmationPage />} />
+      <Route
+        path="/booking/confirmation"
+        element={<BookingConfirmationPage />}
+      />
     </Routes>
   );
 }

@@ -63,11 +63,7 @@ export function useCreateBooking({
     }
 
     // Validate guests
-    if (
-      !Number.isInteger(guests) ||
-      guests < 1 ||
-      guests > venue.maxGuests
-    ) {
+    if (!Number.isInteger(guests) || guests < 1 || guests > venue.maxGuests) {
       setBookingError("Invalid number of guests.");
       return;
     }
@@ -86,7 +82,7 @@ export function useCreateBooking({
 
       if (!stayIsFree(checkIn, checkOut, latestBookings)) {
         setBookingError(
-          "These dates are no longer available. Please select another date range."
+          "These dates are no longer available. Please select another date range.",
         );
         return;
       }
@@ -99,7 +95,7 @@ export function useCreateBooking({
           guests,
           venueId: venue.id,
         },
-        accessToken
+        accessToken,
       );
 
       setBookingSuccess("Your booking was successfully created!");
@@ -116,7 +112,7 @@ export function useCreateBooking({
       setBookingError(
         err instanceof Error
           ? err.message
-          : "Something went wrong while creating your booking."
+          : "Something went wrong while creating your booking.",
       );
     } finally {
       setIsSubmitting(false);

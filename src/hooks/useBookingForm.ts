@@ -14,10 +14,10 @@ import {
   type GuestValidationErrors,
 } from "../utils/guestValidation";
 
-
 export function useBookingForm({ initialStay }: UseBookingFormProps) {
-  const [stayDetails, setStayDetails] =
-    useState<BookingDetails | null>(initialStay);
+  const [stayDetails, setStayDetails] = useState<BookingDetails | null>(
+    initialStay,
+  );
 
   const [guestDetails, setGuestDetails] = useState<GuestDetails>({
     firstName: "",
@@ -49,17 +49,13 @@ export function useBookingForm({ initialStay }: UseBookingFormProps) {
     maxGuests: number,
     bookings: Booking[],
     availabilityLoading: boolean,
-    availabilityError: string | null
+    availabilityError: string | null,
   ) {
     if (!currentStay) return false;
 
     const guestErrors = validateGuestDetails(guestDetails);
 
-    const stayErrors = validateBookingDetails(
-      currentStay,
-      maxGuests,
-      bookings
-    );
+    const stayErrors = validateBookingDetails(currentStay, maxGuests, bookings);
 
     if (availabilityLoading || availabilityError) {
       stayErrors.availability = availabilityError

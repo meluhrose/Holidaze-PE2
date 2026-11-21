@@ -27,21 +27,19 @@ export function useBookingPanel({
       : Math.min(2, venue.maxGuests);
   });
 
-  const { bookings, loading, error, retryBookings } =
-    useVenueAvailability(venue.id);
-
-  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(
-    null
+  const { bookings, loading, error, retryBookings } = useVenueAvailability(
+    venue.id,
   );
+
+  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const todayValue = toInputValue(new Date());
 
   const nights =
     checkIn && checkOut
       ? Math.round(
-          (parseDate(checkOut).getTime() -
-            parseDate(checkIn).getTime()) /
-            86_400_000
+          (parseDate(checkOut).getTime() - parseDate(checkIn).getTime()) /
+            86_400_000,
         )
       : 0;
 
