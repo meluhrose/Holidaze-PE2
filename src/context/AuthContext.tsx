@@ -1,9 +1,10 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { UpdatedAvatarData, User } from "../types/auth";
 import {
   updateUserAvatar as updateUserAvatarAPI,
+  updateUserBio as updateUserProfileAPI,
   getUserProfile,
 } from "../api/auth";
+import type { UpdatedAvatarData, User } from "../types/auth";
 
 interface AuthContextType {
   isLoggedIn: boolean;
@@ -11,6 +12,7 @@ interface AuthContextType {
   accessToken: string | null;
   login: (userData: User, token: string) => Promise<void>;
   updateUserAvatar: (avatarData: UpdatedAvatarData) => Promise<void>;
+  updateUserProfile: (userData: { bio: string }) => Promise<void>;
   logout: () => void;
 }
 
@@ -25,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const token = localStorage.getItem("accessToken");
     const name = localStorage.getItem("name");
     const email = localStorage.getItem("email");
+    const storedBio = localStorage.getItem("bio");
     const storedAvatar = localStorage.getItem("avatar");
     const storedVenueManager = localStorage.getItem("venueManager");
 
@@ -56,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return {
       name,
       email,
+      bio: storedBio ?? "",
       avatar,
       venueManager: storedVenueManager === "true",
     };
@@ -76,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem("name", updatedUser.name);
       localStorage.setItem("email", updatedUser.email);
       localStorage.setItem("avatar", JSON.stringify(updatedUser.avatar || {}));
+      localStorage.setItem("bio", updatedUser.bio ?? "");
       localStorage.setItem(
         "venueManager",
         String(updatedUser.venueManager || false),
@@ -116,6 +121,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const updateUserProfile = async (userData: { bio: string }) => {
+    if (!user || !accessToken) {
+      throw new Error("User must be logged in to update profile");
+    }
+
+    try {
+      const updatedProfile = await updateUserProfileAPI(
+        user.name,
+        userData.bio,
+        accessToken,
+      );
+
+      const updatedUser: User = {
+        ...user,
+        ...updatedProfile,
+      };
+
+      setUser(updatedUser);
+
+      localStorage.setItem("name", updatedUser.name);
+      localStorage.setItem("email", updatedUser.email);
+      localStorage.setItem("avatar", JSON.stringify(updatedUser.avatar ?? {}));
+      localStorage.setItem(
+        "venueManager",
+        String(updatedUser.venueManager ?? false),
+      );
+      localStorage.setItem("bio", updatedUser.bio ?? "");
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      throw error;
+    }
+  };
+
   const logout = () => {
     try {
       localStorage.removeItem("accessToken");
@@ -123,6 +161,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem("email");
       localStorage.removeItem("avatar");
       localStorage.removeItem("venueManager");
+      localStorage.removeItem("bio");
     } catch (error) {
       console.error("Error clearing auth state from localStorage:", error);
     }
@@ -134,7 +173,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <authContext.Provider
-      value={{ isLoggedIn, user, accessToken, login, logout, updateUserAvatar }}
+      value={{
+        isLoggedIn,
+        user,
+        accessToken,
+        login,
+        logout,
+        updateUserAvatar,
+        updateUserProfile,
+      }}
     >
       {children}
     </authContext.Provider>
