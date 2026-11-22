@@ -7,6 +7,7 @@ import { useCustomerBookings } from "../../hooks/useCustomerBookings";
 import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
 import BookingCard from "../../components/dashboard/BookingCard";
 import "./customerdashboard.css";
+import ProfileDetails from "../../components/dashboard/ProfileDetails";
 
 export default function CustomerDashboard() {
   const { isLoggedIn, user, accessToken } = useAuth();
@@ -158,72 +159,14 @@ export default function CustomerDashboard() {
 
                 <h4 className="mb-1 fw-bold">{user.name}</h4>
                 <p className="text-muted small mb-0">{user.email}</p>
+                {user.bio && (
+                  <p className="text-muted small mb-0 p-2">{user.bio}</p>
+                )}
               </div>
             </div>
 
             {/* Profile Details Card */}
-            <div className="card border-0 border-1 shadow-sm dashboard-card">
-              <div className="card-body p-4">
-                <h3 className="card-title fw-bold mb-3">Profile details</h3>
-
-                <div className="mb-3">
-                  <label
-                    htmlFor="profile-name"
-                    className="form-label details-form-label"
-                  >
-                    Username
-                  </label>
-                  <input
-                    id="profile-name"
-                    type="text"
-                    className="form-control details-form-input booking-input"
-                    value={user.name}
-                    readOnly
-                  />
-                </div>
-
-                <div className="mb-3">
-                  <label
-                    htmlFor="profile-email"
-                    className="form-label details-form-label"
-                  >
-                    E-mail
-                  </label>
-                  <input
-                    id="profile-email"
-                    type="email"
-                    className="form-control details-form-input booking-input"
-                    value={user.email}
-                    readOnly
-                  />
-                </div>
-
-                <div className="mb-4">
-                  <label
-                    htmlFor="profile-phone"
-                    className="form-label details-form-label"
-                  >
-                    Phone number
-                  </label>
-                  <input
-                    id="profile-phone"
-                    type="tel"
-                    className="form-control details-form-input booking-input"
-                    placeholder="Not provided"
-                    readOnly
-                  />
-                </div>
-
-                {/* Profile editing will be implemented later */}
-                <button
-                  type="button"
-                  className="primary-accent-btn w-100 fw-bold"
-                  disabled
-                >
-                  Edit profile
-                </button>
-              </div>
-            </div>
+            <ProfileDetails />
           </div>
 
           {/* Right Column - Bookings */}

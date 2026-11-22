@@ -112,6 +112,33 @@ export async function updateUserAvatar(
   return result.data;
 }
 
+export async function updateUserBio(
+  name: string,
+  bio: string,
+  accessToken: string,
+): Promise<User> {
+  const response = await fetch(
+    `${API_BASE_URL}/holidaze/profiles/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+      },
+      body: JSON.stringify({ bio }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(getErrorMessage(result, "Failed to update bio"));
+  }
+
+  return result.data;
+}
+
 export async function getUserProfile(
   name: string,
   accessToken: string,

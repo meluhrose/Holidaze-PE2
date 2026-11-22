@@ -18,6 +18,7 @@ export interface User {
   email: string;
   avatar?: Avatar;
   venueManager?: boolean;
+  bio?: string | null;
 }
 
 // Response structure for login API
