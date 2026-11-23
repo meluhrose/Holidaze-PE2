@@ -11,7 +11,7 @@ function LogoutButton() {
   };
 
   return (
-    <button onClick={handleLogout} className="primary-accent-btn">
+    <button onClick={handleLogout} className="logout-btn primary-btn">
       Logout
     </button>
   );

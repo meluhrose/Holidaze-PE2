@@ -74,36 +74,26 @@ export default function AvatarUpdate() {
     <div className="avatar-edit-container position-relative">
       {/* Camera button */}
 
+      {/* Camera / Close button */}
       <button
         type="button"
         className="avatar-edit-button"
-        aria-label="Change profile picture"
+        aria-label={showForm ? "Close avatar form" : "Change profile picture"}
         aria-expanded={showForm}
         onClick={() => {
-          setShowForm(!showForm);
+          setShowForm((previous) => !previous);
           setError("");
         }}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <i
+          className={showForm ? "bi bi-x-lg" : "bi bi-camera"}
           aria-hidden="true"
-        >
-          <path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3z" />
-          <circle cx="12" cy="13" r="3" />
-        </svg>
+        />
       </button>
 
       {/* Avatar update form */}
       {showForm && (
-        <div className="avatar-form-dropdown position-absolute start-50 translate-middle-x bg-white rounded-3 shadow p-3">
+        <div className="avatar-form-dropdown">
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
               <label htmlFor="avatarUrl" className="form-label">
@@ -113,7 +103,7 @@ export default function AvatarUpdate() {
               <input
                 id="avatarUrl"
                 type="url"
-                className="form-control"
+                className="form-control booking-input"
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
                 placeholder="https://example.com/image.jpg"
@@ -129,7 +119,7 @@ export default function AvatarUpdate() {
               <input
                 id="avatarAlt"
                 type="text"
-                className="form-control"
+                className="form-control booking-input"
                 value={avatarAlt}
                 onChange={(e) => setAvatarAlt(e.target.value)}
                 placeholder="Describe your avatar"
