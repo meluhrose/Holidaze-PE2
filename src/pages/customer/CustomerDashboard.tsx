@@ -4,16 +4,18 @@ import { useAuth } from "../../context/AuthContext";
 import { cancelBooking } from "../../api/bookings";
 import { categoriseBookings } from "../../utils/categoriseBookings";
 import { useCustomerBookings } from "../../hooks/useCustomerBookings";
-import AvatarUpdate from "../../components/dashboard/AvatarUpdate";
 import BookingCard from "../../components/dashboard/BookingCard";
-import "./customerdashboard.css";
-import ProfileDetails from "../../components/dashboard/ProfileDetails";
+import DashboardLayout from "../../components/dashboard/DashBoardLayout";
+import DashboardCard from "../../components/dashboard/DashboardCard";
+import "../../components/dashboard/dashboard.css";
 
 export default function CustomerDashboard() {
   const { isLoggedIn, user, accessToken } = useAuth();
+
   const [cancellingBookingId, setCancellingBookingId] = useState<string | null>(
     null,
   );
+
   const [cancellationError, setCancellationError] = useState<string | null>(
     null,
   );
@@ -41,6 +43,7 @@ export default function CustomerDashboard() {
   const { upcomingBookings, completedBookings } =
     categoriseBookings(visibleBookings);
 
+  // Open cancellation confirmation
   function handleCancelBooking(bookingId: string) {
     if (cancellationInProgress.current) return;
 
@@ -58,6 +61,7 @@ export default function CustomerDashboard() {
     setBookingToCancel(bookingId);
   }
 
+  // Confirm booking cancellation
   async function handleConfirmCancellation() {
     if (!bookingToCancel || cancellationInProgress.current) return;
 
@@ -100,6 +104,7 @@ export default function CustomerDashboard() {
           ? err.message
           : "Unable to cancel your booking. Please try again.",
       );
+
       setBookingToCancel(null);
     } finally {
       cancellationInProgress.current = false;
@@ -112,150 +117,94 @@ export default function CustomerDashboard() {
     return <Navigate to="/login" replace />;
   }
 
-  // Generate user initials
-  const initials = user.name
-    .trim()
-    .split(/\s+/)
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
   return (
-    <main className="flex-grow-1 py-5 dashboard-main">
-      <div className="container">
-        {/* Dashboard Header */}
-        <div className="mb-5">
-          <h1 className="fw-bold mb-2 dashboard-title">Customer dashboard</h1>
-          <p className="dashboard-subtitle">
-            Manage your profile, upcoming stays and booking history.
-          </p>
-        </div>
+    <>
+      <DashboardLayout
+        title="Customer dashboard"
+        subtitle="Manage your profile, upcoming stays and booking history."
+      >
+        {/* Your Next Escape */}
+        <DashboardCard
+          title="Your next escape"
+          className="mb-4"
+          action={
+            upcomingBookings.length > 0 && (
+              <span className="badge-upcoming">Upcoming</span>
+            )
+          }
+        >
+          {loading && (
+            <p className="text-muted" role="status">
+              Loading your bookings...
+            </p>
+          )}
 
-        <div className="row g-4">
-          {/* Left Column - Profile */}
-          <div className="col-12 col-lg-3">
-            {/* User Card */}
-            <div className="card border-0 shadow-sm mb-4 dashboard-card">
-              <div className="card-body p-4">
-                <div className="mb-4">
-                  <div className="profile-avatar-wrapper">
-                    {user.avatar?.url ? (
-                      <img
-                        src={user.avatar.url}
-                        alt={user.avatar.alt || "Profile avatar"}
-                        className="profile-avatar"
-                      />
-                    ) : (
-                      <div className="profile-avatar-placeholder">
-                        {initials}
-                      </div>
-                    )}
+          {error && (
+            <div className="alert alert-danger" role="alert">
+              <p className="mb-2">{error}</p>
 
-                    <AvatarUpdate />
-                  </div>
-                </div>
-
-                <h4 className="mb-1 fw-bold">{user.name}</h4>
-                <p className="text-muted small mb-0">{user.email}</p>
-                {user.bio && (
-                  <p className="text-muted small mb-0 p-2">{user.bio}</p>
-                )}
-              </div>
+              <button
+                type="button"
+                className="btn btn-outline-danger btn-sm"
+                onClick={retryBookings}
+              >
+                Try again
+              </button>
             </div>
+          )}
 
-            {/* Profile Details Card */}
-            <ProfileDetails />
-          </div>
+          {!loading && !error && upcomingBookings.length === 0 && (
+            <p className="text-muted mb-0">
+              You don't have any upcoming bookings.
+            </p>
+          )}
 
-          {/* Right Column - Bookings */}
-          <div className="col-12 col-lg-9">
-            {/* Your Next Escape */}
-            <section className="card border-0 shadow-sm mb-4 dashboard-card">
-              <div className="card-body p-4">
-                <div className="d-flex justify-content-between align-items-center mb-4">
-                  <h2 className="card-title fw-bold mb-0">Your next escape</h2>
+          {cancellationSuccess && (
+            <div className="alert alert-success" role="status">
+              {cancellationSuccess}
+            </div>
+          )}
 
-                  {upcomingBookings.length > 0 && (
-                    <span className="badge-upcoming">Upcoming</span>
-                  )}
-                </div>
+          {cancellationError && (
+            <div className="alert alert-danger" role="alert">
+              {cancellationError}
+            </div>
+          )}
 
-                {loading && (
-                  <p className="text-muted" role="status">
-                    Loading your bookings...
-                  </p>
-                )}
+          {!loading &&
+            !error &&
+            upcomingBookings.map((booking) => (
+              <BookingCard
+                key={booking.id}
+                booking={booking}
+                status="Upcoming"
+                onCancel={handleCancelBooking}
+                isCancelling={cancellingBookingId === booking.id}
+              />
+            ))}
+        </DashboardCard>
 
-                {error && (
-                  <div className="alert alert-danger" role="alert">
-                    <p className="mb-2">{error}</p>
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger btn-sm"
-                      onClick={retryBookings}
-                    >
-                      Try again
-                    </button>
-                  </div>
-                )}
-                {!loading && !error && upcomingBookings.length === 0 && (
-                  <p className="text-muted mb-0">
-                    You don't have any upcoming bookings.
-                  </p>
-                )}
+        {/* Booking History */}
+        <DashboardCard title="Booking history">
+          {!loading && !error && completedBookings.length === 0 && (
+            <p className="text-muted mb-0">
+              You don't have any previous stays.
+            </p>
+          )}
 
-                {cancellationSuccess && (
-                  <div className="alert alert-success" role="status">
-                    {cancellationSuccess}
-                  </div>
-                )}
+          {!loading &&
+            !error &&
+            completedBookings.map((booking) => (
+              <BookingCard
+                key={booking.id}
+                booking={booking}
+                status="Completed"
+              />
+            ))}
+        </DashboardCard>
+      </DashboardLayout>
 
-                {cancellationError && (
-                  <div className="alert alert-danger" role="alert">
-                    {cancellationError}
-                  </div>
-                )}
-
-                {!loading &&
-                  !error &&
-                  upcomingBookings.map((booking) => (
-                    <BookingCard
-                      key={booking.id}
-                      booking={booking}
-                      status="Upcoming"
-                      onCancel={handleCancelBooking}
-                      isCancelling={cancellingBookingId === booking.id}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            {/* Booking History */}
-            <section className="card border-0 shadow-sm dashboard-card">
-              <div className="card-body p-4">
-                <h2 className="card-title fw-bold mb-4">Booking history</h2>
-                {!loading && !error && completedBookings.length === 0 && (
-                  <p className="text-muted mb-0">
-                    You don't have any previous stays.
-                  </p>
-                )}
-                {!loading &&
-                  !error &&
-                  completedBookings.map((booking) => (
-                    <BookingCard
-                      key={booking.id}
-                      booking={booking}
-                      status="Completed"
-                    />
-                  ))}
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-
+      {/* Cancellation Confirmation Modal */}
       {bookingToCancel && (
         <div className="cancel-modal-overlay">
           <div
@@ -268,6 +217,7 @@ export default function CustomerDashboard() {
           >
             <div className="cancel-modal-header">
               <h2 id="cancel-modal-title">Cancel booking?</h2>
+
               <button
                 type="button"
                 className="cancel-modal-close"
@@ -308,6 +258,6 @@ export default function CustomerDashboard() {
           </div>
         </div>
       )}
-    </main>
+    </>
   );
 }
