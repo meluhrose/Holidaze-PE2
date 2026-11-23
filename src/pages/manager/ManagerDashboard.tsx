@@ -19,7 +19,11 @@ export default function ManagerDashboard() {
       title="Venue manager dashboard"
       subtitle="Manage your properties, bookings and performance from one place."
       action={
-        <button type="button" className="btn primary-accent-btn">
+        <button
+          type="button"
+          onClick={() => (window.location.href = "/create-venue")}
+          className="btn primary-accent-btn"
+        >
           + Add venue
         </button>
       }
@@ -29,7 +33,7 @@ export default function ManagerDashboard() {
         title="Venue overview"
         className="mb-4"
         action={
-          <button type="button" className="btn secondary-btn">
+          <button type="button" className="secondary-btn">
             Manage all
           </button>
         }

@@ -30,7 +30,7 @@ function VenueDetails({
 
   return (
     <main className="venue-detail-main container py-4 flex-grow-1">
-      <Link to="/venues" className="back-link d-inline-block mb-3">
+      <Link to="/venues" className="link-accent d-inline-block mb-3">
         &larr; Back to venues
       </Link>
       <div className="row g-4 g-lg-5">

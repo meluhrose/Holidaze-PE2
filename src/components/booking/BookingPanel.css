@@ -24,27 +24,6 @@
   margin: 0.65rem;
 }
 
-.booking-input.form-control,
-.booking-input.form-select {
-  width: 100%;
-  min-width: 0;
-  min-height: 37px;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-}
-
-.booking-input.form-control:focus,
-.booking-input.form-select:focus {
-  box-shadow: none;
-  border-color: var(--border-accent);
-  outline: 2px solid var(--border-accent);
-}
-
 .btn.booking-submit {
   width: 100%;
   min-height: 37px;

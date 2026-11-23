@@ -73,19 +73,6 @@
   width: 100%;
 }
 
-.booking-back-btn {
-  color: var(--color-accent);
-  font-size: var(--fs-body-sm);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.booking-back-btn:hover {
-  text-decoration: underline;
-}
-
 /* Booking forms */
 
 .booking-form-card {
@@ -139,12 +126,12 @@
 }
 
 /* Invalid input border */
-.booking-input.is-invalid {
+.form-input.is-invalid {
   border-color: var(--color-text-error);
 }
 
 /* Invalid input focus */
-.booking-input.is-invalid:focus {
+.form-input.is-invalid:focus {
   border-color: var(--color-text-error);
   box-shadow: 0 0 0 0.2rem rgba(181, 71, 71, 0.15);
 }

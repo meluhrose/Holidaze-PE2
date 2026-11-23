@@ -239,7 +239,7 @@ export default function CustomerDashboard() {
             <div className="cancel-modal-footer">
               <button
                 type="button"
-                className="btn secondary-btn"
+                className="secondary-btn"
                 onClick={() => setBookingToCancel(null)}
                 disabled={cancellingBookingId !== null}
               >

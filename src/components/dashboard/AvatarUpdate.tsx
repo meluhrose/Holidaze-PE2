@@ -103,7 +103,7 @@ export default function AvatarUpdate() {
               <input
                 id="avatarUrl"
                 type="url"
-                className="form-control booking-input"
+                className="form-control form-input"
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
                 placeholder="https://example.com/image.jpg"
@@ -119,7 +119,7 @@ export default function AvatarUpdate() {
               <input
                 id="avatarAlt"
                 type="text"
-                className="form-control booking-input"
+                className="form-control form-input"
                 value={avatarAlt}
                 onChange={(e) => setAvatarAlt(e.target.value)}
                 placeholder="Describe your avatar"
