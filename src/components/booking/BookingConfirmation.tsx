@@ -70,10 +70,7 @@ export default function BookingConfirmation({
               View my bookings
             </Link>
 
-            <Link
-              to="/venues"
-              className="btn secondary-btn rounded-pill px-4 py-2"
-            >
+            <Link to="/venues" className="secondary-btn rounded-pill px-4 py-2">
               Keep exploring
             </Link>
           </div>

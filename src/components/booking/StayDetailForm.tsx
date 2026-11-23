@@ -38,7 +38,7 @@ export default function StayDetailsForm({
           <input
             id="checkIn"
             type="date"
-            className={`booking-form-input form-control booking-input ${
+            className={`booking-form-input form-control form-input ${
               validationErrors.checkIn ? "is-invalid" : ""
             }`}
             value={checkIn}
@@ -71,7 +71,7 @@ export default function StayDetailsForm({
           <input
             id="checkOut"
             type="date"
-            className={`booking-form-input form-control booking-input ${
+            className={`booking-form-input form-control form-input ${
               validationErrors.checkOut ? "is-invalid" : ""
             }`}
             value={checkOut}
@@ -103,7 +103,7 @@ export default function StayDetailsForm({
 
           <select
             id="guests"
-            className={`booking-form-input form-select booking-input ${
+            className={`booking-form-input form-select form-input ${
               validationErrors.guests ? "is-invalid" : ""
             }`}
             value={guests}
@@ -141,7 +141,7 @@ export default function StayDetailsForm({
 
           <select
             id="roomType"
-            className="booking-form-input form-select booking-input"
+            className="booking-form-input form-select form-input"
             defaultValue=""
             disabled
           >

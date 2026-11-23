@@ -70,7 +70,7 @@ export default function ProfileDetails() {
             <input
               id="profile-name"
               type="text"
-              className="form-control details-form-input booking-input"
+              className="form-control details-form-input form-input"
               value={user.name}
               readOnly
             />
@@ -87,7 +87,7 @@ export default function ProfileDetails() {
             <input
               id="profile-email"
               type="email"
-              className="form-control details-form-input booking-input"
+              className="form-control details-form-input form-input"
               value={user.email}
               readOnly
             />
@@ -103,7 +103,7 @@ export default function ProfileDetails() {
             </label>
             <textarea
               id="profile-bio"
-              className="form-control details-form-input booking-input"
+              className="form-control details-form-input form-input"
               rows={4}
               value={bio}
               onChange={(event) => {
@@ -143,7 +143,7 @@ export default function ProfileDetails() {
             <div className="d-flex gap-2">
               <button
                 type="button"
-                className="btn secondary-btn flex-fill"
+                className="secondary-btn flex-fill"
                 onClick={handleCancel}
                 disabled={isSaving}
               >

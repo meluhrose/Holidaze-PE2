@@ -38,7 +38,7 @@ export default function GuestDetailsForm({
           <input
             id="firstName"
             type="text"
-            className={`form-control booking-input ${
+            className={`form-control form-input ${
               validationErrors.firstName ? "is-invalid" : ""
             }`}
             placeholder="Name"
@@ -72,7 +72,7 @@ export default function GuestDetailsForm({
           <input
             id="lastName"
             type="text"
-            className={`form-control booking-input ${
+            className={`form-control form-input ${
               validationErrors.lastName ? "is-invalid" : ""
             }`}
             placeholder="Surname"
@@ -106,7 +106,7 @@ export default function GuestDetailsForm({
           <input
             id="guestEmail"
             type="email"
-            className={`form-control booking-input ${
+            className={`form-control form-input ${
               validationErrors.email ? "is-invalid" : ""
             }`}
             placeholder="example@stud.noroff.no"
@@ -140,7 +140,7 @@ export default function GuestDetailsForm({
           <input
             id="phone"
             type="tel"
-            className={`form-control booking-input ${
+            className={`form-control form-input ${
               validationErrors.phone ? "is-invalid" : ""
             }`}
             placeholder="123-45-678"
@@ -174,7 +174,7 @@ export default function GuestDetailsForm({
 
           <textarea
             id="specialRequests"
-            className="form-control booking-input booking-textarea"
+            className="form-control form-input booking-textarea"
             placeholder="A quiet room, if available."
             rows={3}
             value={details.specialRequests}

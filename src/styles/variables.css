@@ -1,72 +1,94 @@
 @import url("https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap");
 
-/* Root variables*/
-
 :root {
-  /* Fonts */
+  /* Font families */
+
   --font-body: "Momo Trust Sans", sans-serif;
   --font-display: "Momo Trust Display", sans-serif;
+
+  /* Font weights */
+
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   /* Font sizes */
+
   --fs-h1: 3rem;
   --fs-h2: 2.5rem;
   --fs-h3: 1.75rem;
   --fs-h4: 1.5rem;
   --fs-h5: 1.25rem;
+
   --fs-body-lg: 1.125rem;
   --fs-body-md: 1rem;
   --fs-body-sm: 0.875rem;
   --font-size-xs: 0.6rem;
-  --fs-button: 1rem;
 
-  /* Brand colors */
+  /* Brand colours */
+
   --color-primary: #423e37;
   --color-accent: #006b75;
   --color-accent-secondary: #b2675e;
 
-  /* Background colors */
+  /* Background colours */
+
   --color-background: #edebd7;
   --color-surface: #ffffff;
 
-  /* Text colors */
+  /* Text colours */
+
   --color-text: #423e37;
   --color-text-muted: #6e675f;
   --color-text-light: #ffffff;
   --color-text-error: #b2675e;
   --color-text-success: #4caf50;
 
-  /* Border colors */
+  /* Border colours */
+
   --border: #6e675f;
   --color-border: #dedbd0;
   --border-accent: var(--color-accent);
 
-  /* Button colors */
+  /* Primary buttons */
+
   --btn-primary-bg: var(--color-primary);
   --btn-primary-text: var(--color-text-light);
-  --btn-accent-bg: var(--color-accent);
+
+  /* Accent buttons */
+
   --btn-primary-accent-bg: var(--color-accent);
-  --btn-disabled-bg: #d9d6c5;
-  --btn-disabled-text: var(--color-text-muted);
+
+  /* Secondary buttons */
+
   --btn-secondary-bg: var(--color-surface);
   --btn-secondary-bg-hover: var(--color-background);
   --btn-secondary-text: var(--color-text);
   --btn-secondary-border: var(--color-text);
+
+  /* Disabled buttons */
+
+  --btn-disabled-bg: #d9d6c5;
+  --btn-disabled-text: var(--color-text-muted);
+
+  /* Delete buttons */
+
   --btn-delete-bg: var(--color-accent-secondary);
 
-  /* Radius */
+  /* Border radius */
+
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 25px;
   --radius-pill: 50px;
 
   /* Shadows */
+
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.404);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.404);
 
   /* Bootstrap integration */
+
   --bs-body-font-family: var(--font-body);
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-background);

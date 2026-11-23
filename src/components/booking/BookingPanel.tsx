@@ -76,7 +76,7 @@ export default function BookingPanel({
 
           <input
             id="check-in"
-            className="booking-input form-control"
+            className="form-input form-control"
             type="date"
             min={todayValue}
             value={checkIn}
@@ -91,7 +91,7 @@ export default function BookingPanel({
 
           <input
             id="check-out"
-            className="booking-input form-control"
+            className="form-input form-control"
             type="date"
             min={checkIn || todayValue}
             value={checkOut}
@@ -113,7 +113,7 @@ export default function BookingPanel({
 
         <select
           id="guests"
-          className="booking-input form-select"
+          className="form-input form-select"
           value={guests}
           onChange={(event) => setGuests(Number(event.target.value))}
         >

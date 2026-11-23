@@ -9,6 +9,7 @@ import CustomerDashboard from "./pages/customer/CustomerDashboard";
 import ManagerDashboard from "./pages/manager/ManagerDashboard";
 import { BookingPage } from "./pages/BookingPage";
 import BookingConfirmationPage from "./pages/BookingConfirmation";
+import CreateVenuePage from "./pages/manager/CreateVenuePage";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         path="/booking/confirmation"
         element={<BookingConfirmationPage />}
       />
+      <Route path="/create-venue" element={<CreateVenuePage />} />
     </Routes>
   );
 }
