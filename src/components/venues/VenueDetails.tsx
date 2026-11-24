@@ -45,7 +45,7 @@ function VenueDetails({
                 />
                 {images.length > 1 && (
                   <div className="venue-gallery__thumbnails d-flex gap-2 mt-2">
-                    {images.slice(0, 3).map((image, index) => (
+                    {images.map((image, index) => (
                       <button
                         key={`${image.url}-${index}`}
                         type="button"

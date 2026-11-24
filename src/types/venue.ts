@@ -45,6 +45,17 @@ export interface Venue {
   meta: VenueAmenities;
   location: VenueLocation;
   bookings?: Booking[];
+  owner?: VenueOwner;
+}
+
+/* Venue Owner for a Venue */
+
+export interface VenueOwner {
+  name: string;
+  email: string;
+  bio?: string | null;
+  avatar?: VenueMedia;
+  banner?: VenueMedia;
 }
 
 /* Venue API Response */
@@ -72,6 +83,9 @@ export interface CreateVenueData {
   meta: VenueAmenities;
   location: Pick<VenueLocation, "city" | "country">;
 }
+
+/* Update Venue API Request */
+export type UpdateVenueData = Partial<CreateVenueData>;
 
 /* Create Venue Form State */
 

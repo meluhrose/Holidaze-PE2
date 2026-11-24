@@ -4,6 +4,7 @@ import type {
   Venue,
   VenueResponse,
   CreateVenueData,
+  UpdateVenueData,
 } from "../types/venue";
 
 export async function fetchVenues(): Promise<VenueResponse> {
@@ -11,7 +12,9 @@ export async function fetchVenues(): Promise<VenueResponse> {
 }
 
 export async function getVenueById(id: string): Promise<Venue> {
-  const response = await ApiFetch<{ data: Venue }>(`/holidaze/venues/${id}`);
+  const response = await ApiFetch<{ data: Venue }>(
+    `/holidaze/venues/${id}?_owner=true`,
+  );
 
   return response.data;
 }
@@ -41,31 +44,36 @@ export async function createVenue(
   venueData: CreateVenueData,
   accessToken: string,
 ): Promise<Venue> {
-  const response = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/holidaze/venues`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-        "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
-      },
-      body: JSON.stringify(venueData),
+  const response = await ApiFetch<{ data: Venue }>("/holidaze/venues", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
     },
-  );
+    body: JSON.stringify(venueData),
+  });
 
-  const result = await response.json();
+  return response.data;
+}
 
-  if (!response.ok) {
-    const message = Array.isArray(result.errors)
-      ? result.errors
-          .map((error: { message?: string }) => error.message)
-          .filter(Boolean)
-          .join(", ")
-      : "";
+// Update Venue
+export async function updateVenue(
+  id: string,
+  venueData: UpdateVenueData,
+  accessToken: string,
+): Promise<Venue> {
+  const response = await ApiFetch<{ data: Venue }>(`/holidaze/venues/${id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+    },
+    body: JSON.stringify(venueData),
+  });
 
-    throw new Error(message || "Failed to create venue. Please try again.");
+  if (!response.data?.id) {
+    throw new Error("Failed to update venue. Please try again.");
   }
 
-  return result.data;
+  return response.data;
 }
