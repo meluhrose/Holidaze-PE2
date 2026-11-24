@@ -105,6 +105,11 @@
   outline: 2px solid var(--border-accent);
 }
 
+.form-input.form-control.is-invalid,
+.form-input.form-select.is-invalid {
+  border-color: var(--color-text-error);
+}
+
 /*Icon styles */
 .location-icon {
   width: 16px;

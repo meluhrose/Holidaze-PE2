@@ -1,5 +1,5 @@
 import { RegisterForm } from "../../components/auth/RegisterForm";
-import "../../styles/auth.css";
+import "../auth/auth.css";
 import { Link } from "react-router-dom";
 export default function Register() {
   return (
