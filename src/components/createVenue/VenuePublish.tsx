@@ -1,11 +1,13 @@
 interface VenuePublishProps {
   isSubmitting: boolean;
   onCancel: () => void;
+  mode?: "create" | "edit";
 }
 
 export default function VenuePublish({
   isSubmitting,
   onCancel,
+  mode,
 }: VenuePublishProps) {
   return (
     <section className="venue-publish-section">
@@ -47,6 +49,8 @@ export default function VenuePublish({
                 />
                 Publishing...
               </>
+            ) : mode === "edit" ? (
+              "Update venue"
             ) : (
               "Publish venue"
             )}
