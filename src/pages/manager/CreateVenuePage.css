@@ -107,6 +107,42 @@
   padding-left: 2.25rem;
 }
 
+.venue-image-container .link-accent:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+/* Remove image button */
+.venue-image-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.venue-image-remove-btn:hover {
+  color: var(--bs-danger);
+  border-color: var(--bs-danger);
+}
+
+.venue-image-remove-btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.venue-image-input-wrapper {
+  min-width: 0;
+}
+
 /* Amenities */
 
 .venue-amenity-label {

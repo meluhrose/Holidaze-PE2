@@ -1,3 +1,5 @@
+/* Booking */
+
 export interface Booking {
   id: string;
   dateFrom: string;
@@ -5,32 +7,47 @@ export interface Booking {
   guests: number;
 }
 
+/* Reusable Venue Types */
+
+export interface VenueMedia {
+  url: string;
+  alt: string;
+}
+
+export interface VenueAmenities {
+  wifi: boolean;
+  parking: boolean;
+  breakfast: boolean;
+  pets: boolean;
+}
+
+export interface VenueLocation {
+  city: string;
+  country: string;
+  address: string;
+  zipCode: string;
+  continent: string;
+}
+
+/* Venue */
+
 export interface Venue {
   id: string;
   name: string;
   description: string;
   price: number;
-  media: { url: string; alt: string }[];
+  media: VenueMedia[];
   maxGuests: number;
   rating: number;
   image: string;
   created: string;
   updated: string;
-  meta: {
-    wifi: boolean;
-    parking: boolean;
-    breakfast: boolean;
-    pets: boolean;
-  };
-  location: {
-    city: string;
-    country: string;
-    address: string;
-    zipCode: string;
-    continent: string;
-  };
+  meta: VenueAmenities;
+  location: VenueLocation;
   bookings?: Booking[];
 }
+
+/* Venue API Response */
 
 export interface VenueResponse {
   data: Venue[];
@@ -42,4 +59,41 @@ export interface VenueResponse {
     nextPage: number | null;
     pageCount: number;
   };
+}
+
+/* Create Venue API Request */
+
+export interface CreateVenueData {
+  name: string;
+  description: string;
+  price: number;
+  maxGuests: number;
+  media: VenueMedia[];
+  meta: VenueAmenities;
+  location: Pick<VenueLocation, "city" | "country">;
+}
+
+/* Create Venue Form State */
+
+export interface CreateVenueFormData {
+  name: string;
+  description: string;
+  price: string;
+  maxGuests: string;
+  images: string[];
+  amenities: VenueAmenities;
+  city: string;
+  country: string;
+}
+
+/* Create Venue Validation Errors */
+
+export interface CreateVenueErrors {
+  name?: string;
+  description?: string;
+  price?: string;
+  maxGuests?: string;
+  images?: string;
+  city?: string;
+  country?: string;
 }

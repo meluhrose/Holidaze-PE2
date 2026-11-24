@@ -1,10 +1,18 @@
-export default function VenuePublish() {
+interface VenuePublishProps {
+  isSubmitting: boolean;
+  onCancel: () => void;
+}
+
+export default function VenuePublish({
+  isSubmitting,
+  onCancel,
+}: VenuePublishProps) {
   return (
     <section className="venue-publish-section">
       <div
         className="d-flex flex-column flex-md-row
-                      justify-content-between
-                      align-items-md-center gap-3"
+                   justify-content-between
+                   align-items-md-center gap-3"
       >
         <div>
           <p className="create-venue-label mb-1">
@@ -17,12 +25,31 @@ export default function VenuePublish() {
         </div>
 
         <div className="d-flex gap-2">
-          <button type="button" className="secondary-btn">
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={onCancel}
+            disabled={isSubmitting}
+          >
             Cancel
           </button>
 
-          <button type="button" className="btn primary-accent-btn">
-            Publish venue
+          <button
+            type="submit"
+            className="btn primary-accent-btn"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <>
+                <span
+                  className="spinner-border spinner-border-sm me-2"
+                  aria-hidden="true"
+                />
+                Publishing...
+              </>
+            ) : (
+              "Publish venue"
+            )}
           </button>
         </div>
       </div>
