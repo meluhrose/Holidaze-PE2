@@ -140,3 +140,84 @@
 .amenity span {
   font-weight: 700;
 }
+
+/*Venue Management Panel */
+
+/* Venue Management Panel */
+
+.venue-management-panel.card {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.25rem;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Management Heading */
+
+.venue-management-panel h2 {
+  margin: 0 0 0.35rem;
+
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.management-subtitle {
+  margin-bottom: 0.5rem;
+
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+/* Ownership Badge */
+
+.ownership-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+
+  background-color: rgba(0, 109, 119, 0.1);
+  color: var(--color-accent);
+
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Management Actions */
+
+.management-actions {
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.management-actions .btn {
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+}
+
+/* Management Divider */
+
+.management-actions .card-divider {
+  margin: 0.5rem 0;
+  border-color: var(--border);
+  opacity: 1;
+}
+
+/* Responsive Styling */
+
+@media (max-width: 767.98px) {
+  .venue-management-panel.card {
+    position: static;
+  }
+}
