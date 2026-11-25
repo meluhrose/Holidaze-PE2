@@ -5,8 +5,8 @@
 
 .navbar-brand img {
   display: block;
-  height: 56px;
-  width: auto;
+  width: 100px;
+  height: auto;
 }
 
 .navbar-main .nav-link {

@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 import LocationIcon from "../../assets/images/icons/location-icon.svg";
 import { Link } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import BookingPanel from "../booking/BookingPanel";
+import VenueManagementPanel from "./VenueManagementPanel";
 import "../venues/VenueDetail.css";
 
 interface VenueDetailsProps {
@@ -18,9 +20,19 @@ function VenueDetails({
   initialCheckOut,
   initialGuests,
 }: VenueDetailsProps) {
+  const { isLoggedIn, user, accessToken } = useAuth();
+
+  const isVenueOwner =
+    isLoggedIn &&
+    Boolean(accessToken) &&
+    user?.venueManager === true &&
+    Boolean(user?.name) &&
+    venue.owner?.name === user?.name;
+
   const [activeImage, setActiveImage] = useState(0);
   const images = venue.media ?? [];
   const selectedImage = images[activeImage] ?? images[0];
+
   const amenities = [
     { label: "WiFi", available: venue.meta.wifi },
     { label: "Free parking", available: venue.meta.parking },
@@ -120,14 +132,18 @@ function VenueDetails({
             )}
           </section>
         </div>
-
+        {/* Booking or Venue Management Panel */}
         <div className="col-12 col-md-4">
-          <BookingPanel
-            venue={venue}
-            initialCheckIn={initialCheckIn}
-            initialCheckOut={initialCheckOut}
-            initialGuests={initialGuests}
-          />
+          {isVenueOwner ? (
+            <VenueManagementPanel venue={venue} />
+          ) : (
+            <BookingPanel
+              venue={venue}
+              initialCheckIn={initialCheckIn}
+              initialCheckOut={initialCheckOut}
+              initialGuests={initialGuests}
+            />
+          )}
         </div>
       </div>
     </main>
