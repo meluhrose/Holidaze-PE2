@@ -7,7 +7,6 @@ import { useCustomerBookings } from "../../hooks/useCustomerBookings";
 import BookingCard from "../../components/dashboard/BookingCard";
 import DashboardLayout from "../../components/dashboard/DashBoardLayout";
 import DashboardCard from "../../components/dashboard/DashboardCard";
-import "../../components/dashboard/dashboard.css";
 
 export default function CustomerDashboard() {
   const { isLoggedIn, user, accessToken } = useAuth();
@@ -35,7 +34,6 @@ export default function CustomerDashboard() {
     accessToken,
   );
 
-  // Categorize bookings
   const visibleBookings = bookings.filter(
     (booking) => !cancelledBookingIds.includes(booking.id),
   );
@@ -43,7 +41,6 @@ export default function CustomerDashboard() {
   const { upcomingBookings, completedBookings } =
     categoriseBookings(visibleBookings);
 
-  // Open cancellation confirmation
   function handleCancelBooking(bookingId: string) {
     if (cancellationInProgress.current) return;
 
@@ -206,54 +203,60 @@ export default function CustomerDashboard() {
 
       {/* Cancellation Confirmation Modal */}
       {bookingToCancel && (
-        <div className="cancel-modal-overlay">
-          <div
-            className="cancel-modal"
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cancel-modal-title"
-            aria-describedby="cancel-modal-description"
-          >
-            <div className="cancel-modal-header">
-              <h2 id="cancel-modal-title">Cancel booking?</h2>
+        <div
+          className="modal d-block bg-dark bg-opacity-50"
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cancel-modal-title"
+          aria-describedby="cancel-modal-description"
+          aria-busy={cancellingBookingId !== null}
+        >
+          <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div className="modal-content confirmation-modal">
 
-              <button
-                type="button"
-                className="cancel-modal-close"
-                onClick={() => setBookingToCancel(null)}
-                disabled={cancellingBookingId !== null}
-                aria-label="Close confirmation"
-              >
-                &times;
-              </button>
-            </div>
+              <div className="modal-header">
+                <h2 id="cancel-modal-title" className="modal-title">
+                  Cancel booking?
+                </h2>
 
-            <div className="cancel-modal-body">
-              <p id="cancel-modal-description">
-                Are you sure you want to cancel your booking? This action cannot
-                be undone.
-              </p>
-            </div>
+                <button
+                  type="button"
+                  className="btn-close"
+                  onClick={() => setBookingToCancel(null)}
+                  disabled={cancellingBookingId !== null}
+                  aria-label="Close confirmation"
+                />
+              </div>
 
-            <div className="cancel-modal-footer">
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => setBookingToCancel(null)}
-                disabled={cancellingBookingId !== null}
-              >
-                Keep booking
-              </button>
+              <div className="modal-body">
+                <p id="cancel-modal-description" className="mb-0">
+                  Are you sure you want to cancel your booking? This action
+                  cannot be undone.
+                </p>
+              </div>
 
-              <button
-                type="button"
-                className="btn delete-btn"
-                onClick={handleConfirmCancellation}
-                disabled={cancellingBookingId !== null}
-              >
-                {cancellingBookingId ? "Cancelling..." : "Yes, cancel booking"}
-              </button>
+              <div className="modal-footer gap-2">
+                <button
+                  type="button"
+                  className="btn secondary-btn"
+                  onClick={() => setBookingToCancel(null)}
+                  disabled={cancellingBookingId !== null}
+                >
+                  Keep booking
+                </button>
+
+                <button
+                  type="button"
+                  className="btn delete-btn"
+                  onClick={handleConfirmCancellation}
+                  disabled={cancellingBookingId !== null}
+                >
+                  {cancellingBookingId !== null
+                    ? "Cancelling..."
+                    : "Yes, cancel booking"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

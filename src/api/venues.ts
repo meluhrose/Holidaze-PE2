@@ -77,3 +77,20 @@ export async function updateVenue(
 
   return response.data;
 }
+
+// Delete Venue
+export async function deleteVenue(
+  venueId: string,
+  accessToken: string,
+): Promise<void> {
+  await ApiFetch<void>(
+    `/holidaze/venues/${encodeURIComponent(venueId)}`,
+    {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+      },
+    },
+  );
+}

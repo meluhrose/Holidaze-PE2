@@ -1,3 +1,6 @@
 @import "./global.css";
 @import "./utilities.css";
 @import "./variables.css";
+
+/* Modal styles */
+@import "./modal.css";
