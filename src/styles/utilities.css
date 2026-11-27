@@ -49,6 +49,7 @@
 
 .secondary-btn:hover {
   background-color: var(--btn-secondary-bg-hover);
+  border-color: var(--btn-secondary-border);
   color: var(--btn-secondary-text);
 }
 

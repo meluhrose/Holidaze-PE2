@@ -56,6 +56,7 @@ export interface VenueOwner {
   bio?: string | null;
   avatar?: VenueMedia;
   banner?: VenueMedia;
+  owner?: VenueOwner;
 }
 
 /* Venue API Response */
