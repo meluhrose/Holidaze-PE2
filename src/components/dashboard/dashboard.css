@@ -196,7 +196,7 @@
 }
 
 .badge-status {
-  background-color: #edebd7;
+  background-color: #6e675f;
   color: var(--color-text-muted);
   font-size: var(--fs-body-sm);
   padding: 0.35rem 0.65rem;
@@ -233,22 +233,99 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .cancel-modal {
-    padding: 1.5rem;
-  }
-
-  .cancel-modal-footer {
-    flex-direction: column;
-  }
-
-  .cancel-modal-footer .btn {
-    width: 100%;
-  }
+/* Manager Venue Card */
+.manager-venue-card {
+  border-bottom: 1px solid var(--border);
 }
 
-/* Responsive adjustments */
+/* Manager Venue Image */
+.manager-venue-image {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background);
+}
+
+/* Manager Venue Title */
+.manager-venue-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* Manager Venue Details */
+.manager-venue-detail {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+/* Venue Rating Badge */
+.venue-rating-badge {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-sm);
+  padding: 0.2rem 0.75rem;
+}
+
+/* Manager Booking Card */
+.manager-booking-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Guest Avatar */
+.manager-guest-avatar {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Booking Title and Price */
+.manager-booking-title,
+.manager-booking-price {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* Booking Details */
+.manager-booking-detail {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+/* Booking Status */
+.manager-booking-status {
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  white-space: nowrap;
+}
+
+/* Completed Booking */
+.manager-booking-status.status-completed {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+/* Upcoming and Checked-in Bookings */
+.manager-booking-status.status-active {
+  background-color: #e0efed;
+  color: #007c87;
+}
+
+/* Mobile */
+
 @media (max-width: 768px) {
   .dashboard-title {
     font-size: var(--fs-h4);

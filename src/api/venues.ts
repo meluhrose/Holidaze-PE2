@@ -83,14 +83,49 @@ export async function deleteVenue(
   venueId: string,
   accessToken: string,
 ): Promise<void> {
-  await ApiFetch<void>(
-    `/holidaze/venues/${encodeURIComponent(venueId)}`,
-    {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
-      },
+  await ApiFetch<void>(`/holidaze/venues/${encodeURIComponent(venueId)}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
     },
-  );
+  });
+}
+
+// Retrieve venues belonging to the authenticated venue manager
+export async function getManagerVenues(
+  name: string,
+  accessToken: string,
+): Promise<Venue[]> {
+  const venues: Venue[] = [];
+  let page = 1;
+
+  while (true) {
+    const response = await ApiFetch<{
+      data: Venue[];
+      meta: {
+        isLastPage: boolean;
+        nextPage: number | null;
+      };
+    }>(
+      `/holidaze/profiles/${encodeURIComponent(name)}/venues?_bookings=true&_owner=true&limit=100&page=${page}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "X-Noroff-API-Key": import.meta.env.VITE_NOROFF_API_KEY,
+        },
+      },
+    );
+
+    venues.push(...response.data);
+
+    if (response.meta.isLastPage || !response.meta.nextPage) {
+      break;
+    }
+
+    page = response.meta.nextPage;
+  }
+
+  return venues;
 }
