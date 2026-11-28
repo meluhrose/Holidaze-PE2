@@ -12,7 +12,6 @@ export function useDeleteVenue() {
   const deletionProgress = useRef(false);
 
   async function handleDelete(venue: Venue): Promise<boolean> {
-
     if (deletionProgress.current) return false;
 
     setDeleteError("");

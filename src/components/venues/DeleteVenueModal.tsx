@@ -25,7 +25,6 @@ export default function DeleteVenueModal({
     >
       <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content confirmation-modal">
-
           <div className="modal-header">
             <h2 id="delete-venue-modal-title" className="modal-title">
               Delete venue?

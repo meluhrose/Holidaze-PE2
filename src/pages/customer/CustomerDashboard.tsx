@@ -214,7 +214,6 @@ export default function CustomerDashboard() {
         >
           <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div className="modal-content confirmation-modal">
-
               <div className="modal-header">
                 <h2 id="cancel-modal-title" className="modal-title">
                   Cancel booking?
