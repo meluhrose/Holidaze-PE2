@@ -61,18 +61,17 @@ export default function ManagerBookingCard({
   return (
     <article className="manager-booking-card p-3">
       <div className="d-flex flex-wrap align-items-center gap-3">
-
         <div className="manager-guest-avatar d-flex align-items-center justify-content-center rounded-circle overflow-hidden flex-shrink-0">
-  {guestAvatar?.url ? (
-    <img
-      src={guestAvatar.url}
-      alt={guestAvatar.alt || `${guestName}'s avatar`}
-      className="manager-guest-avatar-image w-100 h-100 object-fit-cover"
-    />
-  ) : (
-    <span>{initials}</span>
-  )}
-</div>
+          {guestAvatar?.url ? (
+            <img
+              src={guestAvatar.url}
+              alt={guestAvatar.alt || `${guestName}'s avatar`}
+              className="manager-guest-avatar-image w-100 h-100 object-fit-cover"
+            />
+          ) : (
+            <span>{initials}</span>
+          )}
+        </div>
 
         <div className="flex-grow-1">
           <h3 className="manager-booking-title mb-1">{guestName}</h3>

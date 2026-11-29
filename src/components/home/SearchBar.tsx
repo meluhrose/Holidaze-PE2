@@ -5,17 +5,6 @@ import { format } from "date-fns";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 
-const iconProps = {
-  viewBox: "0 0 24 24",
-  width: 18,
-  height: 18,
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
 export interface SearchParams {
   location: string;
   checkIn: Date | null;
@@ -34,17 +23,23 @@ export default function HomeSearch({
   searchParams,
   onSearchChange,
   onSearch,
+  onClear,
 }: SearchBarProps) {
   const [showCalendar, setShowCalendar] = useState(false);
 
   const handleClear = () => {
     onSearchChange({
-      ...searchParams,
+      location: "",
       checkIn: null,
       checkOut: null,
+      guests: "",
     });
 
     setShowCalendar(false);
+
+    if (onClear) {
+      onClear();
+    }
   };
 
   const handleDateRangeChange = (ranges: Range) => {
@@ -75,7 +70,11 @@ export default function HomeSearch({
     if (!searchParams.checkIn || !searchParams.checkOut) {
       return "Check in - Check out";
     }
-    return `${format(searchParams.checkIn, "MMM dd")} - ${format(searchParams.checkOut, "MMM dd")}`;
+
+    return `${format(searchParams.checkIn, "MMM dd")} - ${format(
+      searchParams.checkOut,
+      "MMM dd",
+    )}`;
   };
 
   return (
@@ -88,12 +87,7 @@ export default function HomeSearch({
       }}
     >
       <div className="home-search__field">
-        <span className="home-search__icon" aria-hidden="true">
-          <svg {...iconProps}>
-            <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </svg>
-        </span>
+        <i className="bi bi-geo-alt home-search__icon" aria-hidden="true" />
 
         <label htmlFor="home-where">
           <span className="home-search__label">Where</span>
@@ -107,37 +101,30 @@ export default function HomeSearch({
         </label>
       </div>
 
-      <div className="home-search__field" style={{ position: "relative" }}>
-        <span className="home-search__icon" aria-hidden="true">
-          <svg {...iconProps}>
-            <rect x="4" y="5" width="16" height="15" rx="2" />
-            <path d="M8 3v4M16 3v4M4 10h16" />
-          </svg>
-        </span>
+      <div className="home-search__field position-relative">
+        <i className="bi bi-calendar3 home-search__icon" aria-hidden="true" />
 
         <label htmlFor="home-dates">
           <span className="home-search__label">When</span>
           <input
             id="home-dates"
             type="text"
+            className="home-search__date-input"
             placeholder="Check in - Check out"
             value={formatDateDisplay()}
             readOnly
             onClick={() => setShowCalendar(!showCalendar)}
-            style={{ cursor: "pointer" }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setShowCalendar(!showCalendar);
+              }
+            }}
           />
         </label>
 
         {showCalendar && (
-          <div
-            style={{
-              position: "absolute",
-              top: "100%",
-              left: 0,
-              zIndex: 1000,
-              marginTop: "8px",
-            }}
-          >
+          <div className="home-search__calendar position-absolute top-100 start-0 mt-2">
             <DateRange
               ranges={[dateRange]}
               onChange={(item: RangeKeyDict) =>
@@ -150,12 +137,7 @@ export default function HomeSearch({
       </div>
 
       <div className="home-search__field">
-        <span className="home-search__icon" aria-hidden="true">
-          <svg {...iconProps}>
-            <circle cx="9" cy="8" r="3" />
-            <path d="M3 20a6 6 0 0 1 12 0M16 5.5a3 3 0 0 1 0 5.5M18 14.5a6 6 0 0 1 3 5.5" />
-          </svg>
-        </span>
+        <i className="bi bi-people home-search__icon" aria-hidden="true" />
 
         <label htmlFor="home-guests">
           <span className="home-search__label">Guests</span>
@@ -170,26 +152,31 @@ export default function HomeSearch({
         </label>
       </div>
 
-      <button type="submit" className="home-search__submit" aria-label="Search">
-        <svg {...iconProps} width={20} height={20} strokeWidth={2}>
-          <circle cx="11" cy="11" r="6" />
-          <path d="m20 20-4.2-4.2" />
-        </svg>
-      </button>
+      {/* Search actions */}
+      <div className="home-search__actions d-flex align-items-center gap-2">
+        <button
+          type="submit"
+          className="home-search__submit"
+          aria-label="Search venues"
+        >
+          <i className="bi bi-search" aria-hidden="true" />
+        </button>
 
-      <button
-        type="button"
-        className="home-search__submit"
-        aria-label="Clear dates"
-        onClick={handleClear}
-        style={{
-          marginLeft: "8px",
-          backgroundColor: "#ccc",
-          color: "#333",
-        }}
-      >
-        ✕
-      </button>
+        <button
+          type="button"
+          className="home-search__submit home-search__clear"
+          aria-label="Clear dates"
+          onClick={handleClear}
+          disabled={
+            !searchParams.location &&
+            !searchParams.checkIn &&
+            !searchParams.checkOut &&
+            !searchParams.guests
+          }
+        >
+          <i className="bi bi-x-lg" aria-hidden="true" />
+        </button>
+      </div>
     </form>
   );
 }
