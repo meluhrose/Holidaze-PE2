@@ -48,7 +48,7 @@
   font-size: var(--fs-body-sm);
 }
 
-/* Search bar (visual only) */
+/* Search bar */
 .home-search {
   display: flex;
   align-items: center;
@@ -61,6 +61,7 @@
   text-align: left;
 }
 
+/* Search fields */
 .home-search__field {
   display: flex;
   align-items: center;
@@ -68,9 +69,14 @@
   min-width: 0;
 }
 
+/* Bootstrap icons */
 .home-search__icon {
   display: grid;
+  place-items: center;
   color: var(--color-accent);
+  font-size: 1.125rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .home-search__field label {
@@ -99,22 +105,70 @@
   outline: none;
 }
 
+.home-search__field input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Search actions */
+.home-search__actions {
+  flex-shrink: 0;
+}
+
+/* Shared button styling */
 .home-search__submit {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 0;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
-  filter: drop-shadow(var(--shadow-md));
   color: var(--color-text-light);
+  box-shadow: var(--shadow-md);
+  font-size: 1.125rem;
+  line-height: 1;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .home-search__submit:hover {
-  filter: drop-shadow(var(--shadow-md));
+  box-shadow: var(--shadow-sm);
+}
+
+/* Clear dates button */
+.home-search__clear {
+  background: transparent;
+  color: var(--color-accent-secondary);
+  border-color: var(--color-accent-secondary);
+  box-shadow: none;
+}
+
+.home-search__clear:hover:not(:disabled) {
+  background: var(--color-accent-secondary);
+  color: var(--color-text-light);
+}
+
+/* Disabled clear button */
+.home-search__clear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Date input */
+.home-search__date-input {
+  cursor: pointer;
+}
+
+/* Calendar dropdown */
+.home-search__calendar {
+  z-index: 1000;
 }
 
 /* Become a host */
