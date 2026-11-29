@@ -153,7 +153,7 @@ export default function HomeSearch({
       </div>
 
       {/* Search actions */}
-      <div className="home-search__actions d-flex align-items-center gap-2">
+      <div className="home-search__actions d-flex flex-column flex-md-row align-items-center gap-2">
         <button
           type="submit"
           className="home-search__submit"
