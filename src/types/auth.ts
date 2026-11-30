@@ -1,3 +1,24 @@
+export interface LoginFormData {
+  email: string;
+  password: string;
+}
+
+export interface LoginValidationErrors {
+  email?: string;
+  password?: string;
+}
+
+export interface RegisterFormData extends LoginFormData {
+  name: string;
+  confirmPassword: string;
+  venueManager: boolean;
+}
+
+export interface RegisterValidationErrors extends LoginValidationErrors {
+  name?: string;
+  confirmPassword?: string;
+}
+
 // API for authentication and user management
 export interface Avatar {
   url: string;

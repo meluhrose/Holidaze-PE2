@@ -1,79 +1,59 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { loginUser } from "../../api/auth";
-import { useAuth } from "../../context/AuthContext.tsx";
+import { useLogin } from "../../hooks/useLogin";
+import AuthInput from "./AuthInput";
+import AuthError from "./AuthError";
+import AuthSubmitButton from "./AuthSubmitButton";
 
 export function LoginForm() {
-  const [error, setError] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
-  const navigate = useNavigate();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-
-    try {
-      const { accessToken, ...userData } = await loginUser({ email, password });
-      login(userData, accessToken);
-
-      navigate(
-        userData.venueManager ? "/managerdashboard" : "/customerdashboard",
-        { replace: true },
-      );
-    } catch (error) {
-      console.error(error);
-      setError(
-        error instanceof Error ? error.message : "An unexpected error occurred",
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const {
+    formData,
+    validationErrors,
+    error,
+    isLoading,
+    updateField,
+    handleSubmit,
+  } = useLogin();
 
   return (
-    <form className="auth-form-container" onSubmit={handleSubmit}>
-      <div className="form-group mb-4">
-        <label htmlFor="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="example@stud.noroff.no"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-      <div className="form-group mb-4">
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Enter your password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </div>
-      <div className="text-center mb-4">
-        <button
-          type="submit"
-          className="primary-accent-btn"
-          disabled={isLoading}
-        >
-          {isLoading ? "Logging in..." : "Login"}
-        </button>
-      </div>
-      {error && (
-        <p className="text-danger text-center" role="alert">
-          {error}
-        </p>
-      )}
+    <form
+      className="auth-form-container w-100 mx-auto"
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <AuthInput
+        id="email"
+        name="email"
+        label="Email"
+        type="email"
+        placeholder="example@stud.noroff.no"
+        autoComplete="email"
+        value={formData.email}
+        error={validationErrors.email}
+        onChange={(event) => updateField("email", event.target.value)}
+        disabled={isLoading}
+        required
+      />
+
+      <AuthInput
+        id="password"
+        name="password"
+        label="Password"
+        type="password"
+        placeholder="Enter your password"
+        autoComplete="current-password"
+        value={formData.password}
+        error={validationErrors.password}
+        onChange={(event) => updateField("password", event.target.value)}
+        disabled={isLoading}
+        required
+      />
+
+      <AuthError error={error} />
+
+      <AuthSubmitButton
+        label="Login"
+        loadingLabel="Logging in..."
+        isLoading={isLoading}
+      />
     </form>
   );
 }
