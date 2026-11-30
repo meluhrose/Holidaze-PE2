@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchVenues } from "../../api/venues";
+import { getDailyFeaturedVenues } from "../../utils/featuredVenues";
 import type { Venue } from "../../types/venue";
 import VenueCard from "../venues/VenueCard";
 
@@ -18,7 +19,7 @@ export default function FeaturedVenues() {
         const withImages = response.data.filter(
           (venue) => venue.media?.length > 0,
         );
-        setVenues(withImages.slice(0, FEATURED_COUNT));
+        setVenues(getDailyFeaturedVenues(withImages, FEATURED_COUNT));
       })
       .catch((error) => console.error("Error fetching venues:", error));
 
@@ -28,7 +29,10 @@ export default function FeaturedVenues() {
   }, []);
 
   return (
-    <section className="venue-featured" aria-label="Featured venues">
+    <section
+      className="d-flex flex-column align-items-center mt-4 gap-4"
+      aria-label="Featured venues"
+    >
       <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 w-100">
         {venues.map((venue) => (
           <div className="col" key={venue.id}>
