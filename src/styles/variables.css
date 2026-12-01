@@ -1,100 +1,109 @@
 @import url("https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap");
 
 :root {
-  /* Font families */
+  /* Typography */
 
+  /* Font families */
   --font-body: "Momo Trust Sans", sans-serif;
   --font-display: "Momo Trust Display", sans-serif;
 
   /* Font weights */
-
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Font sizes */
-
+  /* Heading sizes */
   --fs-h1: 3rem;
   --fs-h2: 2.5rem;
   --fs-h3: 1.75rem;
   --fs-h4: 1.5rem;
   --fs-h5: 1.25rem;
 
+  /* Body text sizes */
   --fs-body-lg: 1.125rem;
   --fs-body-md: 1rem;
   --fs-body-sm: 0.875rem;
   --font-size-xs: 0.6rem;
 
   /* Brand colours */
-
   --color-primary: #423e37;
   --color-accent: #006b75;
   --color-accent-secondary: #b2675e;
 
   /* Background colours */
-
   --color-background: #edebd7;
   --color-surface: #ffffff;
 
   /* Text colours */
-
   --color-text: #423e37;
   --color-text-muted: #6e675f;
   --color-text-light: #ffffff;
   --color-text-error: #d72222;
 
   /* Border colours */
-
   --border: #6e675f;
   --color-border: #dedbd0;
   --border-accent: var(--color-accent);
 
-  /* Primary buttons */
+  /* Buttons */
 
+  /* Primary buttons */
   --btn-primary-bg: var(--color-primary);
   --btn-primary-text: var(--color-text-light);
 
   /* Accent buttons */
-
   --btn-primary-accent-bg: var(--color-accent);
 
   /* Secondary buttons */
-
   --btn-secondary-bg: var(--color-surface);
   --btn-secondary-bg-hover: var(--color-background);
   --btn-secondary-text: var(--color-text);
   --btn-secondary-border: var(--color-text);
 
   /* Disabled buttons */
-
   --btn-disabled-bg: #d9d6c5;
   --btn-disabled-text: var(--color-text-muted);
 
   /* Delete buttons */
-
   --btn-delete-bg: var(--color-accent-secondary);
 
   /* Border radius */
-
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 25px;
   --radius-pill: 50px;
 
   /* Shadows */
-
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.404);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.404);
 
-  /* Bootstrap integration */
-
+  /* Typography */
+  --bs-font-sans-serif: var(--font-body);
   --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-body-md);
+  --bs-body-font-weight: var(--font-weight-regular);
+
+  /* Background and text */
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-background);
+  --bs-secondary-color: var(--color-text-muted);
+
+  /* Borders */
   --bs-border-color: var(--border);
+  --bs-border-radius-sm: var(--radius-sm);
   --bs-border-radius: var(--radius-md);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
+
+  /* Shadows */
+  --bs-box-shadow-sm: var(--shadow-sm);
+  --bs-box-shadow: var(--shadow-md);
+
+  /* Links */
   --bs-link-color: var(--color-primary);
   --bs-link-hover-color: var(--color-accent);
+
+  /* Form validation */
   --bs-form-invalid-color: var(--color-text-error);
   --bs-form-invalid-border-color: var(--color-text-error);
 }

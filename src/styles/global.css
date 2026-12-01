@@ -1,11 +1,6 @@
 body {
   max-width: 1200px;
   margin: 0 auto;
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-regular);
-  font-size: var(--fs-body-md);
-  color: var(--color-text);
-  background: var(--color-background);
 }
 
 main {
@@ -48,6 +43,6 @@ a {
 }
 
 a:hover {
-  color: var(--color-text-primary);
+  color: var(--color-primary);
   text-decoration: underline;
 }

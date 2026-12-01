@@ -1,9 +1,19 @@
-@import "./global.css";
-@import "./utilities.css";
+/* Bootstrap and Bootstrap Icons */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Design tokens and Bootstrap overrides */
 @import "./variables.css";
 
-/* Modal styles */
+/* Global styles */
+@import "./global.css";
+
+/* Shared reusable styles */
+@import "./utilities.css";
 @import "./modal.css";
 
-/* Venue pagination styles */
+/* Component styles */
 @import "./VenuePagination.css";
+
+/* Responsive styles - temporary */
+@import "./media.css";
