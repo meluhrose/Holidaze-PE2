@@ -1,5 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import type { Venue } from "../../types/venue";
+import { isValidImageUrl } from "../../utils/validateVenue";
+import { removeHTML } from "../../utils/removeHtml";
 import "./VenueCard.css";
 
 interface VenueCardProps {
@@ -14,6 +16,7 @@ function formatLocation(venue: Venue) {
 
 export default function VenueCard({ venue }: VenueCardProps) {
   const image = venue.media?.[0];
+  const isValidImage = image && isValidImageUrl(image.url);
   const [searchParams] = useSearchParams();
   const query = searchParams.toString();
 
@@ -23,7 +26,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
       className="venue-card card h-100 overflow-hidden text-decoration-none"
     >
       <div className="venue-card__image position-relative overflow-hidden">
-        {image && (
+        {isValidImage && (
           <img
             className="card-img-top w-100 h-100 object-fit-cover"
             src={image.url}
@@ -43,7 +46,7 @@ export default function VenueCard({ venue }: VenueCardProps) {
         <p className="venue-card__location my-1">{formatLocation(venue)}</p>
 
         <p className="venue-card__description m-0 overflow-hidden">
-          {venue.description}
+          {removeHTML(venue.description)}
         </p>
 
         <p className="venue-card__price mt-auto pt-3 mb-0 text-end">

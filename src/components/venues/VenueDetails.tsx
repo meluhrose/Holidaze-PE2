@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import BookingPanel from "../booking/BookingPanel";
 import VenueManagementPanel from "./VenueManagementPanel";
+import { removeHTML } from "../../utils/removeHtml";
 import "../venues/VenueDetail.css";
 
 interface VenueDetailsProps {
@@ -110,7 +111,7 @@ function VenueDetails({
             <p className="venue-meta">
               Entire venue · Up to {venue.maxGuests} guests
             </p>
-            <p className="venue-description">{venue.description}</p>
+            <p className="venue-description">{removeHTML(venue.description)}</p>
           </section>
 
           <section

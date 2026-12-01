@@ -21,7 +21,6 @@ export default function VenuePagination({
   return (
     <nav className="mt-5 mb-4" aria-label="Venue pagination">
       <ul className="pagination venue-pagination justify-content-center align-items-center gap-2 mb-2">
-
         <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
           <button
             type="button"

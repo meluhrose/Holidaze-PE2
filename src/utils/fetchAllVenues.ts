@@ -1,5 +1,6 @@
 import type { Venue } from "../types/venue";
 import { fetchVenues } from "../api/venues";
+import { isValidVenue } from "./validateVenue";
 
 export async function fetchAllVenues(): Promise<Venue[]> {
   const venues: Venue[] = [];
@@ -13,7 +14,7 @@ export async function fetchAllVenues(): Promise<Venue[]> {
         (existingVenue) => existingVenue.id === venue.id,
       );
 
-      if (!alreadyExists) {
+      if (!alreadyExists && isValidVenue(venue)) {
         venues.push(venue);
       }
     }
