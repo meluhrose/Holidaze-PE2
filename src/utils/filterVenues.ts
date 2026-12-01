@@ -1,11 +1,13 @@
 import type { Venue } from "../types/venue";
 import type { SearchParams } from "../components/home/SearchBar";
+import { isValidVenue } from "./validateVenue";
 
 export function filterVenues(
   venues: Venue[],
   searchParams: SearchParams,
 ): Venue[] {
   return venues.filter((venue) => {
+    if (!isValidVenue(venue)) return false;
     if (searchParams.location) {
       const searchQuery = searchParams.location.trim().toLowerCase();
 
