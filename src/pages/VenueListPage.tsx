@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { fetchVenues } from "../api/venues";
-import type { VenueResponse } from "../types/venue";
+import { useVenues } from "../hooks/useVenues";
+import { filterVenues } from "../utils/filterVenues";
 import VenueCard from "../components/venues/VenueCard";
 import type { SearchParams } from "../components/home/SearchBar";
 import SearchBar from "../components/home/SearchBar";
+import VenuePagination from "../components/venues/VenuePagination";
+
+const VENUES_PER_PAGE = 16;
 
 export default function VenueListPage() {
   const [urlSearchParams, setUrlSearchParams] = useSearchParams();
+
   const initialSearchParams: SearchParams = {
     location: urlSearchParams.get("location") || "",
     checkIn: urlSearchParams.get("checkIn")
@@ -18,30 +22,19 @@ export default function VenueListPage() {
       : null,
     guests: urlSearchParams.get("guests") || "",
   };
-  const [venues, setVenues] = useState<VenueResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+
+  const { venues, loading, error, refresh } = useVenues();
+
   const [currentSearchParams, setCurrentSearchParams] =
     useState<SearchParams>(initialSearchParams);
+  const [activePage, setActivePage] = useState(1);
+
   const [appliedSearchParams, setAppliedSearchParams] =
     useState<SearchParams>(initialSearchParams);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const data = await fetchVenues();
-        setVenues(data);
-      } catch (err) {
-        setError((err as Error).message);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchData();
-  }, []);
-
   const handleSearch = () => {
     setAppliedSearchParams(currentSearchParams);
+    setActivePage(1);
   };
 
   const handleClear = () => {
@@ -51,77 +44,38 @@ export default function VenueListPage() {
       checkOut: null,
       guests: "",
     };
+
     setCurrentSearchParams(cleared);
     setAppliedSearchParams(cleared);
     setUrlSearchParams({});
+    setActivePage(1);
   };
 
-  const filterVenues = () => {
-    if (!venues?.data) return [];
+  const filteredVenues = filterVenues(venues, appliedSearchParams);
 
-    // If no search criteria applied, show all venues
-    const hasSearchCriteria =
-      appliedSearchParams.location ||
-      appliedSearchParams.guests ||
-      (appliedSearchParams.checkIn && appliedSearchParams.checkOut);
+  const totalPages = Math.ceil(filteredVenues.length / VENUES_PER_PAGE);
 
-    if (!hasSearchCriteria) {
-      return venues.data;
-    }
+  const adjustedActivePage = Math.min(activePage, Math.max(1, totalPages));
 
-    return venues.data.filter((venue) => {
-      // Search by location (city, country, or address)
-      if (appliedSearchParams.location) {
-        const searchQuery = appliedSearchParams.location.toLowerCase();
+  const startIndex = (adjustedActivePage - 1) * VENUES_PER_PAGE;
+  const endIndex = startIndex + VENUES_PER_PAGE;
 
-        const matchesLocation =
-          venue.name.toLowerCase().includes(searchQuery) ||
-          (venue.location.city?.toLowerCase().includes(searchQuery) ?? false) ||
-          (venue.location.country?.toLowerCase().includes(searchQuery) ??
-            false) ||
-          (venue.location.address?.toLowerCase().includes(searchQuery) ??
-            false);
-        if (!matchesLocation) return false;
-      }
-      // Filter by guest count
-      if (appliedSearchParams.guests) {
-        const requiredGuests = parseInt(appliedSearchParams.guests, 10);
-        if (requiredGuests > venue.maxGuests) return false;
-      }
+  const paginatedVenues = filteredVenues.slice(startIndex, endIndex);
 
-      // Filter by dates (check for booking conflicts)
-      if (appliedSearchParams.checkIn && appliedSearchParams.checkOut) {
-        const hasConflict = venue.bookings?.some((booking) => {
-          const bookingStart = new Date(booking.dateFrom);
-          const bookingEnd = new Date(booking.dateTo);
+  const handlePageChange = (page: number) => {
+    setActivePage(page);
 
-          return !(
-            appliedSearchParams.checkOut! <= bookingStart ||
-            appliedSearchParams.checkIn! >= bookingEnd
-          );
-        });
-
-        if (hasConflict) return false;
-      }
-
-      return true;
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
     });
   };
 
-  const filteredVenues = filterVenues();
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
-
   return (
-    <div className="container">
+    <main className="container py-4">
       <div className="row justify-content-center mb-4">
-        <h1>Holidaze Venues</h1>
+        <h1 className="mb-4">Holidaze Venues</h1>
+
         <div className="col-12 col-md-11 col-lg-9 col-xl-8">
           <SearchBar
             searchParams={currentSearchParams}
@@ -131,17 +85,59 @@ export default function VenueListPage() {
           />
         </div>
       </div>
-      <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mt-4">
-        {filteredVenues.length > 0 ? (
-          filteredVenues.map((venue) => (
-            <div className="col" key={venue.id}>
-              <VenueCard venue={venue} />
+
+      {loading && (
+        <div
+          className="d-flex flex-column align-items-center gap-3 py-5"
+          role="status"
+        >
+          <div className="spinner-border" aria-hidden="true" />
+          <p className="text-body-secondary text-center mb-0">
+            Please wait while we load your next adventure...
+          </p>
+        </div>
+      )}
+
+      {error && (
+        <div className="alert alert-danger text-center my-4" role="alert">
+          <p className="mb-3">{error.message}</p>
+
+          <button
+            type="button"
+            className="btn btn-outline-danger rounded-pill px-4"
+            onClick={refresh}
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && (
+        <>
+          {filteredVenues.length > 0 ? (
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mt-4">
+              {paginatedVenues.map((venue) => (
+                <div className="col" key={venue.id}>
+                  <VenueCard venue={venue} />
+                </div>
+              ))}
             </div>
-          ))
-        ) : (
-          <div className="col">No venues found matching your criteria.</div>
-        )}
-      </div>
-    </div>
+          ) : (
+            <div className="text-center py-5">
+              <p className="text-body-secondary mb-0">
+                {venues.length === 0
+                  ? "No venues are currently available."
+                  : "No venues found matching your criteria."}
+              </p>
+            </div>
+          )}
+          <VenuePagination
+            currentPage={activePage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        </>
+      )}
+    </main>
   );
 }

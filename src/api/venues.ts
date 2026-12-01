@@ -5,10 +5,13 @@ import type {
   VenueResponse,
   CreateVenueData,
   UpdateVenueData,
+  PaginationMeta,
 } from "../types/venue";
 
-export async function fetchVenues(): Promise<VenueResponse> {
-  return ApiFetch<VenueResponse>("/holidaze/venues");
+export async function fetchVenues(page = 1): Promise<VenueResponse> {
+  return ApiFetch<VenueResponse>(
+    `/holidaze/venues?limit=100&page=${page}&sort=created&sortOrder=desc&_bookings=true`,
+  );
 }
 
 export async function getVenueById(id: string): Promise<Venue> {
@@ -103,10 +106,7 @@ export async function getManagerVenues(
   while (true) {
     const response = await ApiFetch<{
       data: Venue[];
-      meta: {
-        isLastPage: boolean;
-        nextPage: number | null;
-      };
+      meta: PaginationMeta;
     }>(
       `/holidaze/profiles/${encodeURIComponent(name)}/venues?_bookings=true&_owner=true&limit=100&page=${page}`,
       {

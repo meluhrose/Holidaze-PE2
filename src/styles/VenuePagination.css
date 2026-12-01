@@ -1,0 +1,36 @@
+/* Venue pagination */
+.venue-pagination {
+  --bs-pagination-color: var(--btn-secondary-text);
+  --bs-pagination-bg: var(--btn-secondary-bg);
+  --bs-pagination-border-color: var(--btn-secondary-border);
+
+  /* Hover state */
+  --bs-pagination-hover-color: var(--color-accent);
+  --bs-pagination-hover-bg: var(--btn-secondary-bg-hover);
+  --bs-pagination-hover-border-color: var(--border-accent);
+
+  /* Active state */
+  --bs-pagination-active-color: var(--color-text-light);
+  --bs-pagination-active-bg: var(--btn-primary-accent-bg);
+  --bs-pagination-active-border-color: var(--border-accent);
+
+  /* Disabled state */
+  --bs-pagination-disabled-color: var(--btn-disabled-text);
+  --bs-pagination-disabled-bg: var(--btn-disabled-bg);
+  --bs-pagination-disabled-border-color: var(--color-border);
+
+  /* Focus state */
+  --bs-pagination-focus-color: var(--color-accent);
+  --bs-pagination-focus-bg: var(--color-background);
+  --bs-pagination-focus-box-shadow: 0 0 0 2px var(--color-accent);
+
+  /* Typography */
+  --bs-pagination-font-size: var(--fs-body-sm);
+}
+
+/* Pagination buttons */
+.venue-pagination .page-link {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: 0;
+}
