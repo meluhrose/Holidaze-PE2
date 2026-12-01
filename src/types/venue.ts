@@ -61,16 +61,18 @@ export interface VenueOwner {
 
 /* Venue API Response */
 
+export interface PaginationMeta {
+  isFirstPage: boolean;
+  isLastPage: boolean;
+  currentPage: number;
+  previousPage: number | null;
+  nextPage: number | null;
+  pageCount: number;
+}
+
 export interface VenueResponse {
   data: Venue[];
-  meta: {
-    isFirstPage: boolean;
-    isLastPage: boolean;
-    currentPage: number;
-    previousPage: number | null;
-    nextPage: number | null;
-    pageCount: number;
-  };
+  meta: PaginationMeta;
 }
 
 /* Create Venue API Request */

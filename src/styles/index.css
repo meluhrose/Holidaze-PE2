@@ -4,3 +4,6 @@
 
 /* Modal styles */
 @import "./modal.css";
+
+/* Venue pagination styles */
+@import "./VenuePagination.css";
