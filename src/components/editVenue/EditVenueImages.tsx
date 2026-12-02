@@ -82,13 +82,13 @@ export default function EditVenueImages({
               <div className="edit-venue-image-fallback d-flex flex-column align-items-center justify-content-center gap-2 w-100 h-100">
                 <i className="bi bi-image" aria-hidden="true" />
 
-                <span>Image unavailable</span>
+                <span className="small">Image unavailable</span>
               </div>
             ) : (
               <img
                 src={url}
                 alt={`Venue photo ${position + 1}`}
-                className="edit-venue-image w-100 h-100 object-fit-cover d-block"
+                className="w-100 h-100 object-fit-cover d-block"
                 onError={() => {
                   setFailedImages((previous) =>
                     previous.includes(url) ? previous : [...previous, url],
@@ -109,13 +109,13 @@ export default function EditVenueImages({
 
             {/* Cover image controls */}
             {position === 0 ? (
-              <span className="edit-venue-cover-label position-absolute">
+              <span className="edit-venue-cover-label position-absolute rounded-pill">
                 Cover image
               </span>
             ) : (
               <button
                 type="button"
-                className="btn edit-venue-cover-button position-absolute"
+                className="btn edit-venue-cover-button position-absolute rounded-pill"
                 onClick={() => onSetCoverImage(index)}
                 aria-label={`Set image ${position + 1} as cover`}
               >
@@ -167,7 +167,9 @@ export default function EditVenueImages({
               Add image
             </button>
 
-            <span className="edit-venue-add-helper">Paste an image URL</span>
+            <span className="small text-body-secondary">
+              Paste an image URL
+            </span>
 
             {imageError && (
               <p

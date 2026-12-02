@@ -21,10 +21,12 @@ export default function GuestDetailsForm({
   }
 
   return (
-    <section className="booking-card bg-white border rounded-4 p-4">
-      <h2 className="booking-section-title mb-3">Guest contact information</h2>
+    <section className="card booking-card rounded-4 p-3 p-md-4">
+      <h2 className="booking-section-title fw-bold mb-3">
+        Guest contact information
+      </h2>
 
-      <p className="small text-secondary mb-3">
+      <p className="small text-body-secondary mb-3">
         Your booking confirmation will be sent to this email.
       </p>
 
@@ -38,7 +40,7 @@ export default function GuestDetailsForm({
           <input
             id="firstName"
             type="text"
-            className={`form-control form-input ${
+            className={`form-control form-input booking-form-input ${
               validationErrors.firstName ? "is-invalid" : ""
             }`}
             placeholder="Name"
@@ -65,14 +67,14 @@ export default function GuestDetailsForm({
 
         {/* Last name */}
         <div className="col-12 col-md-6">
-          <label htmlFor="lastName" className="form-label fw-semibold">
+          <label htmlFor="lastName" className="form-label small fw-semibold">
             Last name
           </label>
 
           <input
             id="lastName"
             type="text"
-            className={`form-control form-input ${
+            className={`form-control form-input booking-form-input ${
               validationErrors.lastName ? "is-invalid" : ""
             }`}
             placeholder="Surname"
@@ -99,14 +101,14 @@ export default function GuestDetailsForm({
 
         {/* Email */}
         <div className="col-12 col-md-6">
-          <label htmlFor="guestEmail" className="form-label fw-semibold">
+          <label htmlFor="guestEmail" className="form-label small fw-semibold">
             E-mail
           </label>
 
           <input
             id="guestEmail"
             type="email"
-            className={`form-control form-input ${
+            className={`form-control form-input booking-form-input ${
               validationErrors.email ? "is-invalid" : ""
             }`}
             placeholder="example@stud.noroff.no"
@@ -133,14 +135,14 @@ export default function GuestDetailsForm({
 
         {/* Phone number */}
         <div className="col-12 col-md-6">
-          <label htmlFor="phone" className="form-label fw-semibold">
+          <label htmlFor="phone" className="form-label small fw-semibold">
             Phone number
           </label>
 
           <input
             id="phone"
             type="tel"
-            className={`form-control form-input ${
+            className={`form-control form-input booking-form-input booking-form-input ${
               validationErrors.phone ? "is-invalid" : ""
             }`}
             placeholder="123-45-678"
@@ -174,7 +176,7 @@ export default function GuestDetailsForm({
 
           <textarea
             id="specialRequests"
-            className="form-control form-input booking-textarea"
+            className="form-control form-input booking-form-input booking-form-textarea"
             placeholder="A quiet room, if available."
             rows={3}
             value={details.specialRequests}
@@ -183,7 +185,7 @@ export default function GuestDetailsForm({
             }
           />
 
-          <p className="small text-secondary mt-2 mb-0">
+          <p className="small text-body-secondary mt-2 mb-0">
             Your host will do their best, but requests aren't guaranteed.
           </p>
         </div>

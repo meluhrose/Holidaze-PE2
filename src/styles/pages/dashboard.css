@@ -142,13 +142,18 @@
 .manager-guest-avatar {
   width: 48px;
   height: 48px;
-  background-color: var(--color-accent);
-  color: var(--color-text-light);
+  background-color: var(--color-background);
+  color: var(--color-accent);
 }
 
 .manager-booking-title {
   font-family: var(--font-body);
   font-size: var(--fs-body-md);
+}
+
+.manager-booking-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Dashboard Badges */
