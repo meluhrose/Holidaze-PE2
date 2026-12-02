@@ -8,7 +8,6 @@ import VenueDescription from "../../components/createVenue/VenueDescription";
 import VenueAmenities from "../../components/createVenue/VenueAmenities";
 import VenueForm from "../../components/createVenue/VenueForm";
 import VenuePublish from "../../components/createVenue/VenuePublish";
-import "./CreateVenuePage.css";
 
 export default function EditVenuePage() {
   const { id } = useParams<{ id: string }>();
@@ -36,10 +35,11 @@ export default function EditVenuePage() {
   // Display loading feedback
   if (editVenueContext.loading) {
     return (
-      <main className="create-venue-main flex-grow-1 py-5">
+      <main className="flex-grow-1 py-5">
         <div className="container create-venue-container">
           <div className="text-center py-5" role="status">
             <div className="spinner-border" aria-hidden="true" />
+
             <p className="create-venue-helper mt-3">
               Loading venue information...
             </p>
@@ -56,9 +56,9 @@ export default function EditVenuePage() {
     !editVenueContext.formData
   ) {
     return (
-      <main className="create-venue-main flex-grow-1 py-5">
+      <main className="flex-grow-1 py-5">
         <div className="container create-venue-container">
-          <section className="create-venue-card text-center py-5">
+          <section className="create-venue-card w-100 bg-white border rounded-3 px-3 px-md-4 text-center py-5">
             <i
               className="bi bi-exclamation-circle text-danger fs-1"
               aria-hidden="true"
@@ -73,7 +73,7 @@ export default function EditVenuePage() {
                 "You do not have permission to edit this venue."}
             </p>
 
-            <Link to="/managerdashboard" className="secondary-btn mt-3">
+            <Link to="/managerdashboard" className="btn secondary-btn mt-3">
               Back to dashboard
             </Link>
           </section>
@@ -90,7 +90,7 @@ export default function EditVenuePage() {
   }
 
   return (
-    <main className="create-venue-main flex-grow-1 py-5">
+    <main className="flex-grow-1 py-5">
       <div className="container create-venue-container">
         {/* Page Header */}
         <header className="mb-4">
@@ -115,7 +115,10 @@ export default function EditVenuePage() {
 
         {/* Success Confirmation */}
         {editVenueContext.success && editVenueContext.updatedVenue ? (
-          <section className="create-venue-card text-center py-5" role="status">
+          <section
+            className="create-venue-card w-100 bg-white border rounded-3 px-3 px-md-4 text-center py-5"
+            role="status"
+          >
             <i
               className="bi bi-check-circle text-success fs-1"
               aria-hidden="true"
@@ -144,8 +147,15 @@ export default function EditVenuePage() {
             </div>
           </section>
         ) : (
-          <form onSubmit={editVenueContext.handleSubmit} noValidate>
-            <fieldset disabled={editVenueContext.isSubmitting}>
+          <form
+            onSubmit={editVenueContext.handleSubmit}
+            noValidate
+            aria-busy={editVenueContext.isSubmitting}
+          >
+            <fieldset
+              className="border-0 p-0 m-0"
+              disabled={editVenueContext.isSubmitting}
+            >
               {/* Venue Images */}
               <div className="mb-4">
                 <EditVenueImages

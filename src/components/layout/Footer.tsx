@@ -1,21 +1,28 @@
-import Logo from "../../assets/images/Logo.jpg";
 import { Link } from "react-router-dom";
-import "./Footer.css";
+import Logo from "../../assets/images/Logo.jpg";
 
 export default function Footer() {
   return (
-    <footer className="footer-main d-flex flex-column flex-md-row justify-content-md-between align-items-center">
-      <div className="footer-content">
+    <footer className="footer-main w-100 mx-auto mt-auto border-top border-2 d-flex flex-column flex-md-row justify-content-md-between align-items-center text-center gap-3">
+      <div className="d-flex flex-column align-items-center align-items-md-start gap-3">
         <Link to="/" className="footer-logo" aria-label="Holidaze home">
-          <img src={Logo} alt="Holidaze" />
+          <img
+            src={Logo}
+            alt="Holidaze"
+            className="d-block w-100 h-auto object-fit-contain"
+          />
         </Link>
-        <p>&copy; 2026 Holidaze. All rights reserved.</p>
+
+        <p className="small mb-0">&copy; 2026 Holidaze. All rights reserved.</p>
       </div>
-      <div className="footer-links d-flex flex-wrap align-items-center justify-content-center justify-content-md-end">
+      <nav
+        className="footer-links d-flex flex-wrap align-items-center justify-content-center justify-content-md-end gap-3 gap-md-4 fw-semibold small"
+        aria-label="Footer navigation"
+      >
         <Link to="/venues">Explore Venues</Link>
         <Link to="/register">Become a Host</Link>
         <Link to="/about">About Holidaze</Link>
-      </div>
+      </nav>
     </footer>
   );
 }

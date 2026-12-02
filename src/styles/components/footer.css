@@ -1,0 +1,36 @@
+/* Footer Layout */
+.footer-main {
+  max-width: 1200px;
+  padding: 0.75rem 1.5rem;
+  --bs-border-color: var(--border);
+}
+
+/* Footer Logo */
+.footer-logo {
+  width: 100px;
+}
+
+/* Footer Navigation Links */
+.footer-links a {
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+
+/* Responsive Footer Layout */
+@media (max-width: 767.98px) {
+  .footer-main {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+}

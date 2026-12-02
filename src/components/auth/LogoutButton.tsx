@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.tsx";
+import { useAuth } from "../../context/AuthContext";
 
-function LogoutButton() {
+export default function LogoutButton() {
   const { logout } = useAuth();
   const navigate = useNavigate();
 
@@ -11,10 +11,12 @@ function LogoutButton() {
   };
 
   return (
-    <button onClick={handleLogout} className="logout-btn primary-btn">
+    <button
+      type="button"
+      onClick={handleLogout}
+      className="btn primary-btn"
+    >
       Logout
     </button>
   );
 }
-
-export default LogoutButton;

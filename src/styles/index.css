@@ -1,9 +1,36 @@
-@import "./global.css";
-@import "./utilities.css";
+/* Bootstrap and Bootstrap Icons */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Design tokens */
 @import "./variables.css";
 
-/* Modal styles */
-@import "./modal.css";
+/* Global styles */
+@import "./global.css";
 
-/* Venue pagination styles */
-@import "./VenuePagination.css";
+/* Shared styles */
+@import "./shared/buttons.css";
+@import "./shared/forms.css";
+@import "./shared/modal.css";
+
+/* Component styles */
+@import "./components/venue-pagination.css";
+@import "./components/booking-panel.css";
+@import "./components/availability-calendar.css";
+@import "./components/venue-details.css";
+@import "./components/venue-management-panel.css";
+@import "./components/edit-venue-images.css";
+@import "./components/navbar.css";
+@import "./components/footer.css";
+@import "./components/search-bar.css";
+@import "./components/venue-card.css";
+
+/* Page-specific styles */
+@import "./pages/auth.css";
+@import "./pages/venue-form.css";
+@import "./pages/dashboard.css";
+@import "./pages/booking.css";
+@import "./pages/home.css";
+
+/* Utilities */
+@import "./utilities.css";

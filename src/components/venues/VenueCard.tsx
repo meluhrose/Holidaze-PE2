@@ -2,7 +2,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import { isValidImageUrl } from "../../utils/validateVenue";
 import { removeHTML } from "../../utils/removeHtml";
-import "./VenueCard.css";
 
 interface VenueCardProps {
   venue: Venue;

@@ -1,14 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import type { BookingPanelProps } from "../../types/booking";
 import { useAuth } from "../../context/AuthContext";
 import { useBookingPanel } from "../../hooks/useBookingPanel";
-
 import AvailabilityCalendar from "../booking/AvailabilityCalendar";
 import BookingSummary from "./BookingSummary";
-
-import "./BookingPanel.css";
 
 export default function BookingPanel({
   venue,
@@ -65,12 +61,14 @@ export default function BookingPanel({
   }
 
   return (
-    <aside className="booking-panel" aria-label="Book this venue">
-      <h2>Make it your next escape</h2>
-
+    <aside className="booking-panel w-100" aria-label="Book this venue">
+      <h2 className="fw-bold">Make it your next escape</h2>
       <div className="row g-2">
         <div className="col-6">
-          <label className="booking-label form-label" htmlFor="check-in">
+          <label
+            className="booking-label form-label d-block mb-1"
+            htmlFor="check-in"
+          >
             Check-in
           </label>
 
@@ -85,7 +83,10 @@ export default function BookingPanel({
         </div>
 
         <div className="col-6">
-          <label className="booking-label form-label" htmlFor="check-out">
+          <label
+            className="booking-label form-label d-block mb-1"
+            htmlFor="check-out"
+          >
             Check-out
           </label>
 
@@ -106,8 +107,11 @@ export default function BookingPanel({
         </p>
       )}
 
-      <div className="booking-field mt-3">
-        <label className="booking-label form-label" htmlFor="guests">
+      <div className="mt-3">
+        <label
+          className="booking-label form-label d-block mb-1"
+          htmlFor="guests"
+        >
           Guests
         </label>
 
@@ -147,9 +151,7 @@ export default function BookingPanel({
 
       <button
         type="button"
-        className={`booking-submit btn w-100 ${
-          canBook || !isLoggedIn ? "primary-accent-btn" : "disabled-btn"
-        }`}
+        className="btn primary-accent-btn booking-submit w-100"
         onClick={handleContinueToBooking}
         disabled={isLoggedIn && !canBook}
       >
@@ -158,7 +160,7 @@ export default function BookingPanel({
 
       {loginError && (
         <p className="booking-error mt-3" role="alert">
-          {loginError}{" "}
+          {loginError}
         </p>
       )}
     </aside>

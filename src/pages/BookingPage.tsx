@@ -13,8 +13,6 @@ import BookingStepOne from "../components/booking/BookingStepOne";
 import BookingStepTwo from "../components/booking/BookingStepTwo";
 import BookingConfirmation from "../components/booking/BookingConfirmation";
 
-import "./BookingPage.css";
-
 export function BookingPage() {
   const { venueId } = useParams<{ venueId: string }>();
   const location = useLocation();
@@ -94,21 +92,29 @@ export function BookingPage() {
   }
 
   if (loading) {
-    return <p className="text-center py-5">Loading your stay...</p>;
+    return (
+      <div className="container text-center py-5" role="status">
+        <div className="spinner-border mb-3" aria-hidden="true" />
+
+        <p className="text-body-secondary mb-0">Loading your stay...</p>
+      </div>
+    );
   }
 
   if (error || !venue) {
     return (
-      <p className="text-center py-5" role="alert">
-        {error || "Venue not found."}
-      </p>
+      <div className="container py-5">
+        <div className="alert alert-danger mb-0" role="alert">
+          {error || "Venue not found."}
+        </div>
+      </div>
     );
   }
 
   return (
-    <main className="booking-page flex-grow-1">
-      <div className="container py-5">
-        <h1 className="booking-page-title mb-4">
+    <main className="flex-grow-1">
+      <div className="container py-3 py-md-5">
+        <h1 className="booking-page-title fw-bold mb-4">
           {step === 1
             ? `Complete your booking for ${venue.name}`
             : step === 2
@@ -161,10 +167,6 @@ export function BookingPage() {
               venue={venue}
               stayDetails={currentStay}
               guestDetails={guestDetails}
-              bookings={bookings}
-              availabilityLoading={availabilityLoading}
-              availabilityError={availabilityError}
-              onRetryAvailability={retryBookings}
               onBack={() => setStep(1)}
               onConfirm={handleConfirm}
               canConfirm={

@@ -59,54 +59,64 @@ export default function ManagerBookingCard({
   });
 
   return (
-    <article className="manager-booking-card p-3">
-      <div className="d-flex flex-wrap align-items-center gap-3">
-        <div className="manager-guest-avatar d-flex align-items-center justify-content-center rounded-circle overflow-hidden flex-shrink-0">
-          {guestAvatar?.url ? (
-            <img
-              src={guestAvatar.url}
-              alt={guestAvatar.alt || `${guestName}'s avatar`}
-              className="manager-guest-avatar-image w-100 h-100 object-fit-cover"
-            />
-          ) : (
-            <span>{initials}</span>
-          )}
+    <article className="manager-booking-card bg-white border rounded-3 p-3">
+      <div className="d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+        {/* Guest information */}
+        <div className="d-flex align-items-center gap-3 flex-grow-1">
+          <div className="manager-guest-avatar d-flex align-items-center justify-content-center rounded-circle overflow-hidden flex-shrink-0 fw-bold">
+            {guestAvatar?.url ? (
+              <img
+                src={guestAvatar.url}
+                alt={guestAvatar.alt || `${guestName}'s avatar`}
+                className="w-100 h-100 object-fit-cover"
+              />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </div>
+
+          <div className="manager-booking-info flex-grow-1">
+            <h3 className="manager-booking-title fw-bold mb-1">{guestName}</h3>
+
+            <p className="small text-body-secondary mb-0">
+              {booking.venueName} · {nights} {nights === 1 ? "night" : "nights"}
+            </p>
+
+            <p className="small text-body-secondary mb-0">
+              {booking.guests} {booking.guests === 1 ? "guest" : "guests"}
+            </p>
+          </div>
         </div>
 
-        <div className="flex-grow-1">
-          <h3 className="manager-booking-title mb-1">{guestName}</h3>
+        {/* Booking price, dates and status */}
+        <div className="manager-booking-summary d-flex flex-wrap align-items-center justify-content-between gap-3">
+          {/* Price and dates */}
+          <div className="text-start text-lg-end">
+            <p className="fw-bold mb-1">${totalPrice.toFixed(2)}</p>
 
-          <p className="manager-booking-detail mb-0">
-            {booking.venueName} · {nights} {nights === 1 ? "night" : "nights"}
-          </p>
+            <p className="small text-body-secondary mb-0">
+              Check-in {formattedCheckIn}
+            </p>
 
-          <p className="manager-booking-detail mb-0">{booking.guests} guests</p>
+            <p className="small text-body-secondary mb-0">
+              Check-out{" "}
+              {checkOut.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                timeZone: "UTC",
+              })}
+            </p>
+          </div>
+
+          {/* Booking status */}
+          <span
+            className={`badge manager-booking-status rounded-pill ${
+              status === "Completed" ? "status-completed" : "status-active"
+            }`}
+          >
+            {status}
+          </span>
         </div>
-
-        <div className="text-end">
-          <p className="manager-booking-price mb-1">${totalPrice.toFixed(2)}</p>
-
-          <p className="manager-booking-detail mb-0">
-            Check-in {formattedCheckIn}
-          </p>
-
-          <p className="manager-booking-detail mb-0">
-            Check-out{" "}
-            {checkOut.toLocaleDateString("en-GB", {
-              day: "2-digit",
-              month: "short",
-              timeZone: "UTC",
-            })}
-          </p>
-        </div>
-
-        <span
-          className={`manager-booking-status ${
-            status === "Completed" ? "status-completed" : "status-active"
-          }`}
-        >
-          {status}
-        </span>
       </div>
     </article>
   );

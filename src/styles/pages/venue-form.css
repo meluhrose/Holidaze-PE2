@@ -1,24 +1,14 @@
 /* Main Layout */
-
-.create-venue-main {
-  background-color: var(--color-background);
-  font-family: var(--font-body);
-  color: var(--color-text);
-}
-
 .create-venue-container {
   max-width: 1200px;
 }
 
 /* Typography */
-
 .create-venue-subtitle {
   font-size: var(--fs-body-sm);
-  color: var(--color-text);
 }
 
 .create-venue-section-title {
-  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: var(--font-weight-bold);
   margin-bottom: 0.35rem;
@@ -36,25 +26,10 @@
   margin-bottom: 0.4rem;
 }
 
-/* Section Cards */
-
-.create-venue-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-}
-
 /* Input Fields */
-
 .create-venue-input.form-control,
 .create-venue-textarea.form-control,
 .venue-image-input.form-control {
-  background-color: var(--color-surface);
-  border: 1px solid var(--border);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
   padding: 0.65rem 0.85rem;
 }
 
@@ -63,20 +38,11 @@
 }
 
 .create-venue-textarea.form-control {
-  border-radius: var(--radius-lg);
   min-height: 150px;
   resize: vertical;
 }
 
-.create-venue-input:focus,
-.create-venue-textarea:focus,
-.venue-image-input:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px var(--color-accent);
-}
-
 /* Venue Images */
-
 .venue-image-container {
   background-color: var(--color-background);
   border: 1px dashed var(--border);
@@ -85,13 +51,26 @@
 }
 
 .venue-image-title {
-  font-size: var(--fs-body-sm);
-  font-weight: 600;
+  font-size: var(--fs-body-lg);
   color: var(--color-accent);
 }
 
+.venue-image-icon {
+  font-size: 2rem;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.venue-image-icon-plus {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  font-size: 0.85rem;
+  background-color: var(--color-background);
+}
+
 .venue-image-input-wrapper {
-  position: relative;
+  min-width: 0;
 }
 
 .venue-image-input-wrapper i {
@@ -113,41 +92,28 @@
   pointer-events: auto;
 }
 
-/* Remove image button */
-.venue-image-remove-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+/* Remove Image Button */
+.btn.venue-image-remove-btn {
+  --bs-btn-color: var(--color-text-muted);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--bs-danger);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-color: var(--bs-danger);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--bs-danger);
   width: 38px;
   height: 38px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--color-text-muted);
-  background-color: transparent;
-  transition: all 0.2s ease;
 }
 
-.venue-image-remove-btn:hover {
-  color: var(--bs-danger);
-  border-color: var(--bs-danger);
-}
-
-.venue-image-remove-btn:focus-visible {
+.btn.venue-image-remove-btn:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
-}
-
-.venue-image-input-wrapper {
-  min-width: 0;
+  box-shadow: none;
 }
 
 /* Amenities */
-
 .venue-amenity-label {
   font-size: var(--fs-body-sm);
-  color: var(--color-text);
 }
 
 .venue-amenity-checkbox.form-check-input {
@@ -168,25 +134,13 @@
 }
 
 /* Publishing Section */
-
 .venue-publish-section {
-  border-top: 1px solid var(--border);
   padding-top: 1.25rem;
 }
 
-/* Mobile Layout */
-
+/* Responsive Styling */
 @media (max-width: 767.98px) {
-  .create-venue-card {
-    padding: 1rem;
-  }
-
   .venue-image-container {
     padding: 1.5rem 0.75rem;
-  }
-
-  .venue-cancel-button,
-  .venue-publish-button {
-    flex: 1;
   }
 }

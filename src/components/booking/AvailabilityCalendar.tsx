@@ -42,7 +42,6 @@ function toDateValue(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-//Week starts on Sunday, six full weeks are generated for the calendar grid.
 function getDatesForMonth(month: Date) {
   const first = new Date(month.getFullYear(), month.getMonth(), 1);
   const start = new Date(first);
@@ -55,7 +54,6 @@ function getDatesForMonth(month: Date) {
   });
 }
 
-//Booking ranges are derived from the bookings array.
 function toRanges(bookings: Booking[]) {
   return bookings.map((booking) => ({
     from: booking.dateFrom.slice(0, 10),
@@ -81,6 +79,7 @@ const LEGEND = [
   { className: "is-past", label: "Unavailable" },
 ];
 
+// AvailabilityCalendar component displays a calendar for selecting booking dates, highlighting availability, selected dates, and booked nights.
 export default function AvailabilityCalendar({
   bookings,
   loading,
@@ -92,14 +91,12 @@ export default function AvailabilityCalendar({
   onDateDoubleClick,
   readOnly = false,
 }: AvailabilityCalendarProps) {
-  //Get today's date
   const today = getToday();
 
   const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 
   const [visibleMonth, setVisibleMonth] = useState(currentMonth);
 
-  // Follow typed dates: adjust state during render when the selection changes
   const selectedDate = checkOut || checkIn;
   const [syncedDate, setSyncedDate] = useState(selectedDate);
   if (selectedDate !== syncedDate) {
@@ -109,34 +106,28 @@ export default function AvailabilityCalendar({
       setVisibleMonth(new Date(year, month - 1, 1));
     }
   }
-
-  // 4. Calendar data
+  // Generate the dates for the visible month and compute booking ranges
   const dates = getDatesForMonth(visibleMonth);
   const ranges = useMemo(() => toRanges(bookings), [bookings]);
-
-  // 5. Selection state
   const choosingCheckOut = Boolean(checkIn && !checkOut);
   const canGoBack = visibleMonth > currentMonth;
 
-  // 6. Calendar functions
   function changeMonth(offset: number) {
     setVisibleMonth(
       new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + offset, 1),
     );
   }
 
+  // Determine the status of a given date (available, booked, past, etc.)
   function getStatus(date: Date) {
     const value = toDateValue(date);
 
-    // Past dates cannot be selected
     if (date < today) return "past";
 
-    // Existing booked nights are unavailable
     if (isNightBooked(value, ranges)) {
       return "booked";
     }
 
-    // When choosing checkout, only allow valid ranges
     if (choosingCheckOut) {
       if (value <= checkIn) return "past";
 
@@ -155,18 +146,19 @@ export default function AvailabilityCalendar({
       aria-label="Choose your dates"
       aria-busy={loading}
     >
-      <div className="calendar-heading">
+      <div className="calendar-heading d-flex align-items-center justify-content-center gap-2">
         <button
           type="button"
-          className="calendar-nav"
+          className="btn calendar-nav p-0"
           aria-label="Previous month"
           disabled={!canGoBack}
           onClick={() => changeMonth(-1)}
         >
-          ‹
+          <i className="bi bi-chevron-left" aria-hidden="true" />
         </button>
 
         <select
+          className="form-select form-select-sm"
           aria-label="Month"
           value={visibleMonth.getMonth()}
           onChange={(event) =>
@@ -187,6 +179,7 @@ export default function AvailabilityCalendar({
         </select>
 
         <select
+          className="form-select form-select-sm"
           aria-label="Year"
           value={visibleMonth.getFullYear()}
           onChange={(event) =>
@@ -207,32 +200,45 @@ export default function AvailabilityCalendar({
 
         <button
           type="button"
-          className="calendar-nav"
+          className="btn calendar-nav p-0"
           aria-label="Next month"
           onClick={() => changeMonth(1)}
         >
-          ›
+          <i className="bi bi-chevron-right" aria-hidden="true" />
         </button>
       </div>
 
       {loading && (
-        <p className="calendar-status" role="status">
+        <p className="calendar-status text-center" role="status">
           Loading availability…
         </p>
       )}
 
       {error && (
-        <div className="calendar-status calendar-status--error" role="alert">
+        <div
+          className="calendar-status calendar-status--error 
+          d-flex flex-wrap align-items-center justify-content-center 
+          gap-2 text-center"
+          role="alert"
+        >
           <span>{error}</span>
-          <button type="button" className="calendar-retry" onClick={onRetry}>
+          <button
+            type="button"
+            className="btn btn-link p-0 calendar-retry"
+            onClick={onRetry}
+          >
             Try again
           </button>
         </div>
       )}
 
-      <div className="calendar-grid" role="grid" aria-label="Calendar dates">
+      <div
+        className="calendar-grid text-center"
+        role="group"
+        aria-label="Calendar dates"
+      >
         {WEEKDAYS.map((day) => (
-          <span className="calendar-weekday" key={day} role="columnheader">
+          <span className="calendar-weekday" key={day}>
             {day}
           </span>
         ))}
@@ -255,7 +261,6 @@ export default function AvailabilityCalendar({
             <button
               type="button"
               key={value}
-              role="gridcell"
               className={[
                 "calendar-day",
                 isOutsideMonth && "is-outside-month",
@@ -290,10 +295,16 @@ export default function AvailabilityCalendar({
         })}
       </div>
 
-      <ul className="calendar-legend" aria-label="Calendar legend">
+      <ul
+        className="calendar-legend list-unstyled d-flex flex-wrap gap-2 mb-0"
+        aria-label="Calendar legend"
+      >
         {LEGEND.map((item) => (
-          <li key={item.label}>
-            <span className={`calendar-legend__swatch ${item.className}`} />
+          <li key={item.label} className="d-flex align-items-center gap-1">
+            <span
+              className={`calendar-legend__swatch ${item.className}`}
+              aria-hidden="true"
+            />
             {item.label}
           </li>
         ))}

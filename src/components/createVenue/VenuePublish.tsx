@@ -7,10 +7,12 @@ interface VenuePublishProps {
 export default function VenuePublish({
   isSubmitting,
   onCancel,
-  mode,
+  mode = "create",
 }: VenuePublishProps) {
+  const isEditing = mode === "edit";
+
   return (
-    <section className="venue-publish-section">
+    <section className="venue-publish-section border-top">
       <div
         className="d-flex flex-column flex-md-row
                    justify-content-between
@@ -18,18 +20,22 @@ export default function VenuePublish({
       >
         <div>
           <p className="create-venue-label mb-1">
-            Ready to publish your venue?
+            {isEditing
+              ? "Ready to update your venue?"
+              : "Ready to publish your venue?"}
           </p>
 
           <p className="create-venue-helper mb-0">
-            Your venue will appear on the venue page after you publish.
+            {isEditing
+              ? "Your changes will appear on your venue page after saving."
+              : "Your venue will appear on the venue page after you publish."}
           </p>
         </div>
 
-        <div className="d-flex gap-2">
+        <div className="d-flex flex-wrap gap-2">
           <button
             type="button"
-            className="secondary-btn"
+            className="btn secondary-btn"
             onClick={onCancel}
             disabled={isSubmitting}
           >
@@ -40,6 +46,7 @@ export default function VenuePublish({
             type="submit"
             className="btn primary-accent-btn"
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
           >
             {isSubmitting ? (
               <>
@@ -47,9 +54,9 @@ export default function VenuePublish({
                   className="spinner-border spinner-border-sm me-2"
                   aria-hidden="true"
                 />
-                Publishing...
+                {isEditing ? "Updating..." : "Publishing..."}
               </>
-            ) : mode === "edit" ? (
+            ) : isEditing ? (
               "Update venue"
             ) : (
               "Publish venue"

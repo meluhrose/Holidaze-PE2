@@ -79,18 +79,23 @@ export default function HomeSearch({
 
   return (
     <form
-      className="home-search"
+      className="home-search d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 gap-lg-4 text-start"
       onSubmit={(event) => {
         event.preventDefault();
         setShowCalendar(false);
         onSearch();
       }}
     >
-      <div className="home-search__field">
-        <i className="bi bi-geo-alt home-search__icon" aria-hidden="true" />
+      {/* Location Field */}
+      <div className="home-search__field d-flex align-items-center gap-2">
+        <i
+          className="bi bi-geo-alt home-search__icon flex-shrink-0"
+          aria-hidden="true"
+        />
 
-        <label htmlFor="home-where">
-          <span className="home-search__label">Where</span>
+        <label htmlFor="home-where" className="d-flex flex-column flex-grow-1">
+          <span className="home-search__label fw-bold">Where</span>
+
           <input
             id="home-where"
             type="search"
@@ -101,11 +106,16 @@ export default function HomeSearch({
         </label>
       </div>
 
-      <div className="home-search__field position-relative">
-        <i className="bi bi-calendar3 home-search__icon" aria-hidden="true" />
+      {/* Date Field */}
+      <div className="home-search__field d-flex align-items-center gap-2 position-relative">
+        <i
+          className="bi bi-calendar3 home-search__icon flex-shrink-0"
+          aria-hidden="true"
+        />
 
-        <label htmlFor="home-dates">
-          <span className="home-search__label">When</span>
+        <label htmlFor="home-dates" className="d-flex flex-column flex-grow-1">
+          <span className="home-search__label fw-bold">When</span>
+
           <input
             id="home-dates"
             type="text"
@@ -113,18 +123,27 @@ export default function HomeSearch({
             placeholder="Check in - Check out"
             value={formatDateDisplay()}
             readOnly
-            onClick={() => setShowCalendar(!showCalendar)}
+            aria-expanded={showCalendar}
+            aria-controls={showCalendar ? "home-search-calendar" : undefined}
+            onClick={() => setShowCalendar((open) => !open)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                setShowCalendar(!showCalendar);
+                setShowCalendar((open) => !open);
+              }
+
+              if (event.key === "Escape") {
+                setShowCalendar(false);
               }
             }}
           />
         </label>
 
         {showCalendar && (
-          <div className="home-search__calendar position-absolute top-100 start-0 mt-2">
+          <div
+            id="home-search-calendar"
+            className="home-search__calendar position-absolute top-100 start-0 mt-2"
+          >
             <DateRange
               ranges={[dateRange]}
               onChange={(item: RangeKeyDict) =>
@@ -136,11 +155,16 @@ export default function HomeSearch({
         )}
       </div>
 
-      <div className="home-search__field">
-        <i className="bi bi-people home-search__icon" aria-hidden="true" />
+      {/* Guests Field */}
+      <div className="home-search__field d-flex align-items-center gap-2">
+        <i
+          className="bi bi-people home-search__icon flex-shrink-0"
+          aria-hidden="true"
+        />
 
-        <label htmlFor="home-guests">
-          <span className="home-search__label">Guests</span>
+        <label htmlFor="home-guests" className="d-flex flex-column flex-grow-1">
+          <span className="home-search__label fw-bold">Guests</span>
+
           <input
             id="home-guests"
             type="number"
@@ -152,10 +176,11 @@ export default function HomeSearch({
         </label>
       </div>
 
-      <div className="home-search__actions d-flex flex-column flex-md-row align-items-center gap-2">
+      {/* Search Actions */}
+      <div className="d-flex flex-column flex-lg-row align-items-center gap-2 flex-shrink-0">
         <button
           type="submit"
-          className="home-search__submit"
+          className="btn home-search__submit d-flex align-items-center justify-content-center rounded-pill p-0"
           aria-label="Search venues"
         >
           <i className="bi bi-search" aria-hidden="true" />
@@ -163,8 +188,8 @@ export default function HomeSearch({
 
         <button
           type="button"
-          className="home-search__submit home-search__clear"
-          aria-label="Clear dates"
+          className="btn home-search__submit home-search__clear d-flex align-items-center justify-content-center rounded-pill p-0"
+          aria-label="Clear search"
           onClick={handleClear}
           disabled={
             !searchParams.location &&

@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useDeleteVenue } from "../../hooks/useDeleteVenue";
+
 import type { Venue } from "../../types/venue";
+
 import DeleteVenueModal from "./DeleteVenueModal";
 
 interface VenueManagementPanelProps {
@@ -63,18 +65,25 @@ export default function VenueManagementPanel({
   return (
     <>
       <aside
-        className="venue-management-panel card w-100"
+        className="venue-management-panel card w-100 p-4 mb-4 sticky-md-top"
         aria-labelledby="venue-management-panel-title"
       >
-        {/* Venue management panel content */}
-        <h2 id="venue-management-panel-title">Manage your venue</h2>
-        <p>Manage your property and bookings.</p>
+        {/* Management heading */}
+        <h2 id="venue-management-panel-title" className="fw-bold mb-1">
+          Manage your venue
+        </h2>
+
+        <p className="management-subtitle mb-2">
+          Manage your property and bookings.
+        </p>
 
         {/* Ownership badge */}
-        <span className="ownership-badge">You own this venue</span>
+        <span className="ownership-badge badge rounded-pill align-self-start fw-semibold">
+          You own this venue
+        </span>
 
         {/* Management actions */}
-        <div className="management-actions d-flex flex-column gap-2">
+        <div className="management-actions d-flex flex-column gap-2 mt-3 mb-4">
           <button
             type="button"
             className="btn primary-accent-btn w-100"
@@ -83,15 +92,18 @@ export default function VenueManagementPanel({
             Edit Venue
           </button>
 
-          <button type="button" className="primary-btn w-100" disabled>
+          <button
+            type="button"
+            className="btn primary-btn w-100"
+            onClick={() => navigate(`/managerdashboard`)}
+          >
             View Bookings
           </button>
-
-          <hr className="card-divider" />
+          <hr className="my-2 opacity-100" />
 
           <button
             type="button"
-            className="delete-btn w-100"
+            className="btn delete-btn w-100"
             onClick={openDeleteModal}
             disabled={isDeleting}
           >

@@ -2,7 +2,6 @@ import type { ChangeEvent } from "react";
 import type { StayDetailsFormProps } from "../../types/booking";
 import { toInputValue } from "../../utils/bookingUtils";
 import AvailabilityCalendar from "./AvailabilityCalendar";
-import "../../pages/BookingPage.css";
 
 export default function StayDetailsForm({
   checkIn,
@@ -25,13 +24,13 @@ export default function StayDetailsForm({
   };
 
   return (
-    <section className="booking-card bg-white border rounded-4 p-4">
-      <h2 className="booking-section-title mb-3">Your stay details</h2>
+    <section className="card booking-card rounded-4 p-3 p-md-4">
+      <h2 className="booking-section-title fw-bold mb-3">Your stay details</h2>
 
       <div className="row g-3 mt-1">
         {/* Check-in */}
         <div className="col-12 col-md-6">
-          <label htmlFor="checkIn" className="booking-form-label fw-semibold">
+          <label htmlFor="checkIn" className="form-label small fw-semibold">
             Check-in
           </label>
 
@@ -64,7 +63,7 @@ export default function StayDetailsForm({
 
         {/* Check-out */}
         <div className="col-12 col-md-6">
-          <label htmlFor="checkOut" className="booking-form-label fw-semibold">
+          <label htmlFor="checkOut" className="form-label small fw-semibold">
             Check-out
           </label>
 
@@ -97,7 +96,7 @@ export default function StayDetailsForm({
 
         {/* Guests */}
         <div className="col-12 col-md-6">
-          <label htmlFor="guests" className="booking-form-label fw-semibold">
+          <label htmlFor="guests" className="form-label small fw-semibold">
             Guests
           </label>
 
@@ -135,7 +134,7 @@ export default function StayDetailsForm({
 
         {/* Room type - currently unavailable */}
         <div className="col-12 col-md-6">
-          <label htmlFor="roomType" className="booking-form-label fw-semibold">
+          <label htmlFor="roomType" className="form-label small fw-semibold">
             Room type
           </label>
 

@@ -1,0 +1,44 @@
+/* Venue management panel */
+
+.venue-management-panel.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: var(--border);
+  --bs-card-border-radius: var(--radius-lg);
+  top: 1.5rem;
+}
+
+/* Management heading */
+
+.venue-management-panel h2 {
+  font-size: var(--fs-h4);
+}
+
+.management-subtitle {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+/* Ownership badge */
+
+.ownership-badge.badge {
+  --bs-badge-padding-x: 0.75rem;
+  --bs-badge-padding-y: 0.35rem;
+  --bs-badge-font-size: var(--fs-body-sm);
+  --bs-badge-color: var(--color-accent);
+
+  background-color: rgba(0, 109, 119, 0.1);
+}
+
+/* Management actions */
+
+.management-actions .btn {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.65rem;
+  --bs-btn-font-weight: var(--font-weight-semibold);
+}
+
+/* Management divider */
+
+.management-actions hr {
+  border-color: var(--border);
+}

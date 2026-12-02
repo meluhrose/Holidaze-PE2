@@ -15,7 +15,7 @@ export default function VenueForm({
   updateField,
 }: VenueFormProps) {
   return (
-    <section className="create-venue-card">
+    <section className="create-venue-card w-100 bg-white border rounded-3 p-3 p-md-4">
       <h2 className="create-venue-section-title">Venue details</h2>
 
       <p className="create-venue-helper">
@@ -24,7 +24,7 @@ export default function VenueForm({
 
       {/* Venue Name */}
       <div className="mb-3">
-        <label htmlFor="venue-name" className="create-venue-label">
+        <label htmlFor="venue-name" className="form-label create-venue-label">
           Venue name *
         </label>
 
@@ -51,9 +51,8 @@ export default function VenueForm({
 
       {/* Location */}
       <div className="row g-3 mb-3">
-        {/* City */}
         <div className="col-12 col-md-6">
-          <label htmlFor="venue-city" className="create-venue-label">
+          <label htmlFor="venue-city" className="form-label create-venue-label">
             City
           </label>
 
@@ -66,14 +65,22 @@ export default function VenueForm({
             placeholder="Enter city"
             value={formData.city}
             onChange={(event) => updateField("city", event.target.value)}
+            aria-invalid={!!errors.city}
+            aria-describedby={errors.city ? "venue-city-error" : undefined}
           />
 
-          {errors.city && <div className="invalid-feedback">{errors.city}</div>}
+          {errors.city && (
+            <div id="venue-city-error" className="invalid-feedback">
+              {errors.city}
+            </div>
+          )}
         </div>
 
-        {/* Country */}
         <div className="col-12 col-md-6">
-          <label htmlFor="venue-country" className="create-venue-label">
+          <label
+            htmlFor="venue-country"
+            className="form-label create-venue-label"
+          >
             Country
           </label>
 
@@ -86,19 +93,27 @@ export default function VenueForm({
             placeholder="Enter country"
             value={formData.country}
             onChange={(event) => updateField("country", event.target.value)}
+            aria-invalid={!!errors.country}
+            aria-describedby={
+              errors.country ? "venue-country-error" : undefined
+            }
           />
 
           {errors.country && (
-            <div className="invalid-feedback">{errors.country}</div>
+            <div id="venue-country-error" className="invalid-feedback">
+              {errors.country}
+            </div>
           )}
         </div>
       </div>
 
       {/* Maximum Guests and Price */}
       <div className="row g-3">
-        {/* Maximum Guests */}
         <div className="col-12 col-md-6">
-          <label htmlFor="venue-guests" className="create-venue-label">
+          <label
+            htmlFor="venue-guests"
+            className="form-label create-venue-label"
+          >
             Maximum guests *
           </label>
 
@@ -110,8 +125,6 @@ export default function VenueForm({
               errors.maxGuests ? "is-invalid" : ""
             }`}
             placeholder="Enter maximum guests"
-            min={1}
-            step={1}
             required
             value={formData.maxGuests}
             onChange={(event) => updateField("maxGuests", event.target.value)}
@@ -130,7 +143,10 @@ export default function VenueForm({
 
         {/* Price per Night */}
         <div className="col-12 col-md-6">
-          <label htmlFor="venue-price" className="create-venue-label">
+          <label
+            htmlFor="venue-price"
+            className="form-label create-venue-label"
+          >
             Price per night *
           </label>
 
@@ -142,8 +158,6 @@ export default function VenueForm({
               errors.price ? "is-invalid" : ""
             }`}
             placeholder="Enter price per night"
-            min={0.01}
-            step={0.01}
             required
             value={formData.price}
             onChange={(event) => updateField("price", event.target.value)}
@@ -158,6 +172,7 @@ export default function VenueForm({
           )}
         </div>
       </div>
+
       <p className="create-venue-helper mb-0">* Required fields</p>
     </section>
   );

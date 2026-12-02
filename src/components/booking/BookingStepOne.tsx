@@ -20,7 +20,7 @@ export default function BookingStepOne({
   guestValidationErrors,
 }: BookingStepOneProps) {
   return (
-    <div className="row g-4 mt-2">
+    <div className="row g-4 mt-2 align-items-start">
       {/* Left column: Forms */}
       <div className="col-12 col-lg-6 order-2 order-lg-1">
         <div className="d-flex flex-column gap-3">
@@ -52,7 +52,7 @@ export default function BookingStepOne({
           />
 
           {/* Navigation buttons */}
-          <div className="d-flex justify-content-between align-items-center gap-3 mt-3">
+          <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-3">
             <Link to={`/venues/${venue.id}`} className="link-accent">
               ← Back to venue
             </Link>

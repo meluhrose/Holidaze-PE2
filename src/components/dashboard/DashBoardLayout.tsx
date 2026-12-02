@@ -17,19 +17,19 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
   return (
-    <main className="flex-grow-1 py-5 dashboard-main">
+    <main className="flex-grow-1 py-5">
       <div className="container">
         <DashboardHeader title={title} subtitle={subtitle} action={action} />
 
         <div className="row g-4">
           {/* Shared profile sidebar */}
-          <div className="col-12 col-lg-3">
+          <div className="col-12 col-lg-4 col-xl-3">
             <ProfileCard />
             <ProfileDetails />
           </div>
 
           {/* Dashboard-specific content */}
-          <div className="col-12 col-lg-9">{children}</div>
+          <div className="col-12 col-lg-8 col-xl-9">{children}</div>
         </div>
       </div>
     </main>

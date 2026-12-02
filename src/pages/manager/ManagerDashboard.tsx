@@ -12,8 +12,6 @@ import ManagerVenueCard from "../../components/dashboard/ManageVenueCard";
 import DeleteVenueModal from "../../components/venues/DeleteVenueModal";
 import ManagerBookingCard from "../../components/dashboard/ManageBookingCard";
 
-import "../../components/dashboard/dashboard.css";
-
 export default function ManagerDashboard() {
   const { isLoggedIn, user, accessToken } = useAuth();
   const navigate = useNavigate();
@@ -117,6 +115,7 @@ export default function ManagerDashboard() {
             type="button"
             className="btn secondary-btn"
             disabled={loading || venues.length === 0 || isDeleting}
+            aria-pressed={isManagingVenues}
             onClick={() => setIsManagingVenues((previous) => !previous)}
           >
             {isManagingVenues ? "Done" : "Manage all"}
@@ -127,7 +126,9 @@ export default function ManagerDashboard() {
         {loading && (
           <div className="text-center py-4" role="status">
             <div className="spinner-border" aria-hidden="true" />
-            <p className="text-muted mt-2 mb-0">Loading your venues...</p>
+            <p className="text-body-secondary mt-2 mb-0">
+              Loading your venues...
+            </p>
           </div>
         )}
 
@@ -151,9 +152,9 @@ export default function ManagerDashboard() {
           <div className="text-center py-4">
             <i className="bi bi-house-door fs-2" aria-hidden="true" />
 
-            <h3 className="fs-6 mt-3">No venues yet</h3>
+            <h3 className="fs-6 mt-3 mb-2 fw-semibold">No venues yet</h3>
 
-            <p className="text-muted">
+            <p className="text-body-secondary">
               Create your first venue to start welcoming guests.
             </p>
 
@@ -185,7 +186,7 @@ export default function ManagerDashboard() {
       <DashboardCard title="Booking overview">
         {/* Loading state */}
         {loading && (
-          <p className="text-muted mb-0" role="status">
+          <p className="text-body-secondary mb-0" role="status">
             Loading your venue bookings...
           </p>
         )}
@@ -207,7 +208,7 @@ export default function ManagerDashboard() {
 
         {/* Empty state */}
         {!loading && !error && managedBookings.length === 0 && (
-          <p className="text-muted mb-0">
+          <p className="text-body-secondary mb-0">
             No bookings have been made for your venues yet.
           </p>
         )}

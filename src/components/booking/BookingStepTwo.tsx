@@ -1,17 +1,12 @@
-import type { Venue, Booking } from "../../types/venue";
+import type { Venue } from "../../types/venue";
 import type { BookingDetails, GuestDetails } from "../../types/booking";
 
 import StaySummaryCard from "./StaySummaryCard";
-import "../../pages/BookingPage.css";
 
 interface BookingStepTwoProps {
   venue: Venue;
   stayDetails: BookingDetails;
   guestDetails: GuestDetails;
-  bookings: Booking[];
-  availabilityLoading: boolean;
-  availabilityError: string | null;
-  onRetryAvailability: () => void;
   onBack: () => void;
   onConfirm: () => void;
   canConfirm: boolean;
@@ -36,17 +31,19 @@ export default function BookingStepTwo({
   const total = venue.price * nights;
 
   return (
-    <div className="row g-4 mt-2">
+    <div className="row g-4 mt-2 align-items-start">
       {/* Left column: Guest details */}
-      <div className="col-12 col-lg-6">
+      <div className="col-12 col-lg-6 order-2 order-lg-1">
         <div className="d-flex flex-column gap-4">
-          <section className="booking-card bg-white border rounded-4 p-4">
+          <section className="card booking-card bg-white border rounded-4 p-4">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <h2 className="booking-section-title mb-0">Your details</h2>
+              <h2 className="booking-section-title fw-bold mb-0">
+                Your details
+              </h2>
 
               <button
                 type="button"
-                className="booking-edit-btn"
+                className="btn btn-link link-accent p-0 text-decoration-none"
                 onClick={onBack}
                 disabled={isSubmitting}
               >
@@ -112,7 +109,7 @@ export default function BookingStepTwo({
       </div>
 
       {/* Right column: Calendar and stay summary */}
-      <div className="col-12 col-lg-6">
+      <div className="col-12 col-lg-6 order-1 order-lg-2">
         <StaySummaryCard
           venue={venue}
           checkIn={stayDetails.checkIn}

@@ -1,0 +1,102 @@
+/* Venue gallery */
+
+.venue-gallery__main,
+.venue-gallery__placeholder {
+  max-width: 653px;
+  aspect-ratio: 1.45;
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+}
+
+.venue-gallery__placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Gallery thumbnails */
+
+.venue-gallery__thumbnail {
+  width: 70px;
+  height: 49px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.venue-gallery__thumbnail.is-active {
+  border-color: var(--color-accent);
+}
+
+.venue-gallery__thumbnail:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Venue introduction */
+
+.venue-intro {
+  padding-top: 0.75rem;
+}
+
+.venue-title {
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+}
+
+/* Venue information */
+
+.venue-location__pin {
+  color: var(--color-accent-secondary);
+}
+
+.venue-location,
+.venue-meta {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+/* Venue pricing */
+
+.venue-price {
+  margin: 0.9rem 0 0.65rem;
+}
+
+.venue-price-amount {
+  color: var(--color-accent);
+  font-size: 1.7rem;
+}
+
+.venue-price span {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+/* Venue description */
+
+.venue-subtitle {
+  font-size: var(--fs-h3);
+}
+
+.venue-intro .venue-meta {
+  margin-bottom: 0.7rem;
+}
+
+.venue-description {
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+/* Venue amenities */
+
+.venue-amenities {
+  margin-top: 1.1rem;
+  padding: 0.9rem 0;
+}
+
+.venue-amenities h2 {
+  font-size: 1rem;
+}
+
+.amenity {
+  font-size: 0.72rem;
+}

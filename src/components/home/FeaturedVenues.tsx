@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import { fetchVenues } from "../../api/venues";
 import { getDailyFeaturedVenues } from "../../utils/featuredVenues";
 import type { Venue } from "../../types/venue";
+
 import VenueCard from "../venues/VenueCard";
 
 const FEATURED_COUNT = 4;
@@ -16,9 +18,11 @@ export default function FeaturedVenues() {
     fetchVenues()
       .then((response) => {
         if (!isActive) return;
+
         const withImages = response.data.filter(
           (venue) => venue.media?.length > 0,
         );
+
         setVenues(getDailyFeaturedVenues(withImages, FEATURED_COUNT));
       })
       .catch((error) => console.error("Error fetching venues:", error));
@@ -41,7 +45,7 @@ export default function FeaturedVenues() {
         ))}
       </div>
 
-      <Link to="/venues" className="secondary-btn">
+      <Link to="/venues" className="btn secondary-btn">
         Explore all venues
       </Link>
     </section>

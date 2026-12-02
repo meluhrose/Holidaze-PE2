@@ -1,0 +1,46 @@
+/* Home Page Layout */
+.home {
+  width: min(100% - 3rem, 1100px);
+  margin-inline: auto;
+  padding: 0;
+}
+
+/* Hero Section */
+.home-hero {
+  min-height: 340px;
+  padding: 2rem 1.5rem 2.5rem;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-light);
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("../../assets/images/hero-image.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  box-shadow: var(--shadow-md);
+}
+
+.home-hero h1 {
+  margin: 0 0 0.35rem;
+  color: var(--color-text-light);
+  text-shadow: var(--shadow-md);
+}
+
+.home-hero p {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-light);
+  text-shadow: var(--shadow-md);
+  font-size: var(--fs-body-sm);
+}
+
+/* Become a Host */
+.home-host {
+  padding-inline: 1.25rem;
+}
+
+.home-host h2 {
+  font-size: var(--fs-body-md);
+}

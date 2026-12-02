@@ -1,0 +1,113 @@
+/* Booking Page */
+.booking-page-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+/* Booking Cards */
+.booking-card.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: var(--color-border);
+}
+
+.booking-section-title {
+  font-size: var(--fs-h5);
+}
+
+/* Booking Progress Indicator */
+.booking-progress {
+  --bs-border-color: var(--color-border);
+}
+
+.booking-progress-step {
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+.booking-progress-number {
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+.booking-progress-step.active,
+.booking-progress-step.completed {
+  color: var(--color-accent);
+}
+
+.booking-progress-step.active {
+  font-weight: var(--font-weight-bold);
+}
+
+.booking-progress-step.active .booking-progress-number,
+.booking-progress-step.completed .booking-progress-number {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
+/* Booking Form Inputs */
+.form-input.booking-form-input {
+  min-height: 48px;
+  padding: 0.75rem 0.9375rem;
+}
+
+.form-select.form-input.booking-form-input {
+  padding-right: 2.25rem;
+}
+
+/* Booking Form Textarea */
+.form-input.booking-form-textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+/* Stay Summary Card */
+.stay-summary-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stay-summary-image {
+  height: 220px;
+}
+
+.stay-summary-venue-title {
+  font-size: var(--fs-h5);
+}
+
+.stay-summary-total-amount {
+  font-size: var(--fs-h4);
+  color: var(--color-accent);
+}
+
+/* Booking Confirmation */
+.booking-success-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-background);
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+/* Responsive Layout */
+
+/* Below Bootstrap md breakpoint */
+@media (max-width: 767.98px) {
+  .booking-progress-number {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Below Bootstrap sm breakpoint */
+@media (max-width: 575.98px) {
+  .stay-summary-image {
+    height: 180px;
+  }
+
+  .stay-summary-total-amount {
+    font-size: var(--fs-h5);
+  }
+}

@@ -8,7 +8,6 @@ import Register from "./pages/auth/RegisterPage";
 import CustomerDashboard from "./pages/customer/CustomerDashboard";
 import ManagerDashboard from "./pages/manager/ManagerDashboard";
 import { BookingPage } from "./pages/BookingPage";
-import BookingConfirmationPage from "./pages/BookingConfirmation";
 import CreateVenuePage from "./pages/manager/CreateVenuePage";
 import EditVenuePage from "./pages/manager/EditVenuePage";
 
@@ -24,10 +23,6 @@ function App() {
       <Route path="/customerdashboard" element={<CustomerDashboard />} />
       <Route path="/managerdashboard" element={<ManagerDashboard />} />
       <Route path="/booking/:venueId" element={<BookingPage />} />
-      <Route
-        path="/booking/confirmation"
-        element={<BookingConfirmationPage />}
-      />
       <Route path="/create-venue" element={<CreateVenuePage />} />
       <Route path="/edit-venue/:id" element={<EditVenuePage />} />
     </Routes>

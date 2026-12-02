@@ -18,7 +18,7 @@ export function RegisterForm() {
   const isDisabled = isLoading || isRegistered;
 
   return (
-    <div className="auth-form-container w-100 mx-auto">
+    <>
       {isRegistered && (
         <div
           className="registration-toast position-fixed py-3 px-4 shadow"
@@ -100,19 +100,16 @@ export function RegisterForm() {
           By creating an account, you agree to our Terms of service and Privacy
           policy.
         </p>
+
         <AuthError error={error} />
 
-        <div className="text-center mb-4">
-          <AuthSubmitButton
-            label="Create Account"
-            loadingLabel="Creating Account..."
-            isLoading={isLoading}
-            disabled={isDisabled}
-          />
-        </div>
+        <AuthSubmitButton
+          label="Create Account"
+          loadingLabel="Creating Account..."
+          isLoading={isLoading}
+          disabled={isDisabled}
+        />
       </form>
-    </div>
+    </>
   );
 }
-
-export default RegisterForm;

@@ -1,0 +1,71 @@
+/* Booking panel layout */
+
+.booking-panel {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  padding-top: 0.35rem;
+}
+
+.booking-panel h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+}
+
+/* Booking fields */
+
+.booking-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+/* Booking submit button */
+
+.btn.booking-submit {
+  --bs-btn-padding-x: 0.65rem;
+  --bs-btn-padding-y: 0.45rem;
+  --bs-btn-border-radius: var(--radius-lg);
+  --bs-btn-font-weight: var(--font-weight-semibold);
+  min-height: 37px;
+  margin-top: 0.65rem;
+}
+
+/* Booking summary */
+
+.booking-summary {
+  margin: 0.6rem 0 0.4rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+/* Booking total */
+
+.booking-total {
+  font-size: var(--fs-body-sm);
+}
+
+.booking-total__amount {
+  color: var(--color-accent);
+}
+
+/* Booking note */
+
+.booking-note {
+  margin: 0.65rem 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+/* Booking messages */
+
+.booking-note {
+  margin: 0.65rem 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+.booking-error {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-error);
+  font-size: var(--fs-body-sm);
+}

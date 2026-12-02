@@ -6,6 +6,8 @@ interface VenueImagesProps {
   onRemoveImage: (index: number) => void;
 }
 
+const MAX_IMAGES = 5;
+
 export default function VenueImages({
   images,
   errors,
@@ -13,21 +15,31 @@ export default function VenueImages({
   onAddImage,
   onRemoveImage,
 }: VenueImagesProps) {
+  const imageCount = images.filter((image) => image.trim() !== "").length;
+
   return (
-    <section className="create-venue-card">
+    <section className="create-venue-card w-100 bg-white border rounded-3 p-3 p-md-4">
       <h2 className="create-venue-section-title pb-3">Venue images</h2>
 
       <div className="venue-image-container">
-        <p className="venue-image-title text-center pb-1">Add images</p>
+        <div className="text-center mb-3">
+          <div className="venue-image-icon position-relative d-inline-block mb-2">
+            <i className="bi bi-image" aria-hidden="true" />
+            <i
+              className="bi bi-plus-lg venue-image-icon-plus"
+              aria-hidden="true"
+            />
+          </div>
 
-        <p className="create-venue-helper text-center pb-1">
-          Paste an image URL.
-        </p>
+          <p className="venue-image-title fw-semibold mb-2">Add images</p>
+
+          <p className="create-venue-helper mb-0">Paste an image URL.</p>
+        </div>
 
         {/* Image URL inputs */}
         {images.map((image, index) => (
           <div className="d-flex align-items-center gap-2 mb-3" key={index}>
-            <div className="venue-image-input-wrapper flex-grow-1">
+            <div className="venue-image-input-wrapper position-relative flex-grow-1">
               <i className="bi bi-link-45deg" aria-hidden="true" />
 
               <input
@@ -44,7 +56,7 @@ export default function VenueImages({
             {/* Remove image button */}
             <button
               type="button"
-              className="btn venue-image-remove-btn"
+              className="btn venue-image-remove-btn d-inline-flex align-items-center justify-content-center flex-shrink-0 p-0 rounded-circle"
               onClick={() => onRemoveImage(index)}
               aria-label={`Remove image ${index + 1}`}
             >
@@ -67,17 +79,19 @@ export default function VenueImages({
         {/* Add image button */}
         <button
           type="button"
-          className="btn link-accent text-center d-block mx-auto mb-0"
+          className="btn link-accent d-block mx-auto mb-0"
           onClick={onAddImage}
-          disabled={images.length >= 5}
+          disabled={images.length >= MAX_IMAGES}
         >
           + Add more images
         </button>
 
         {/* Image counter */}
-        <p className="create-venue-helper text-center mt-2 mb-0">
-          {images.filter((image) => image.trim() !== "").length} / 5 images
-          added
+        <p
+          className="create-venue-helper text-center mt-2 mb-0"
+          aria-live="polite"
+        >
+          {imageCount} / {MAX_IMAGES} images added
         </p>
       </div>
     </section>
