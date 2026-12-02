@@ -24,8 +24,10 @@
   --bs-pagination-focus-bg: var(--color-background);
   --bs-pagination-focus-box-shadow: 0 0 0 2px var(--color-accent);
 
-  /* Typography */
+  /* Typography & spacing */
   --bs-pagination-font-size: var(--fs-body-sm);
+  --bs-pagination-padding-x: 0;
+  --bs-pagination-padding-y: 0;
 }
 
 /* Pagination buttons */

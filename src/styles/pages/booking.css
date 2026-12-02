@@ -1,12 +1,10 @@
 /* Booking Page */
-
 .booking-page-title {
   font-size: clamp(1.5rem, 3vw, 2rem);
   overflow-wrap: anywhere;
 }
 
 /* Booking Cards */
-
 .booking-card.card {
   --bs-card-bg: var(--color-surface);
   --bs-card-border-color: var(--color-border);
@@ -17,7 +15,6 @@
 }
 
 /* Booking Progress Indicator */
-
 .booking-progress {
   --bs-border-color: var(--color-border);
 }
@@ -51,7 +48,6 @@
 }
 
 /* Booking Form Inputs */
-
 .form-input.booking-form-input {
   min-height: 48px;
   padding: 0.75rem 0.9375rem;
@@ -61,29 +57,13 @@
   padding-right: 2.25rem;
 }
 
-.form-control.form-input.booking-form-input.is-invalid {
-  padding-right: 2.25rem;
-}
-
-.form-select.form-input.booking-form-input.is-invalid {
-  padding-right: 4.125rem;
-}
-
-.form-input.booking-form-input:disabled {
-  background-color: var(--color-background);
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
 /* Booking Form Textarea */
-
 .form-input.booking-form-textarea {
   min-height: 74px;
   resize: vertical;
 }
 
 /* Stay Summary Card */
-
 .stay-summary-card {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -103,7 +83,6 @@
 }
 
 /* Booking Confirmation */
-
 .booking-success-icon {
   width: 48px;
   height: 48px;

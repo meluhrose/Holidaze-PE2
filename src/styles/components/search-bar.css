@@ -21,7 +21,7 @@
 
 .home-search__label {
   color: var(--color-text);
-  font-size: var(--fs-caption, 0.75rem);
+  font-size: var(--fs-caption);
 }
 
 .home-search__field input {
@@ -32,7 +32,7 @@
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
-  font-size: var(--fs-caption, 0.75rem);
+  font-size: var(--fs-caption);
 }
 
 .home-search__field input:focus-visible {

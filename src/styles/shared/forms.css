@@ -28,9 +28,31 @@
   border-color: var(--color-text-error);
 }
 
+/* Validation icon spacing */
+.form-input.form-control.is-invalid {
+  padding-right: 2.25rem;
+}
+
+.form-input.form-select.is-invalid {
+  padding-right: 4.125rem;
+}
+
 /* Invalid focus state */
 .form-input.form-control.is-invalid:focus,
 .form-input.form-select.is-invalid:focus {
-  border-color: var(--color-text-error);
   outline-color: var(--color-text-error);
+}
+
+/* Disabled and read-only controls */
+.form-input.form-control:disabled,
+.form-input.form-select:disabled,
+.form-input.form-control[readonly] {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+/* Disabled cursor */
+.form-input.form-control:disabled,
+.form-input.form-select:disabled {
+  cursor: not-allowed;
 }

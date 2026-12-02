@@ -30,7 +30,7 @@
 .venue-card__rating {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-size: var(--fs-caption, 0.75rem);
+  font-size: var(--fs-caption);
   box-shadow: var(--shadow-sm);
 }
 
@@ -47,7 +47,7 @@
 
 .venue-card__location,
 .venue-card__description {
-  font-size: var(--fs-caption, 0.75rem);
+  font-size: var(--fs-caption);
 }
 
 .venue-card__location {
@@ -71,5 +71,5 @@
 
 .venue-card__price span {
   color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
+  font-size: var(--fs-caption);
 }

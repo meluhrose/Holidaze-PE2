@@ -73,49 +73,52 @@ export default function VenueListPage() {
 
   return (
     <main className="container py-4">
-      <div className="row justify-content-center mb-4">
+      {/* Page header */}
+      <header className="mb-4">
         <h1 className="mb-4">Holidaze Venues</h1>
 
-        <div className="col-12 col-md-11 col-lg-9 col-xl-8">
-          <SearchBar
-            searchParams={currentSearchParams}
-            onSearchChange={setCurrentSearchParams}
-            onSearch={handleSearch}
-            onClear={handleClear}
-          />
+        <div className="row justify-content-center">
+          <div className="col-12 col-md-11 col-lg-9 col-xl-8">
+            <SearchBar
+              searchParams={currentSearchParams}
+              onSearchChange={setCurrentSearchParams}
+              onSearch={handleSearch}
+              onClear={handleClear}
+            />
+          </div>
         </div>
-      </div>
+      </header>
 
+      {/* Loading state */}
       {loading && (
         <div
           className="d-flex flex-column align-items-center gap-3 py-5"
           role="status"
         >
-          <div className="spinner-border" aria-hidden="true" />
+          <div className="spinner-border text-accent" aria-hidden="true" />
+
           <p className="text-body-secondary text-center mb-0">
             Please wait while we load your next adventure...
           </p>
         </div>
       )}
 
+      {/* Error state */}
       {error && (
         <div className="alert alert-danger text-center my-4" role="alert">
           <p className="mb-3">{error.message}</p>
 
-          <button
-            type="button"
-            className="btn btn-outline-danger rounded-pill px-4"
-            onClick={refresh}
-          >
+          <button type="button" className="btn secondary-btn" onClick={refresh}>
             Try again
           </button>
         </div>
       )}
 
+      {/* Venue listing */}
       {!loading && !error && (
         <>
           {filteredVenues.length > 0 ? (
-            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mt-4">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
               {paginatedVenues.map((venue) => (
                 <div className="col" key={venue.id}>
                   <VenueCard venue={venue} />
@@ -131,11 +134,14 @@ export default function VenueListPage() {
               </p>
             </div>
           )}
-          <VenuePagination
-            currentPage={activePage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
-          />
+
+          {totalPages > 1 && (
+            <VenuePagination
+              currentPage={adjustedActivePage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          )}
         </>
       )}
     </main>

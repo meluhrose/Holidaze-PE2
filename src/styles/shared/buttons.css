@@ -1,5 +1,4 @@
 /* Shared button styling */
-
 .btn.primary-btn,
 .btn.primary-accent-btn,
 .btn.secondary-btn,
@@ -20,10 +19,10 @@
 
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 /* Primary button */
-
 .btn.primary-btn {
   --bs-btn-color: var(--btn-primary-text);
   --bs-btn-bg: var(--btn-primary-bg);
@@ -39,7 +38,6 @@
 }
 
 /* Accent button */
-
 .btn.primary-accent-btn {
   --bs-btn-color: var(--color-text-light);
   --bs-btn-bg: var(--btn-primary-accent-bg);
@@ -55,7 +53,6 @@
 }
 
 /* Secondary button */
-
 .btn.secondary-btn {
   --bs-btn-color: var(--btn-secondary-text);
   --bs-btn-bg: var(--btn-secondary-bg);
@@ -71,7 +68,6 @@
 }
 
 /* Delete button */
-
 .btn.delete-btn {
   --bs-btn-color: var(--color-text-light);
   --bs-btn-bg: var(--btn-delete-bg);
@@ -86,27 +82,33 @@
   --bs-btn-active-border-color: transparent;
 }
 
-/* Hover effects */
+/* Disabled button appearance */
+.btn.disabled-btn {
+  --bs-btn-color: var(--btn-disabled-text);
+  --bs-btn-bg: var(--btn-disabled-bg);
+  --bs-btn-border-color: var(--border);
 
+  --bs-btn-hover-color: var(--btn-disabled-text);
+  --bs-btn-hover-bg: var(--btn-disabled-bg);
+  --bs-btn-hover-border-color: var(--border);
+
+  --bs-btn-active-color: var(--btn-disabled-text);
+  --bs-btn-active-bg: var(--btn-disabled-bg);
+  --bs-btn-active-border-color: var(--border);
+}
+
+/* Hover effects */
 .btn.primary-btn:hover:not(:disabled):not(.disabled),
 .btn.delete-btn:hover:not(:disabled):not(.disabled) {
   opacity: 0.9;
 }
 
-/* Disabled button appearance */
-
-.btn.disabled-btn {
-  --bs-btn-color: var(--btn-disabled-text);
-  --bs-btn-bg: var(--btn-disabled-bg);
-  --bs-btn-border-color: var(--border);
-}
-
 /* Keyboard focus */
-
 .btn.primary-btn:focus-visible,
 .btn.primary-accent-btn:focus-visible,
 .btn.secondary-btn:focus-visible,
-.btn.delete-btn:focus-visible {
+.btn.delete-btn:focus-visible,
+.btn.disabled-btn:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   box-shadow: none;

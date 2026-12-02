@@ -26,3 +26,11 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
+
+
+/* Responsive Footer Layout */
+@media (max-width: 767.98px) {
+  .footer-main {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+}

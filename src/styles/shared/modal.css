@@ -1,20 +1,28 @@
-/* Shared Confirmation Modal */
+/* Shared confirmation modal */
 .confirmation-modal {
   --bs-modal-bg: var(--color-surface);
   --bs-modal-color: var(--color-text);
   --bs-modal-border-radius: var(--radius-lg);
   --bs-modal-header-border-width: 0;
   --bs-modal-footer-border-width: 0;
+
   box-shadow: var(--shadow-sm);
 }
 
-/* Modal Title */
+/* Modal title */
 .confirmation-modal .modal-title {
   font-size: var(--fs-h3);
   font-weight: var(--font-weight-bold);
 }
 
-/* Modal Body */
+/* Modal body */
 .confirmation-modal .modal-body {
   color: var(--color-text-muted);
+}
+
+/* Keyboard focus */
+.confirmation-modal .btn-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: none;
 }

@@ -1,8 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap");
 
 :root {
-  /* Typography */
-
   /* Font families */
   --font-body: "Momo Trust Sans", sans-serif;
   --font-display: "Momo Trust Display", sans-serif;
@@ -23,7 +21,7 @@
   --fs-body-lg: 1.125rem;
   --fs-body-md: 1rem;
   --fs-body-sm: 0.875rem;
-  --font-size-xs: 0.6rem;
+  --fs-caption: 0.75rem;
 
   /* Brand colours */
   --color-primary: #423e37;
@@ -35,18 +33,15 @@
   --color-surface: #ffffff;
 
   /* Text colours */
-  --color-text: #423e37;
+  --color-text: var(--color-primary);
   --color-text-muted: #6e675f;
-  --color-text-light: #ffffff;
+  --color-text-light: var(--color-surface);
   --color-text-error: #d72222;
-  --color-text-success: #267347;
 
   /* Border colours */
-  --border: #6e675f;
+  --border: var(--color-text-muted);
   --color-border: #dedbd0;
   --border-accent: var(--color-accent);
-
-  /* Buttons */
 
   /* Primary buttons */
   --btn-primary-bg: var(--color-primary);
@@ -78,33 +73,36 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.404);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.404);
 
-  /* Typography */
+  /* Bootstrap typography */
   --bs-font-sans-serif: var(--font-body);
   --bs-body-font-family: var(--font-body);
   --bs-body-font-size: var(--fs-body-md);
   --bs-body-font-weight: var(--font-weight-regular);
 
-  /* Background and text */
+  /* Bootstrap background and text */
   --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: 66, 62, 55;
   --bs-body-bg: var(--color-background);
+  --bs-body-bg-rgb: 237, 235, 215;
   --bs-secondary-color: var(--color-text-muted);
 
-  /* Borders */
+  /* Bootstrap borders */
   --bs-border-color: var(--border);
-  --bs-border-radius-sm: var(--radius-sm);
   --bs-border-radius: var(--radius-md);
   --bs-border-radius-lg: var(--radius-lg);
   --bs-border-radius-pill: var(--radius-pill);
 
-  /* Shadows */
+  /* Bootstrap shadows */
   --bs-box-shadow-sm: var(--shadow-sm);
   --bs-box-shadow: var(--shadow-md);
 
-  /* Links */
+  /* Bootstrap links */
   --bs-link-color: var(--color-primary);
+  --bs-link-color-rgb: 66, 62, 55;
   --bs-link-hover-color: var(--color-accent);
+  --bs-link-hover-color-rgb: 0, 107, 117;
 
-  /* Form validation */
+  /* Bootstrap form validation */
   --bs-form-invalid-color: var(--color-text-error);
   --bs-form-invalid-border-color: var(--color-text-error);
 }
