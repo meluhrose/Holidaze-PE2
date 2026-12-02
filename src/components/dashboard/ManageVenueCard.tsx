@@ -15,32 +15,32 @@ export default function ManagerVenueCard({
   const navigate = useNavigate();
 
   return (
-    <article className="manager-venue-card py-3">
+    <article className="border-bottom py-3">
       <div className="d-flex flex-wrap align-items-center gap-3">
         {venue.media?.[0]?.url ? (
           <img
             src={venue.media[0].url}
             alt={venue.media[0].alt || venue.name}
-            className="manager-venue-image object-fit-cover"
+            className="manager-venue-image object-fit-cover flex-shrink-0 rounded-3"
             loading="eager"
           />
         ) : (
-          <div className="manager-venue-image d-flex align-items-center justify-content-center">
+          <div className="manager-venue-image flex-shrink-0 rounded-3 d-flex align-items-center justify-content-center">
             <i className="bi bi-house" aria-hidden="true" />
           </div>
         )}
 
         {/* Venue information */}
         <div className="flex-grow-1">
-          <h3 className="manager-venue-title mb-1">{venue.name}</h3>
+          <h3 className="manager-venue-title fw-bold mb-1">{venue.name}</h3>
 
-          <p className="manager-venue-detail mb-1">
+          <p className="small text-body-secondary mb-1">
             {venue.location?.city || "Location not specified"}
             {" · "}
             {venue.maxGuests} guests
           </p>
 
-          <span className="venue-rating-badge d-inline-flex align-items-center gap-1">
+          <span className="badge venue-rating-badge rounded-pill d-inline-flex align-items-center gap-1">
             <i className="bi bi-star-fill" aria-hidden="true" />
             {venue.rating.toFixed(1)}
           </span>

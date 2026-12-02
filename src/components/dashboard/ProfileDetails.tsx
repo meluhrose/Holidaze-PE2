@@ -52,9 +52,8 @@ export default function ProfileDetails() {
       setIsSaving(false);
     }
   };
-
   return (
-    <div className="card border-0 shadow-sm dashboard-card">
+    <div className="card dashboard-card">
       <div className="card-body p-4">
         <h3 className="card-title fw-bold mb-3">Profile details</h3>
 
@@ -63,14 +62,15 @@ export default function ProfileDetails() {
           <div className="mb-3">
             <label
               htmlFor="profile-name"
-              className="form-label details-form-label"
+              className="form-label small fw-semibold text-body-secondary"
             >
               Username
             </label>
+
             <input
               id="profile-name"
               type="text"
-              className="form-control details-form-input form-input"
+              className="form-control form-input details-form-input"
               value={user.name}
               readOnly
             />
@@ -80,14 +80,15 @@ export default function ProfileDetails() {
           <div className="mb-3">
             <label
               htmlFor="profile-email"
-              className="form-label details-form-label"
+              className="form-label small fw-semibold text-body-secondary"
             >
               E-mail
             </label>
+
             <input
               id="profile-email"
               type="email"
-              className="form-control details-form-input form-input"
+              className="form-control form-input details-form-input"
               value={user.email}
               readOnly
             />
@@ -97,13 +98,14 @@ export default function ProfileDetails() {
           <div className="mb-4">
             <label
               htmlFor="profile-bio"
-              className="form-label details-form-label"
+              className="form-label small fw-semibold text-body-secondary"
             >
               Bio
             </label>
+
             <textarea
               id="profile-bio"
-              className="form-control details-form-input form-input"
+              className="form-control form-input details-form-input"
               rows={4}
               value={bio}
               onChange={(event) => {
@@ -111,14 +113,13 @@ export default function ProfileDetails() {
                 setError("");
               }}
               placeholder="Tell us a little about yourself..."
-              readOnly={!isEditing}
+              readOnly={!isEditing || isSaving}
               maxLength={MAX_BIO_LENGTH}
-              aria-invalid={Boolean(error)}
               aria-describedby={isEditing ? "bio-character-count" : undefined}
             />
 
             {isEditing && (
-              <small id="bio-character-count" className="text-muted">
+              <small id="bio-character-count" className="text-body-secondary">
                 {bio.length}/{MAX_BIO_LENGTH} characters
               </small>
             )}
@@ -126,24 +127,24 @@ export default function ProfileDetails() {
 
           {/* Error */}
           {error && (
-            <div className="alert alert-danger" role="alert">
+            <div className="alert alert-danger small" role="alert">
               {error}
             </div>
           )}
 
           {/* Success */}
           {success && (
-            <div className="alert alert-success" role="status">
+            <div className="alert alert-success small" role="status">
               {success}
             </div>
           )}
 
           {/* Buttons */}
           {isEditing ? (
-            <div className="d-flex gap-2">
+            <div className="d-grid gap-2">
               <button
                 type="button"
-                className="secondary-btn flex-fill"
+                className="btn secondary-btn"
                 onClick={handleCancel}
                 disabled={isSaving}
               >
@@ -152,8 +153,9 @@ export default function ProfileDetails() {
 
               <button
                 type="submit"
-                className="primary-accent-btn flex-fill fw-bold"
+                className="btn primary-accent-btn"
                 disabled={isSaving || !hasChanges}
+                aria-busy={isSaving}
               >
                 {isSaving ? "Saving..." : "Save changes"}
               </button>
@@ -161,7 +163,7 @@ export default function ProfileDetails() {
           ) : (
             <button
               type="button"
-              className="primary-accent-btn w-100 fw-bold"
+              className="btn primary-accent-btn w-100"
               onClick={() => {
                 setError("");
                 setSuccess("");

@@ -1,0 +1,243 @@
+/* Dashboard Layout */
+.dashboard-title {
+  font-size: var(--fs-h3);
+}
+
+/* Dashboard Cards */
+.dashboard-card.card {
+  --bs-card-border-radius: var(--radius-pill);
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--border);
+  --bs-card-bg: var(--color-surface);
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* Profile Avatar */
+.profile-avatar-wrapper {
+  width: 120px;
+  height: 120px;
+}
+
+.profile-avatar-placeholder {
+  background-color: var(--color-background);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+}
+
+/* Avatar Update */
+.avatar-edit-container {
+  margin-top: -20px;
+  z-index: 2;
+}
+
+.btn.avatar-edit-button {
+  --bs-btn-color: var(--color-accent);
+  --bs-btn-bg: var(--color-background);
+  --bs-btn-border-color: var(--color-surface);
+  --bs-btn-border-width: 2px;
+
+  --bs-btn-hover-color: var(--color-text-light);
+  --bs-btn-hover-bg: var(--color-accent);
+  --bs-btn-hover-border-color: var(--color-surface);
+
+  --bs-btn-active-color: var(--color-text-light);
+  --bs-btn-active-bg: var(--color-accent);
+  --bs-btn-active-border-color: var(--color-surface);
+
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-edit-button i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.btn.avatar-edit-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.avatar-form-dropdown {
+  min-width: 0;
+  --bs-border-color: var(--color-border);
+}
+
+/* Profile Details Form */
+.form-input.details-form-input:read-only {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Customer Booking Cards */
+.customer-booking-card + .customer-booking-card {
+  border-top: 1px solid var(--color-border);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.customer-booking-image,
+.customer-booking-image-placeholder {
+  width: 104px;
+  height: 94px;
+}
+
+.customer-booking-image-placeholder {
+  background-color: var(--color-background);
+}
+
+.customer-booking-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.customer-booking-name {
+  font-size: var(--fs-body-lg);
+}
+
+.customer-booking-price {
+  font-size: var(--fs-h5);
+  color: var(--color-accent);
+}
+
+/* Completed Booking History Cards */
+.booking-history-row .customer-booking-details {
+  flex-basis: 0;
+}
+
+.booking-history-image {
+  width: 88px;
+  height: 88px;
+}
+
+.booking-history-placeholder {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+.booking-history-name {
+  font-size: var(--fs-body-md);
+}
+
+.booking-history-price {
+  font-size: var(--fs-body-md);
+  color: var(--color-text);
+}
+
+/* Manager Venue Cards */
+.manager-venue-image {
+  width: 96px;
+  height: 96px;
+  background-color: var(--color-background);
+}
+
+.manager-venue-title {
+  font-size: var(--fs-body-md);
+}
+
+/* Manager Booking Cards */
+.manager-guest-avatar {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
+.manager-booking-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+}
+
+/* Dashboard Badges */
+.badge-upcoming.badge,
+.badge-completed.badge,
+.venue-rating-badge.badge,
+.manager-booking-status.badge {
+  --bs-badge-font-size: var(--fs-body-sm);
+}
+
+/* Upcoming Booking Badge */
+.badge-upcoming.badge {
+  --bs-badge-color: var(--color-accent);
+  --bs-badge-font-weight: var(--font-weight-semibold);
+  --bs-badge-padding-x: 0.65rem;
+  --bs-badge-padding-y: 0.35rem;
+
+  background-color: #e4f0ee;
+}
+
+/* Completed Booking Badge and Venue Rating */
+.badge-completed.badge,
+.venue-rating-badge.badge {
+  --bs-badge-color: var(--color-text-muted);
+  --bs-badge-font-weight: var(--font-weight-regular);
+  --bs-badge-padding-x: 0.75rem;
+
+  background-color: var(--color-background);
+}
+
+.badge-completed.badge {
+  --bs-badge-padding-y: 0.35rem;
+}
+
+.venue-rating-badge.badge {
+  --bs-badge-padding-y: 0.2rem;
+}
+
+/* Manager Booking Status */
+.manager-booking-status.badge {
+  --bs-badge-font-weight: 500;
+  --bs-badge-padding-x: 0.75rem;
+  --bs-badge-padding-y: 0.3rem;
+}
+
+.manager-booking-status.status-completed {
+  background-color: var(--color-background);
+  --bs-badge-color: var(--color-text-muted);
+}
+
+.manager-booking-status.status-active {
+  background-color: #e0efed;
+  --bs-badge-color: var(--color-accent);
+}
+
+/* Responsive Styles */
+
+/* Below Bootstrap md breakpoint */
+@media (max-width: 767.98px) {
+  .dashboard-title {
+    font-size: var(--fs-h4);
+  }
+}
+
+/* Below Bootstrap sm breakpoint */
+@media (max-width: 575.98px) {
+  /* Upcoming Booking Cards */
+
+  .customer-booking-image,
+  .customer-booking-image-placeholder {
+    width: 85px;
+    height: 85px;
+  }
+
+  .customer-booking-name {
+    font-size: var(--fs-body-md);
+  }
+
+  .customer-booking-price {
+    font-size: var(--fs-body-lg);
+  }
+
+  /* Completed Booking History Cards */
+  .booking-history-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  .booking-history-summary {
+    width: 100%;
+  }
+}

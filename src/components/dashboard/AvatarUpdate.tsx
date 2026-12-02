@@ -71,13 +71,11 @@ export default function AvatarUpdate() {
   };
 
   return (
-    <div className="avatar-edit-container position-relative">
-      {/* Camera button */}
-
+    <div className="avatar-edit-container position-relative d-flex flex-column align-items-center w-100 mb-3">
       {/* Camera / Close button */}
       <button
         type="button"
-        className="avatar-edit-button"
+        className="btn avatar-edit-button d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 p-0"
         aria-label={showForm ? "Close avatar form" : "Change profile picture"}
         aria-expanded={showForm}
         onClick={() => {
@@ -93,10 +91,10 @@ export default function AvatarUpdate() {
 
       {/* Avatar update form */}
       {showForm && (
-        <div className="avatar-form-dropdown">
+        <div className="avatar-form-dropdown w-100 mt-3 py-3 text-start border-top border-bottom">
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
-              <label htmlFor="avatarUrl" className="form-label">
+              <label htmlFor="avatarUrl" className="form-label small">
                 Image URL
               </label>
 
@@ -112,7 +110,7 @@ export default function AvatarUpdate() {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="avatarAlt" className="form-label">
+              <label htmlFor="avatarAlt" className="form-label small">
                 Image description
               </label>
 
@@ -135,8 +133,9 @@ export default function AvatarUpdate() {
 
             <button
               type="submit"
-              className="primary-accent-btn w-100"
+              className="btn primary-accent-btn w-100"
               disabled={isUpdating}
+              aria-busy={isUpdating}
             >
               {isUpdating ? "Updating..." : "Save avatar"}
             </button>
@@ -147,10 +146,11 @@ export default function AvatarUpdate() {
       {/* Success notification */}
       {success && (
         <div
-          className="avatar-success-toast alert alert-success mt-2"
+          className="alert alert-success small w-100 mt-2 mb-0"
           role="status"
         >
-          <span>✓</span> {success}
+          <i className="bi bi-check-circle me-1" aria-hidden="true" />
+          {success}
         </div>
       )}
     </div>

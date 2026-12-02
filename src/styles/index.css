@@ -16,6 +16,7 @@
 /* Page-specific styles */
 @import "./pages/auth.css";
 @import "./pages/venue-form.css";
+@import "./pages/dashboard.css";
 
 /* Utilities */
 @import "./utilities.css";

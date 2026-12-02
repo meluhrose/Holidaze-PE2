@@ -113,7 +113,6 @@ export default function CustomerDashboard() {
   if (!isLoggedIn || !user) {
     return <Navigate to="/login" replace />;
   }
-
   return (
     <>
       <DashboardLayout
@@ -126,12 +125,14 @@ export default function CustomerDashboard() {
           className="mb-4"
           action={
             upcomingBookings.length > 0 && (
-              <span className="badge-upcoming">Upcoming</span>
+              <span className="badge badge-upcoming rounded-pill">
+                Upcoming
+              </span>
             )
           }
         >
           {loading && (
-            <p className="text-muted" role="status">
+            <p className="text-body-secondary mb-0" role="status">
               Loading your bookings...
             </p>
           )}
@@ -142,7 +143,7 @@ export default function CustomerDashboard() {
 
               <button
                 type="button"
-                className="btn btn-outline-danger btn-sm"
+                className="btn secondary-btn"
                 onClick={retryBookings}
               >
                 Try again
@@ -151,7 +152,7 @@ export default function CustomerDashboard() {
           )}
 
           {!loading && !error && upcomingBookings.length === 0 && (
-            <p className="text-muted mb-0">
+            <p className="text-body-secondary mb-0">
               You don't have any upcoming bookings.
             </p>
           )}
@@ -184,7 +185,7 @@ export default function CustomerDashboard() {
         {/* Booking History */}
         <DashboardCard title="Booking history">
           {!loading && !error && completedBookings.length === 0 && (
-            <p className="text-muted mb-0">
+            <p className="text-body-secondary mb-0">
               You don't have any previous stays.
             </p>
           )}
@@ -235,7 +236,7 @@ export default function CustomerDashboard() {
                 </p>
               </div>
 
-              <div className="modal-footer gap-2">
+              <div className="modal-footer flex-column flex-sm-row align-items-stretch gap-2">
                 <button
                   type="button"
                   className="btn secondary-btn"

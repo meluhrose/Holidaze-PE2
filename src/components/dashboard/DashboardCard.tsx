@@ -14,7 +14,7 @@ export default function DashboardCard({
   className = "",
 }: DashboardCardProps) {
   return (
-    <section className={`card border-0 shadow-sm dashboard-card ${className}`}>
+    <section className={`card dashboard-card ${className}`}>
       <div className="card-body p-4">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
           <h2 className="card-title fw-bold mb-0">{title}</h2>

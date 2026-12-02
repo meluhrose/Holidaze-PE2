@@ -59,38 +59,43 @@ export default function ManagerBookingCard({
   });
 
   return (
-    <article className="manager-booking-card p-3">
+    <article className="bg-white border rounded-3 p-3">
       <div className="d-flex flex-wrap align-items-center gap-3">
-        <div className="manager-guest-avatar d-flex align-items-center justify-content-center rounded-circle overflow-hidden flex-shrink-0">
+        {/* Guest avatar */}
+        <div className="manager-guest-avatar d-flex align-items-center justify-content-center rounded-circle overflow-hidden flex-shrink-0 fw-bold">
           {guestAvatar?.url ? (
             <img
               src={guestAvatar.url}
               alt={guestAvatar.alt || `${guestName}'s avatar`}
-              className="manager-guest-avatar-image w-100 h-100 object-fit-cover"
+              className="w-100 h-100 object-fit-cover d-block"
             />
           ) : (
             <span>{initials}</span>
           )}
         </div>
 
+        {/* Guest and venue information */}
         <div className="flex-grow-1">
-          <h3 className="manager-booking-title mb-1">{guestName}</h3>
+          <h3 className="manager-booking-title fw-bold mb-1">{guestName}</h3>
 
-          <p className="manager-booking-detail mb-0">
+          <p className="small text-body-secondary mb-0">
             {booking.venueName} · {nights} {nights === 1 ? "night" : "nights"}
           </p>
 
-          <p className="manager-booking-detail mb-0">{booking.guests} guests</p>
+          <p className="small text-body-secondary mb-0">
+            {booking.guests} guests
+          </p>
         </div>
 
+        {/* Booking price and dates */}
         <div className="text-end">
-          <p className="manager-booking-price mb-1">${totalPrice.toFixed(2)}</p>
+          <p className="fw-bold mb-1">${totalPrice.toFixed(2)}</p>
 
-          <p className="manager-booking-detail mb-0">
+          <p className="small text-body-secondary mb-0">
             Check-in {formattedCheckIn}
           </p>
 
-          <p className="manager-booking-detail mb-0">
+          <p className="small text-body-secondary mb-0">
             Check-out{" "}
             {checkOut.toLocaleDateString("en-GB", {
               day: "2-digit",
@@ -100,8 +105,9 @@ export default function ManagerBookingCard({
           </p>
         </div>
 
+        {/* Booking status */}
         <span
-          className={`manager-booking-status ${
+          className={`badge manager-booking-status rounded-pill text-nowrap ${
             status === "Completed" ? "status-completed" : "status-active"
           }`}
         >
