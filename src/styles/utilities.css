@@ -1,5 +1,4 @@
 /* Buttons & Links */
-
 .primary-btn,
 .primary-accent-btn,
 .secondary-btn,
@@ -81,34 +80,6 @@
 
 .link-accent:hover {
   text-decoration: underline;
-}
-
-/* Form input styles */
-
-.form-input.form-control,
-.form-input.form-select {
-  width: 100%;
-  min-width: 0;
-  min-height: 37px;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-}
-
-.form-input.form-control:focus,
-.form-input.form-select:focus {
-  box-shadow: none;
-  border-color: var(--border-accent);
-  outline: 2px solid var(--border-accent);
-}
-
-.form-input.form-control.is-invalid,
-.form-input.form-select.is-invalid {
-  border-color: var(--color-text-error);
 }
 
 /*Icon styles */

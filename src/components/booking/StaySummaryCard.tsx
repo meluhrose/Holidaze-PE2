@@ -1,6 +1,5 @@
 import type { StaySummaryCardProps } from "../../types/booking";
 import { parseDate, formatDate } from "../../utils/bookingUtils";
-import LocationIcon from "../../assets/images/icons/location-icon.svg";
 import "./StaySummaryCard.css";
 
 export default function StaySummaryCard({
@@ -18,7 +17,6 @@ export default function StaySummaryCard({
         )
       : null;
 
-  // Calculate total price
   const total = nights === null ? null : venue.price * nights;
 
   // Venue information
@@ -32,7 +30,6 @@ export default function StaySummaryCard({
     <aside className="stay-summary-card bg-white border rounded-4 p-4">
       <h2 className="booking-section-title mb-3">Your stay</h2>
 
-      {/* Venue image */}
       {venueImage && (
         <img
           src={venueImage.url}
@@ -41,17 +38,13 @@ export default function StaySummaryCard({
         />
       )}
 
-      {/* Venue information */}
       <div className="mt-3">
         <h3 className="stay-summary-venue-title mb-2">{venue.name}</h3>
-
         {location && (
           <p className="d-flex align-items-center gap-2 small text-secondary mb-0">
-            <img
-              src={LocationIcon}
-              alt=""
+            <i
+              className="venue-location__pin bi bi-geo-alt"
               aria-hidden="true"
-              className="location-icon"
             />
             <span>{location}</span>
           </p>
@@ -89,7 +82,6 @@ export default function StaySummaryCard({
 
       <hr className="my-4" />
 
-      {/* Price breakdown */}
       <div className="d-flex justify-content-between gap-3">
         <span>
           {nights === null

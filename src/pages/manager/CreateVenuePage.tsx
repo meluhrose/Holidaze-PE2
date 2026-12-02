@@ -8,35 +8,30 @@ import VenueAmenities from "../../components/createVenue/VenueAmenities";
 import VenueForm from "../../components/createVenue/VenueForm";
 import VenuePublish from "../../components/createVenue/VenuePublish";
 
-import "./CreateVenuePage.css";
-
+// Page for creating a new venue, accessible only to venue managers
 export default function CreateVenuePage() {
   const { isLoggedIn, user, accessToken } = useAuth();
   const navigate = useNavigate();
 
-  // Initialise create venue form
   const createVenueContext = useCreateVenue(
     accessToken,
     isLoggedIn && user?.venueManager === true,
   );
 
-  // Redirect unauthenticated users
   if (!isLoggedIn || !user || !accessToken) {
     return <Navigate to="/login" replace />;
   }
 
-  // Prevent customers from creating venues
   if (!user.venueManager) {
     return <Navigate to="/customerdashboard" replace />;
   }
 
-  // Handle cancellation
   function handleCancel() {
     navigate("/managerdashboard");
   }
 
   return (
-    <main className="create-venue-main flex-grow-1 py-5">
+    <main className="flex-grow-1 py-5">
       <div className="container create-venue-container">
         {/* Page Header */}
         <header className="mb-4">
@@ -61,7 +56,10 @@ export default function CreateVenuePage() {
 
         {/* Success confirmation */}
         {createVenueContext.success && createVenueContext.createdVenue ? (
-          <section className="create-venue-card text-center py-5" role="status">
+          <section
+            className="create-venue-card w-100 bg-white border rounded-3 px-3 px-md-4 text-center py-5"
+            role="status"
+          >
             <i
               className="bi bi-check-circle text-success fs-1"
               aria-hidden="true"
@@ -90,8 +88,15 @@ export default function CreateVenuePage() {
             </div>
           </section>
         ) : (
-          <form onSubmit={createVenueContext.handleSubmit} noValidate>
-            <fieldset disabled={createVenueContext.isSubmitting}>
+          <form
+            onSubmit={createVenueContext.handleSubmit}
+            noValidate
+            aria-busy={createVenueContext.isSubmitting}
+          >
+            <fieldset
+              className="border-0 p-0 m-0"
+              disabled={createVenueContext.isSubmitting}
+            >
               {/* Venue Images */}
               <div className="mb-4">
                 <VenueImages
@@ -139,7 +144,6 @@ export default function CreateVenuePage() {
                 </div>
               )}
 
-              {/* Validation Error Summary */}
               {Object.values(createVenueContext.errors).some(Boolean) && (
                 <div className="alert alert-danger" role="alert">
                   Please correct the highlighted fields before publishing.
@@ -150,6 +154,7 @@ export default function CreateVenuePage() {
               <VenuePublish
                 isSubmitting={createVenueContext.isSubmitting}
                 onCancel={handleCancel}
+                mode="create"
               />
             </fieldset>
           </form>

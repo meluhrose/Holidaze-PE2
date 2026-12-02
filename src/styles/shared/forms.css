@@ -1,0 +1,36 @@
+/* Shared form controls */
+.form-input.form-control,
+.form-input.form-select {
+  min-width: 0;
+  min-height: 37px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  font-size: var(--fs-body-sm);
+}
+
+/* Select dropdown */
+.form-input.form-select {
+  padding-right: 2.25rem;
+}
+
+/* Focus state */
+.form-input.form-control:focus,
+.form-input.form-select:focus {
+  border-color: var(--border-accent);
+  outline: 2px solid var(--border-accent);
+  box-shadow: none;
+}
+
+/* Validation state */
+.form-input.form-control.is-invalid,
+.form-input.form-select.is-invalid {
+  border-color: var(--color-text-error);
+}
+
+/* Invalid focus state */
+.form-input.form-control.is-invalid:focus,
+.form-input.form-select.is-invalid:focus {
+  border-color: var(--color-text-error);
+  outline-color: var(--color-text-error);
+}

@@ -14,11 +14,7 @@ export function LoginForm() {
   } = useLogin();
 
   return (
-    <form
-      className="auth-form-container w-100 mx-auto"
-      onSubmit={handleSubmit}
-      noValidate
-    >
+    <form onSubmit={handleSubmit} noValidate>
       <AuthInput
         id="email"
         name="email"

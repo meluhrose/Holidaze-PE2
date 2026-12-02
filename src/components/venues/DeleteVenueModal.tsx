@@ -25,8 +25,8 @@ export default function DeleteVenueModal({
     >
       <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content confirmation-modal">
-          <div className="modal-header">
-            <h2 id="delete-venue-modal-title" className="modal-title">
+          <div className="modal-header border-0">
+            <h2 id="delete-venue-modal-title" className="modal-title fw-bold">
               Delete venue?
             </h2>
 
@@ -52,7 +52,7 @@ export default function DeleteVenueModal({
             )}
           </div>
 
-          <div className="modal-footer gap-2">
+          <div className="modal-footer border-0 gap-2">
             <button
               type="button"
               className="btn secondary-btn"

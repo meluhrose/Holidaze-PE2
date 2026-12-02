@@ -4,36 +4,18 @@
   margin-block: 2rem;
 }
 
-/* Authentication inputs */
-.auth-form-container .form-group input {
-  border: 1px solid var(--color-border);
+/* Authentication input variations */
+.auth-form-container .form-input.form-control {
   border-radius: var(--radius-pill);
 }
 
-.auth-form-container .form-group input:focus {
-  box-shadow: none;
-  outline: 2px solid var(--border-accent);
+.auth-form-container .form-input.form-control:not(:focus):not(.is-invalid) {
+  border-color: var(--color-border);
 }
 
 /* Authentication links */
 .auth-form-container a {
-  color: var(--color-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.auth-form-container a:hover {
-  text-decoration: underline;
-}
-
-/* Validation states */
-.auth-form-container .form-group input.is-invalid,
-.auth-form-container .form-group input.is-invalid:focus {
-  border-color: var(--bs-form-invalid-border-color);
-}
-
-.auth-form-container .form-group input.is-invalid:focus {
-  outline-color: var(--bs-form-invalid-border-color);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Account type selector */

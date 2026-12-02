@@ -20,10 +20,12 @@ export default function VenueAmenities({
   onChange,
 }: VenueAmenitiesProps) {
   // Count selected amenities
-  const selectedCount = Object.values(amenities).filter(Boolean).length;
+  const selectedCount = amenityOptions.filter(
+    ({ key }) => amenities[key],
+  ).length;
 
   return (
-    <section className="create-venue-card w-100">
+    <section className="create-venue-card w-100 bg-white border rounded-3 p-3 p-md-4">
       <h2 className="create-venue-section-title">Available amenities</h2>
 
       <p className="create-venue-helper">
