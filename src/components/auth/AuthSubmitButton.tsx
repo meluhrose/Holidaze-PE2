@@ -11,6 +11,7 @@ interface AuthSubmitButtonProps {
   loadingLabel: string;
   isLoading: boolean;
   disabled?: boolean;
+  fullWidth?: boolean;
 }
 
 export default function AuthSubmitButton({
@@ -18,12 +19,13 @@ export default function AuthSubmitButton({
   loadingLabel,
   isLoading,
   disabled = false,
+  fullWidth = false,
 }: AuthSubmitButtonProps) {
   return (
     <div className="text-center mb-4">
       <button
         type="submit"
-        className="primary-accent-btn w-100"
+        className={`btn primary-accent-btn ${fullWidth ? "w-100" : ""}`}
         disabled={isLoading || disabled}
       >
         {isLoading ? loadingLabel : label}

@@ -63,11 +63,4 @@
   .venue-gallery__main {
     max-width: 100%;
   }
-
-  .booking-panel {
-    position: static;
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-  }
 }

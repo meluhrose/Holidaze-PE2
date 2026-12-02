@@ -2,18 +2,25 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
-/* Design tokens and Bootstrap overrides */
+/* Design tokens */
 @import "./variables.css";
 
 /* Global styles */
 @import "./global.css";
 
-/* Shared reusable styles */
+/* Shared styles */
+@import "./shared/buttons.css";
+@import "./shared/modal.css";
+
+/* Utilities */
 @import "./utilities.css";
-@import "./modal.css";
 
 /* Component styles */
-@import "./VenuePagination.css";
+@import "./components/venue-pagination.css";
+@import "./components/booking-panel.css";
+@import "./components/availability-calendar.css";
+@import "./components/venue-details.css";
+@import "./components/venue-management-panel.css";
 
 /* Responsive styles - temporary */
 @import "./media.css";

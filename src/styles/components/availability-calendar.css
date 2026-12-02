@@ -1,0 +1,190 @@
+/* Calendar container */
+
+.booking-calendar {
+  margin-top: 0.7rem;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+/* Calendar heading */
+
+.calendar-heading {
+  margin-bottom: 0.35rem;
+}
+
+.calendar-heading .form-select {
+  width: 87px;
+  min-width: 0;
+  padding: 2px 1.5rem 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  background-position: right 0.4rem center;
+  background-size: 12px;
+  font-size: var(--fs-body-sm);
+}
+
+/* Calendar navigation */
+
+.btn.calendar-nav {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-hover-color: var(--color-accent);
+  --bs-btn-border-width: 0;
+  --bs-btn-disabled-opacity: 0.35;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Calendar grid */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.calendar-weekday {
+  padding: 0.2rem 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+/* Calendar day buttons */
+
+.calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-body-sm);
+  cursor: pointer;
+}
+
+.calendar-day:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.calendar-day:focus-visible,
+.calendar-nav:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+}
+
+/* Calendar date states */
+
+.calendar-day.is-outside-month {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.calendar-day.is-in-range {
+  background-color: var(--color-background);
+}
+
+.calendar-day.is-selected {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
+.calendar-day.is-past {
+  background-color: var(--btn-disabled-bg);
+  color: var(--color-text-muted);
+  opacity: 1;
+  text-decoration: line-through;
+}
+
+.calendar-day.is-booked {
+  background-color: var(--color-accent-secondary);
+  color: var(--color-text-light);
+  opacity: 1;
+}
+
+/* Calendar availability status */
+
+.calendar-status {
+  margin: 0 0 0.4rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+.calendar-status--error {
+  color: var(--color-text-error);
+}
+
+.btn.calendar-retry {
+  --bs-btn-color: var(--color-text-error);
+  --bs-btn-hover-color: var(--color-primary);
+  font-size: inherit;
+}
+
+/* Calendar legend */
+
+.calendar-legend {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+}
+
+.calendar-legend__swatch {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+}
+
+.calendar-legend__swatch.is-selected {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.calendar-legend__swatch.is-in-range {
+  background-color: var(--color-background);
+}
+
+.calendar-legend__swatch.is-booked {
+  border-color: var(--color-accent-secondary);
+  background-color: var(--color-accent-secondary);
+}
+
+.calendar-legend__swatch.is-past {
+  background-color: var(--btn-disabled-bg);
+}
+
+/* Responsive calendar */
+
+@media (max-width: 640px) {
+  .calendar-day {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .calendar-weekday,
+  .calendar-legend,
+  .calendar-status {
+    font-size: 0.7rem;
+  }
+
+  .calendar-heading .form-select {
+    font-size: 0.8rem;
+  }
+
+  .btn.calendar-nav {
+    width: 36px;
+    height: 36px;
+  }
+}

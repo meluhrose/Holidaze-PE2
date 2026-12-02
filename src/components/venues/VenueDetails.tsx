@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
-import LocationIcon from "../../assets/images/icons/location-icon.svg";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+
 import type { Venue } from "../../types/venue";
+
 import BookingPanel from "../booking/BookingPanel";
 import VenueManagementPanel from "./VenueManagementPanel";
 import { removeHTML } from "../../utils/removeHtml";
-import "../venues/VenueDetail.css";
 
 interface VenueDetailsProps {
   venue: Venue;
@@ -42,27 +42,33 @@ function VenueDetails({
   ].filter((amenity) => amenity.available);
 
   return (
-    <main className="venue-detail-main container py-4 flex-grow-1">
-      <Link to="/venues" className="link-accent d-inline-block mb-3">
-        &larr; Back to venues
+    <main className="venue-detail-main container pt-4 pb-4 flex-grow-1">
+      <Link
+        to="/venues"
+        className="link-accent d-inline-flex align-items-center gap-1 mb-3"
+      >
+        <i className="bi bi-arrow-left" aria-hidden="true" />
+        Back to venues
       </Link>
+
       <div className="row g-4 g-lg-5">
         <div className="col-12 col-md-8">
           <section className="venue-gallery" aria-label="Venue photos">
             {selectedImage ? (
               <>
                 <img
-                  className="venue-gallery__main img-fluid w-100"
+                  className="venue-gallery__main img-fluid w-100 object-fit-cover d-block"
                   src={selectedImage.url}
                   alt={selectedImage.alt || venue.name}
                 />
+
                 {images.length > 1 && (
-                  <div className="venue-gallery__thumbnails d-flex gap-2 mt-2">
+                  <div className="venue-gallery__thumbnails d-flex gap-2 mt-2 overflow-x-auto">
                     {images.map((image, index) => (
                       <button
                         key={`${image.url}-${index}`}
                         type="button"
-                        className={`venue-gallery__thumbnail ${
+                        className={`venue-gallery__thumbnail flex-shrink-0 p-0 overflow-hidden ${
                           index === activeImage ? "is-active" : ""
                         }`}
                         aria-label={`Show photo ${index + 1}`}
@@ -70,6 +76,7 @@ function VenueDetails({
                         onClick={() => setActiveImage(index)}
                       >
                         <img
+                          className="w-100 h-100 object-fit-cover"
                           src={image.url}
                           alt={image.alt || `${venue.name} photo ${index + 1}`}
                         />
@@ -79,51 +86,65 @@ function VenueDetails({
                 )}
               </>
             ) : (
-              <div className="venue-gallery__placeholder">
+              <div className="venue-gallery__placeholder w-100 d-flex align-items-center justify-content-center text-center">
                 No photos available
               </div>
             )}
           </section>
 
           <section className="venue-intro">
-            <h1 className="venue-title">{venue.name}</h1>
-            <p className="venue-location">
-              <img
-                className="location-icon"
-                src={LocationIcon}
-                alt="location icon"
+            <h1 className="venue-title fw-bold mb-1">{venue.name}</h1>
+
+            <p className="venue-location d-flex flex-wrap align-items-center gap-1 mb-0">
+              <i
+                className="venue-location__pin bi bi-geo-alt"
+                aria-hidden="true"
               />
+
               {[venue.location?.city, venue.location?.country]
                 .filter(Boolean)
                 .join(", ") || "Location not provided"}
+
               <span aria-hidden="true"> · </span>
+
               <span aria-label={`Rating ${venue.rating} out of 5`}>
-                ★ {venue.rating}
+                <i className="bi bi-star-fill me-1" aria-hidden="true" />
+                {venue.rating}
               </span>
             </p>
 
-            <p className="venue-price">
+            <p className="venue-price d-flex align-items-baseline gap-2">
               <strong className="venue-price-amount">${venue.price}</strong>
               <span>/ night</span>
             </p>
 
-            <h2 className="venue-subtitle">A slower pace awaits</h2>
+            <h2 className="venue-subtitle mb-1">A slower pace awaits</h2>
+
             <p className="venue-meta">
               Entire venue · Up to {venue.maxGuests} guests
             </p>
-            <p className="venue-description">{removeHTML(venue.description)}</p>
+
+            <p className="venue-description mb-0">
+              {removeHTML(venue.description)}
+            </p>
           </section>
 
           <section
-            className="venue-amenities"
+            className="venue-amenities border-top border-bottom"
             aria-labelledby="amenities-title"
           >
-            <h2 id="amenities-title">Amenities</h2>
+            <h2 id="amenities-title" className="mb-0">
+              Amenities
+            </h2>
+
             {amenities.length > 0 ? (
               <ul className="row row-cols-2 g-2 list-unstyled mt-2 mb-0">
                 {amenities.map((amenity) => (
-                  <li className="amenity col" key={amenity.label}>
-                    <span aria-hidden="true">✓</span>
+                  <li
+                    className="amenity col d-flex align-items-center gap-2"
+                    key={amenity.label}
+                  >
+                    <i className="bi bi-check-lg" aria-hidden="true" />
                     {amenity.label}
                   </li>
                 ))}
@@ -133,7 +154,7 @@ function VenueDetails({
             )}
           </section>
         </div>
-        {/* Booking or Venue Management Panel */}
+
         <div className="col-12 col-md-4">
           {isVenueOwner ? (
             <VenueManagementPanel venue={venue} />
