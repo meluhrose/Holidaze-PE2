@@ -1,23 +1,28 @@
+/* Navbar */
 .navbar-main {
-  padding: 0.75rem 1.5rem;
   --bs-navbar-nav-link-padding-x: 0;
+  --bs-navbar-color: var(--color-text);
+  --bs-navbar-hover-color: var(--color-accent);
+  --bs-navbar-active-color: var(--color-accent);
 }
 
+/* Navbar Logo */
 .navbar-brand img {
-  display: block;
   width: 100px;
   height: auto;
 }
 
+/* Navigation Links */
 .navbar-main .nav-link {
   font-family: var(--font-display);
   font-size: var(--fs-body-md);
-  color: var(--bs-body-color);
 }
 
-.navbar-main .nav-link:hover {
+.navbar-main .nav-link:hover,
+.navbar-main .nav-link:focus {
+  color: var(--color-accent);
   text-decoration: underline;
-  color: var(--bs-link-hover-color);
+  text-underline-offset: 6px;
 }
 
 .navbar-main .nav-link.active {
@@ -26,27 +31,28 @@
   text-underline-offset: 6px;
 }
 
-.navbar-register-btn {
-  background-color: var(--color-accent);
-  color: var(--color-text-light);
+.navbar-main .nav-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
-.navbar-register-btn:hover {
-  color: var(--color-text-light);
-}
-
+/* Mobile Hamburger Menu */
 .navbar-hamburger {
   width: 40px;
   height: 40px;
-  padding: 0;
   background: transparent;
-  position: relative;
 }
 
 .navbar-hamburger:focus {
   box-shadow: none;
 }
 
+.navbar-hamburger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Hamburger Animation */
 .navbar-hamburger__bar {
   position: absolute;
   left: 8px;
@@ -61,21 +67,30 @@
 .navbar-hamburger__bar:nth-child(1) {
   top: 12px;
 }
+
 .navbar-hamburger__bar:nth-child(2) {
   top: 19px;
 }
+
 .navbar-hamburger__bar:nth-child(3) {
   top: 26px;
 }
 
-.is-open .navbar-hamburger__bar:nth-child(1) {
+.navbar-main.is-open .navbar-hamburger__bar:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
 
-.is-open .navbar-hamburger__bar:nth-child(2) {
+.navbar-main.is-open .navbar-hamburger__bar:nth-child(2) {
   opacity: 0;
 }
 
-.is-open .navbar-hamburger__bar:nth-child(3) {
+.navbar-main.is-open .navbar-hamburger__bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-hamburger__bar {
+    transition: none;
+  }
 }

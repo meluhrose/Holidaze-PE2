@@ -6,13 +6,19 @@
   --bs-card-border-radius: var(--radius-lg);
   --bs-card-spacer-x: 0.85rem;
   --bs-card-spacer-y: 0.7rem;
+
   color: var(--color-text);
 }
 
-/* Card hover */
+/* Card interaction states */
 .venue-card:hover {
   color: var(--color-text);
   box-shadow: var(--shadow-md);
+}
+
+.venue-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* Venue image */
@@ -24,46 +30,46 @@
 .venue-card__rating {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font-size: var(--fs-caption, 0.75rem);
   box-shadow: var(--shadow-sm);
 }
 
-/* Rating star */
 .venue-card__star {
   color: var(--color-accent);
   font-size: 0.9rem;
   line-height: 1;
 }
 
-/* Venue title */
+/* Venue typography */
 .venue-card .card-title {
   font-size: 1.1rem;
 }
 
-/* Venue location */
-.venue-card__location {
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
+.venue-card__location,
+.venue-card__description {
+  font-size: var(--fs-caption, 0.75rem);
 }
 
-/* Venue description */
+.venue-card__location {
+  color: var(--color-text-muted);
+}
+
+/* Description truncation */
 .venue-card__description {
   display: -webkit-box;
-  font-size: 0.75rem;
   line-height: 1.3;
   -webkit-box-orient: vertical;
-  line-clamp: 2;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 /* Venue price */
 .venue-card__price strong {
   color: var(--color-accent);
-  font-size: 1rem;
+  font-size: var(--fs-body-md);
 }
 
 .venue-card__price span {
   color: var(--color-text-muted);
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
 }

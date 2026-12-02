@@ -1,9 +1,8 @@
-import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import FeaturedVenues from "../components/home/FeaturedVenues";
 import HomeSearch from "../components/home/SearchBar";
 import type { SearchParams } from "../components/home/SearchBar";
-import "./HomePage.css";
 
 const defaultSearchParams: SearchParams = {
   location: "",
@@ -14,27 +13,32 @@ const defaultSearchParams: SearchParams = {
 
 export default function HomePage() {
   const navigate = useNavigate();
+
   const [searchParams, setSearchParams] =
     useState<SearchParams>(defaultSearchParams);
 
   const handleSearch = () => {
     // Build query string from search params
     const queryParams = new URLSearchParams();
+
     if (searchParams.location) {
       queryParams.append("location", searchParams.location);
     }
+
     if (searchParams.checkIn) {
       queryParams.append(
         "checkIn",
         searchParams.checkIn.toISOString().split("T")[0],
       );
     }
+
     if (searchParams.checkOut) {
       queryParams.append(
         "checkOut",
         searchParams.checkOut.toISOString().split("T")[0],
       );
     }
+
     if (searchParams.guests) {
       queryParams.append("guests", searchParams.guests);
     }
@@ -46,10 +50,10 @@ export default function HomePage() {
   const handleClear = () => {
     setSearchParams(defaultSearchParams);
   };
-
   return (
-    <div className="home">
-      <div className="home-hero">
+    <main className="home d-flex flex-column flex-grow-1 pb-5">
+      {/* Hero Section */}
+      <section className="home-hero d-flex flex-column align-items-center justify-content-end text-center">
         <h1>Your next adventure awaits</h1>
 
         <p>
@@ -62,22 +66,28 @@ export default function HomePage() {
           onSearch={handleSearch}
           onClear={handleClear}
         />
-      </div>
+      </section>
 
+      {/* Featured Venues */}
       <FeaturedVenues />
 
-      <section className="home-host">
+      {/* Become a Host */}
+      <section className="home-host d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 mt-5">
         <div>
-          <h2>Your place could be someone's favourite escape.</h2>
-          <p>
+          <h2 className="fw-bold mb-1">
+            Your place could be someone's favourite escape.
+          </h2>
+
+          <p className="small text-body-secondary mb-0">
             Share your space with a world of curious travellers. Become a
             Holidaze host.
           </p>
         </div>
-        <Link to="/register" className="primary-accent-btn">
+
+        <Link to="/register" className="btn primary-accent-btn flex-shrink-0">
           Become a host
         </Link>
       </section>
-    </div>
+    </main>
   );
 }
