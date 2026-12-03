@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { BookingPanelProps } from "../../types/booking";
 import { useAuth } from "../../context/AuthContext";
 import { useBookingPanel } from "../../hooks/useBookingPanel";
@@ -160,7 +160,7 @@ export default function BookingPanel({
 
       {loginError && (
         <p className="booking-error mt-3" role="alert">
-          {loginError}
+          {loginError} <Link to="/login" className="fw-semibold">Log in</Link>
         </p>
       )}
     </aside>
