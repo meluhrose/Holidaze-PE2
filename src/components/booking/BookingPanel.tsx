@@ -12,10 +12,10 @@ export default function BookingPanel({
   initialCheckOut,
   initialGuests,
 }: BookingPanelProps) {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user } = useAuth();
   const navigate = useNavigate();
 
-  const [loginError, setLoginError] = useState("");
+  const [bookingError, setBookingError] = useState("");
 
   const {
     checkIn,
@@ -41,15 +41,20 @@ export default function BookingPanel({
     initialGuests,
   });
 
+  // Handle the continue to booking action
   function handleContinueToBooking() {
+    setBookingError("");
+
     if (!isLoggedIn) {
-      setLoginError("Only logged-in users can book a venue.");
+      setBookingError("You must be logged in to book a venue.");
       return;
     }
 
+    if (user?.venueManager) {
+      setBookingError("Only customers can book venues.");
+      return;
+    }
     if (!canBook) return;
-
-    setLoginError("");
 
     navigate(`/booking/${venue.id}`, {
       state: {
@@ -153,14 +158,19 @@ export default function BookingPanel({
         type="button"
         className="btn primary-accent-btn booking-submit w-100"
         onClick={handleContinueToBooking}
-        disabled={isLoggedIn && !canBook}
+        disabled={isLoggedIn && !user?.venueManager && !canBook}
       >
         Book now
       </button>
 
-      {loginError && (
+      {bookingError && (
         <p className="booking-error mt-3" role="alert">
-          {loginError} <Link to="/login" className="fw-semibold">Log in</Link>
+          {bookingError}{" "}
+          {!isLoggedIn && (
+            <Link to="/login" className="fw-semibold">
+              Log in
+            </Link>
+          )}
         </p>
       )}
     </aside>
