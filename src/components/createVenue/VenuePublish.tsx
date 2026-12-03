@@ -12,7 +12,7 @@ export default function VenuePublish({
   const isEditing = mode === "edit";
 
   return (
-    <section className="venue-publish-section border-top">
+    <div className="venue-publish-section border-top">
       <div
         className="d-flex flex-column flex-md-row
                    justify-content-between
@@ -64,6 +64,6 @@ export default function VenuePublish({
           </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
