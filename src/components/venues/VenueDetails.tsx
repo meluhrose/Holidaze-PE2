@@ -60,6 +60,8 @@ function VenueDetails({
                   className="venue-gallery__main img-fluid w-100 object-fit-cover d-block"
                   src={selectedImage.url}
                   alt={selectedImage.alt || venue.name}
+                  loading="eager"
+                  fetchPriority="high"
                 />
 
                 {images.length > 1 && (
@@ -79,6 +81,9 @@ function VenueDetails({
                           className="w-100 h-100 object-fit-cover"
                           src={image.url}
                           alt={image.alt || `${venue.name} photo ${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          fetchPriority="low"
                         />
                       </button>
                     ))}

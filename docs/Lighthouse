@@ -1,6 +1,5 @@
 # Lighthouse check
 
-
 ## Homepage
 ![alt text](image.png)
 ### SEO
@@ -18,3 +17,14 @@
 - LCP request discovery
 - Network dependency tree
 - use efficient cache lifetimes
+
+## Venue Detail Page
+![alt text](image-2.png)
+
+### Performance 
+- Improve image delivery 
+- Font Display
+- Render Blocking requests
+- Layout shift culprits 
+- LCP request discovery
+- Network dependency tree

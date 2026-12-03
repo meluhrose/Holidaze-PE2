@@ -26,7 +26,13 @@ export default function Navbar() {
           aria-label="Holidaze home"
           onClick={closeMenu}
         >
-          <img src={logo} alt="Holidaze" className="d-block" />
+          <img
+            src={logo}
+            alt="Holidaze"
+            width={100}
+            height={100}
+            className="d-block w-100 h-auto object-fit-contain"
+          />
         </Link>
 
         {/* Mobile menu button */}

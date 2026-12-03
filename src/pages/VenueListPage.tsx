@@ -119,9 +119,9 @@ export default function VenueListPage() {
         <>
           {filteredVenues.length > 0 ? (
             <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-              {paginatedVenues.map((venue) => (
+              {paginatedVenues.map((venue, index) => (
                 <div className="col" key={venue.id}>
-                  <VenueCard venue={venue} />
+                  <VenueCard venue={venue} priority={index === 0} />
                 </div>
               ))}
             </div>

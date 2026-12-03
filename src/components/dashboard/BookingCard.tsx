@@ -48,6 +48,7 @@ export default function BookingCard({
             <img
               src={venue.media[0].url}
               alt={venue.media[0].alt || venue.name}
+              decoding="async"
               className="booking-history-image rounded-2 object-fit-cover flex-shrink-0"
             />
           ) : (
@@ -97,6 +98,8 @@ export default function BookingCard({
           <img
             src={venue.media[0].url}
             alt={venue.media[0].alt || venue.name}
+            loading="lazy"
+            decoding="async"
             className="customer-booking-image flex-shrink-0 object-fit-cover rounded-2 d-block"
           />
         ) : (
