@@ -24,7 +24,7 @@
   font-size: var(--fs-caption);
 }
 
-.home-search__field input, 
+.home-search__field input,
 .home-search__date-input {
   width: 9.5rem;
   min-width: 0;

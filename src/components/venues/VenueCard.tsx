@@ -5,6 +5,7 @@ import { removeHTML } from "../../utils/removeHtml";
 
 interface VenueCardProps {
   venue: Venue;
+  priority?: boolean;
 }
 
 function formatLocation(venue: Venue) {
@@ -13,7 +14,7 @@ function formatLocation(venue: Venue) {
     .join(", ");
 }
 
-export default function VenueCard({ venue }: VenueCardProps) {
+export default function VenueCard({ venue, priority }: VenueCardProps) {
   const image = venue.media?.[0];
   const isValidImage = image && isValidImageUrl(image.url);
   const [searchParams] = useSearchParams();
@@ -30,6 +31,8 @@ export default function VenueCard({ venue }: VenueCardProps) {
             className="card-img-top w-100 h-100 object-fit-cover"
             src={image.url}
             alt={image.alt || venue.name}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
           />
         )}
 
