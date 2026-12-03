@@ -43,7 +43,10 @@ export default function StaySummaryCard({
 
         {location && (
           <p className="d-flex align-items-center gap-2 small text-body-secondary mb-0">
-            <i className="venue-location__pin bi bi-geo-alt flex-shrink-0" aria-hidden="true" />
+            <i
+              className="venue-location__pin bi bi-geo-alt flex-shrink-0"
+              aria-hidden="true"
+            />
             <span>{location}</span>
           </p>
         )}

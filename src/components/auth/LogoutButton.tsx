@@ -11,11 +11,7 @@ export default function LogoutButton() {
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleLogout}
-      className="btn primary-btn"
-    >
+    <button type="button" onClick={handleLogout} className="btn primary-btn">
       Logout
     </button>
   );
