@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { Venue } from "../../types/venue";
 import { isValidImageUrl } from "../../utils/validateVenue";
 import { removeHTML } from "../../utils/removeHtml";
+import { optimiseImage } from "../../utils/optimiseImage";
 
 interface VenueCardProps {
   venue: Venue;
@@ -14,7 +15,7 @@ function formatLocation(venue: Venue) {
     .join(", ");
 }
 
-export default function VenueCard({ venue, priority }: VenueCardProps) {
+export default function VenueCard({ venue, priority = false }: VenueCardProps) {
   const image = venue.media?.[0];
   const isValidImage = image && isValidImageUrl(image.url);
   const [searchParams] = useSearchParams();
@@ -29,7 +30,16 @@ export default function VenueCard({ venue, priority }: VenueCardProps) {
         {isValidImage && (
           <img
             className="card-img-top w-100 h-100 object-fit-cover"
-            src={image.url}
+            src={optimiseImage(image.url, 600)}
+            srcSet={
+              new URL(image.url).hostname === "images.unsplash.com"
+                ? `
+          ${optimiseImage(image.url, 400)} 400w,
+          ${optimiseImage(image.url, 600)} 600w,
+          ${optimiseImage(image.url, 800)} 800w`
+                : undefined
+            }
+            sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw"
             alt={image.alt || venue.name}
             loading={priority ? "eager" : "lazy"}
             decoding="async"

@@ -7,6 +7,7 @@ import type { Venue } from "../../types/venue";
 import BookingPanel from "../booking/BookingPanel";
 import VenueManagementPanel from "./VenueManagementPanel";
 import { removeHTML } from "../../utils/removeHtml";
+import { optimiseImage } from "../../utils/optimiseImage";
 
 interface VenueDetailsProps {
   venue: Venue;
@@ -58,7 +59,7 @@ function VenueDetails({
               <>
                 <img
                   className="venue-gallery__main img-fluid w-100 object-fit-cover d-block"
-                  src={selectedImage.url}
+                  src={optimiseImage(selectedImage.url, 1400)}
                   alt={selectedImage.alt || venue.name}
                   loading="eager"
                   fetchPriority="high"
@@ -79,7 +80,7 @@ function VenueDetails({
                       >
                         <img
                           className="w-100 h-100 object-fit-cover"
-                          src={image.url}
+                          src={optimiseImage(image.url, 150)}
                           alt={image.alt || `${venue.name} photo ${index + 1}`}
                           loading="lazy"
                           decoding="async"
