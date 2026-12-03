@@ -15,7 +15,7 @@ The project focuses on responsive design, usability, accessibilty, reusable comp
 
 ## Features
 
-#### All Users
+### All Users
 
 - Browse and search available venues
 - Discover featured accomodation
