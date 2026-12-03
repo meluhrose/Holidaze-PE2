@@ -4,6 +4,12 @@ body {
   margin: 0 auto;
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 main {
   padding: 20px;
   flex: 1;

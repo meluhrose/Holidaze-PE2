@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import HomePage from "./pages/HomePage";
 
-//Add lazy-loaded pages
-const VenueListPage = lazy(() => import("./pages/VenueListPage"));
-const VenueDetailsPage = lazy(() => import("./pages/VenueDetailsPage"));
+import HomePage from "./pages/HomePage";
+import VenueListPage from "./pages/VenueListPage";
+import VenueDetailsPage from "./pages/VenueDetailsPage";
+
+// Lazy-loaded pages
 const About = lazy(() => import("./pages/AboutPage"));
 const Login = lazy(() => import("./pages/auth/LoginPage"));
 const Register = lazy(() => import("./pages/auth/RegisterPage"));
@@ -30,11 +31,14 @@ function App() {
     <Suspense
       fallback={
         <div
-          className="d-flex flex-column align-items-center gap-3 py-5"
+          className="d-flex flex-column flex-grow-1 align-items-center justify-content-center gap-3 py-5"
           role="status"
         >
           <div className="spinner-border text-accent" aria-hidden="true" />
-          <p className="text-body-secondary mb-0">Loading page...</p>
+
+          <p className="text-body-secondary mb-0">
+            Loading your next adventure...
+          </p>
         </div>
       }
     >

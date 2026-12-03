@@ -6,6 +6,7 @@ import VenueCard from "../components/venues/VenueCard";
 import type { SearchParams } from "../components/home/SearchBar";
 import SearchBar from "../components/home/SearchBar";
 import VenuePagination from "../components/venues/VenuePagination";
+import VenueCardSkeleton from "../components/venues/venueCardSkeleton";
 
 const VENUES_PER_PAGE = 16;
 
@@ -119,11 +120,17 @@ export default function VenueListPage() {
         <>
           {filteredVenues.length > 0 ? (
             <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-              {paginatedVenues.map((venue, index) => (
-                <div className="col" key={venue.id}>
-                  <VenueCard venue={venue} priority={index === 0} />
-                </div>
-              ))}
+              {loading
+                ? Array.from({ length: VENUES_PER_PAGE }).map((_, index) => (
+                    <div className="col" key={index}>
+                      <VenueCardSkeleton />
+                    </div>
+                  ))
+                : paginatedVenues.map((venue, index) => (
+                    <div className="col" key={venue.id}>
+                      <VenueCard venue={venue} priority={index === 0} />
+                    </div>
+                  ))}
             </div>
           ) : (
             <div className="text-center py-5">
