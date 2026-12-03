@@ -116,27 +116,21 @@ export default function HomeSearch({
         <label htmlFor="home-dates" className="d-flex flex-column flex-grow-1">
           <span className="home-search__label fw-bold">When</span>
 
-          <input
+          <button
             id="home-dates"
-            type="text"
-            className="home-search__date-input"
-            placeholder="Check in - Check out"
-            value={formatDateDisplay()}
-            readOnly
+            type="button"
+            className="home-search__date-input border-0 bg-transparent p-0 text-start w-100"
             aria-expanded={showCalendar}
             aria-controls={showCalendar ? "home-search-calendar" : undefined}
             onClick={() => setShowCalendar((open) => !open)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                setShowCalendar((open) => !open);
-              }
-
               if (event.key === "Escape") {
                 setShowCalendar(false);
               }
             }}
-          />
+          >
+            {formatDateDisplay()}
+          </button>
         </label>
 
         {showCalendar && (

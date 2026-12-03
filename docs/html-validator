@@ -1,0 +1,16 @@
+# HTML Validation
+
+The W3C HTML Validator was used to identify issues with HTML structure, semantic elements and accessibility throughout the application.
+
+During validation, the following issues were identified and addressed:
+
+| Issue                                | Solution                                                                                                                            |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Trailing slashes on void elements    | Removed unnecessary trailing slashes from the meta and link elements in `index.html` to follow HTML5 conventions.                   |
+| Invalid ARIA attribute on date input | Replaced the read-only date input with a semantic button that supports `aria-expanded` and native keyboard interactions.            |
+| Incorrect heading hierarchy          | Corrected skipped heading levels while maintaining the original visual appearance using Bootstrap typography classes.               |
+| Invalid ARIA label on span elements  | Replaced unsupported `aria-label` attributes with Bootstrap's `visually-hidden` utility to maintain accessible rating descriptions. |
+| Invalid autocomplete attribute       | Updated the phone number input's autocomplete value from `tel-national` to `tel`.                                                   |
+| Sections without headings            | Replaced unnecessary section elements with div elements where no semantic heading was required.                                     |
+
+These improvements helped ensure a more consistent HTML structure, improved accessibility and better compliance with HTML standards while maintaining the existing design and functionality of the application.

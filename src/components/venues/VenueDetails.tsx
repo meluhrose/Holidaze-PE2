@@ -106,10 +106,11 @@ function VenueDetails({
                 .join(", ") || "Location not provided"}
 
               <span aria-hidden="true"> · </span>
-
-              <span aria-label={`Rating ${venue.rating} out of 5`}>
+              <span>
                 <i className="bi bi-star-fill me-1" aria-hidden="true" />
+                <span className="visually-hidden">Rating </span>
                 {venue.rating}
+                <span className="visually-hidden"> out of 5</span>
               </span>
             </p>
 

@@ -37,7 +37,7 @@ export default function ProfileCard() {
         <AvatarUpdate />
 
         {/* Profile information */}
-        <h4 className="mb-1 fw-bold">{user.name}</h4>
+        <h2 className="mb-1 fw-bold">{user.name}</h2>
 
         <p className="text-body-secondary small mb-0">{user.email}</p>
 

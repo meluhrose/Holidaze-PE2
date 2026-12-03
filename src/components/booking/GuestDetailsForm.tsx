@@ -145,8 +145,8 @@ export default function GuestDetailsForm({
             className={`form-control form-input booking-form-input booking-form-input ${
               validationErrors.phone ? "is-invalid" : ""
             }`}
-            placeholder="123-45-678"
-            autoComplete="tel-national"
+            placeholder="Enter your phone number"
+            autoComplete="tel"
             inputMode="numeric"
             maxLength={10}
             value={details.phone}
