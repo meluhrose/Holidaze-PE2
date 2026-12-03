@@ -1,0 +1,20 @@
+# Lighthouse check
+
+
+## Homepage
+![alt text](image.png)
+### SEO
+- Update the missing meta description
+- Create robots.txt found 14 errors 
+
+## Venue List Page
+![alt text](image-1.png)
+
+### Performance
+- Improve image delivery
+- Font Display
+- Render blocking requests
+- LCP breakdown
+- LCP request discovery
+- Network dependency tree
+- use efficient cache lifetimes
