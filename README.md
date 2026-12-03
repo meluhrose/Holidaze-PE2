@@ -1,4 +1,7 @@
-# Holidaze
+<div align="center">
+<img width="100" height="100" alt="Logo" src="https://github.com/user-attachments/assets/8a9e79c3-4272-47a9-aec0-9e7f82a28464" />
+  <h1>Welcome to my Holidaze Project!</h1>
+</div>
 
 A modern and responsive accomodation booking platform built with React, TypeScript, and Bootstrap. 
 
@@ -9,7 +12,6 @@ The application provides a customer facing experience where users can discover a
 The application is integrated using the Noroff Holidaze API to handle authentication, user profiles, venues and bookings. 
 
 The project focuses on responsive design, usability, accessibilty, reusable components, and maintanable code. 
-
 
 ## Features
 
@@ -92,6 +94,20 @@ The design process includes:
 [Figma Style Guide](https://www.figma.com/design/2GZkA2lC9ZpJcwhBqWAK7d/Holidaze?node-id=13-49&p=f)
 
 [Figma Wireframe](https://www.figma.com/design/2GZkA2lC9ZpJcwhBqWAK7d/Holidaze?node-id=10-2&p=f)
+
+## Holidaze preview
+
+### Homepage
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/df925628-2425-4e6a-80b4-dd0bafe2227c" />
+
+### Venue Detail Page
+
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/6683309e-b08d-4483-92f1-74195a6dedb9" />
+
+### Booking Page
+
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/1f65a882-b29a-4578-bd24-9997c720562b" />
+
 
 ## Getting Started
 
