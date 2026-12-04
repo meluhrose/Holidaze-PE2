@@ -6,7 +6,7 @@ import VenueCard from "../components/venues/VenueCard";
 import type { SearchParams } from "../components/home/SearchBar";
 import SearchBar from "../components/home/SearchBar";
 import VenuePagination from "../components/venues/VenuePagination";
-import VenueCardSkeleton from "../components/venues/venueCardSkeleton";
+import VenueCardSkeleton from "../components/venues/VenueCardSkeleton";
 
 const VENUES_PER_PAGE = 16;
 
@@ -92,15 +92,18 @@ export default function VenueListPage() {
 
       {/* Loading state */}
       {loading && (
-        <div
-          className="d-flex flex-column align-items-center gap-3 py-5"
-          role="status"
-        >
-          <div className="spinner-border text-accent" aria-hidden="true" />
-
-          <p className="text-body-secondary text-center mb-0">
+        <div role="status">
+          <span className="visually-hidden">
             Please wait while we load your next adventure...
-          </p>
+          </span>
+
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {Array.from({ length: VENUES_PER_PAGE }, (_, index) => (
+              <div className="col" key={index}>
+                <VenueCardSkeleton />
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -120,17 +123,11 @@ export default function VenueListPage() {
         <>
           {filteredVenues.length > 0 ? (
             <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-              {loading
-                ? Array.from({ length: VENUES_PER_PAGE }).map((_, index) => (
-                    <div className="col" key={index}>
-                      <VenueCardSkeleton />
-                    </div>
-                  ))
-                : paginatedVenues.map((venue, index) => (
-                    <div className="col" key={venue.id}>
-                      <VenueCard venue={venue} priority={index === 0} />
-                    </div>
-                  ))}
+              {paginatedVenues.map((venue, index) => (
+                <div className="col" key={venue.id}>
+                  <VenueCard venue={venue} priority={index === 0} />
+                </div>
+              ))}
             </div>
           ) : (
             <div className="text-center py-5">
