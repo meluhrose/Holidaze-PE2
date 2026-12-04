@@ -9,6 +9,8 @@ export default function Footer() {
           <img
             src={Logo}
             alt="Holidaze"
+            width="100"
+            height="100"
             className="d-block w-100 h-auto object-fit-contain"
           />
         </Link>
