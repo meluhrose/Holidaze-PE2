@@ -1,30 +1,45 @@
 # Lighthouse check
 
+Lighthouse was used to evaluate the performance, accessibility, best practice and SEO. THe initial test identified performance issue mainly related to large external images, API fetching delays, render blocking resources and layout shifts.
+
+Below is what was implemented into a better performance and SEO:
+
+- Added a meta discriptionand corrected the robots.txt configuration.
+- Improved Google fonts loading using preconnect and font display strategies.
+- Added explicit image dimensions to the navbar and footer logos.
+- Added skeleton loading cards to improve layout stability while fetching venues.
+- Introduced route based code splitting to reduce unnecessary JavaScript loading.
+- Implemented responsive image sizing, image compression for supported providers and lazy loading.
+- Optimised API fetching by retrieving venue page in batches. 
+
+Some performance limitations remain due to externally hosted images and API response times, which are not fully within the application's control. Lighthouse scores may vary depending on testing conditions and the venue content being displayed. 
+
 ## Homepage
+
+**Before:**
+
 ![alt text](image.png)
-### SEO
-- Update the missing meta description
-- Create robots.txt found 14 errors 
+
+**After:**
+
+![alt text](image-5.png)
 
 ## Venue List Page
+
+**Before:**
+
 ![alt text](image-1.png)
 
-### Performance
-- Improve image delivery
-- Font Display
-- Render blocking requests
-- LCP breakdown
-- LCP request discovery
-- Network dependency tree
-- use efficient cache lifetimes
+**After:**
+
+![alt text](image-3.png)
 
 ## Venue Detail Page
+
+**Before:**
+
 ![alt text](image-2.png)
 
-### Performance 
-- Improve image delivery 
-- Font Display
-- Render Blocking requests
-- Layout shift culprits 
-- LCP request discovery
-- Network dependency tree
+**After:** 
+
+![alt text](image-4.png)
