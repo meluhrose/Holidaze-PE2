@@ -1,0 +1,47 @@
+/* Section Label */
+.about-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+/* Main Heading */
+.about-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+}
+
+/* About Text */
+.about-intro {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  color: var(--color-text);
+}
+
+.about-description {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+/* About Image */
+.about-image {
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+/* About Cards */
+.about-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Card Headings */
+.about-card-title {
+  font-weight: var(--font-weight-bold);
+}
