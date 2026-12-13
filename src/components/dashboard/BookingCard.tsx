@@ -4,7 +4,7 @@ import { formatBookingDates } from "../../utils/formatBookingDates";
 
 interface BookingCardProps {
   booking: CustomerBooking;
-  status: "Upcoming" | "Completed";
+  status: "Current" | "Upcoming" | "Completed";
   onCancel?: (bookingId: string) => void;
   isCancelling?: boolean;
 }
@@ -37,6 +37,7 @@ export default function BookingCard({
   const checkInDate = booking.dateFrom.slice(0, 10);
 
   const canCancel = status === "Upcoming" && checkInDate > today;
+  const statusBadge = `badge-${status.toLowerCase()}`;
 
   // Compact layout for completed bookings
   if (status === "Completed") {
@@ -81,8 +82,8 @@ export default function BookingCard({
               </p>
             )}
 
-            <span className="badge badge-completed rounded-pill">
-              Completed
+            <span className={`badge ${statusBadge} rounded-pill`}>
+              {status}
             </span>
           </div>
         </div>
@@ -109,46 +110,48 @@ export default function BookingCard({
         )}
 
         {/* Booking information */}
-        <div className="customer-booking-details flex-grow-1">
-          <h3 className="customer-booking-name fw-bold mb-1">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <h3 className="customer-booking-name fw-bold mb-0">
             {venue?.name ?? "Venue unavailable"}
           </h3>
 
-          {location && (
-            <p className="small text-body-secondary mb-1">{location}</p>
-          )}
+          <span className={`badge ${statusBadge} rounded-pill`}>{status}</span>
+        </div>
 
-          <p className="small mb-2">
-            {formatBookingDates(booking.dateFrom, booking.dateTo)} ·{" "}
-            {booking.guests} guests
+        {location && (
+          <p className="small text-body-secondary mb-1">{location}</p>
+        )}
+
+        <p className="small mb-2">
+          {formatBookingDates(booking.dateFrom, booking.dateTo)} ·{" "}
+          {booking.guests} guests
+        </p>
+
+        {venue && (
+          <p className="customer-booking-price fw-bold mb-2">
+            ${totalPrice.toFixed(2)}
           </p>
+        )}
 
+        {/* Booking actions */}
+        <div className="d-flex flex-wrap gap-2">
           {venue && (
-            <p className="customer-booking-price fw-bold mb-2">
-              ${totalPrice.toFixed(2)}
-            </p>
+            <Link to={`/venues/${venue.id}`} className="btn secondary-btn">
+              View booking
+            </Link>
           )}
 
-          {/* Booking actions */}
-          <div className="d-flex flex-wrap gap-2">
-            {venue && (
-              <Link to={`/venues/${venue.id}`} className="btn secondary-btn">
-                View booking
-              </Link>
-            )}
-
-            {canCancel && onCancel && (
-              <button
-                type="button"
-                className="btn delete-btn"
-                onClick={() => onCancel(booking.id)}
-                disabled={isCancelling}
-                aria-busy={isCancelling}
-              >
-                {isCancelling ? "Cancelling..." : "Cancel booking"}
-              </button>
-            )}
-          </div>
+          {canCancel && onCancel && (
+            <button
+              type="button"
+              className="btn delete-btn"
+              onClick={() => onCancel(booking.id)}
+              disabled={isCancelling}
+              aria-busy={isCancelling}
+            >
+              {isCancelling ? "Cancelling..." : "Cancel booking"}
+            </button>
+          )}
         </div>
       </div>
     </article>

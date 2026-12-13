@@ -2,6 +2,24 @@ import type { Booking, Venue } from "./venue";
 import type { BookingValidationErrors } from "../utils/bookingValidation";
 import type { GuestValidationErrors } from "../utils/guestValidation";
 
+//Manager Booking
+export interface ManagerBooking {
+  id: string;
+  venueId: string;
+  venueName: string;
+  dateFrom: string;
+  dateTo: string;
+  guests: number;
+  pricePerNight: number;
+  customer?: {
+    name: string;
+    avatar?: {
+      url: string;
+      alt?: string;
+    };
+  };
+}
+
 // Customer Booking
 export interface CustomerBooking {
   id: string;
