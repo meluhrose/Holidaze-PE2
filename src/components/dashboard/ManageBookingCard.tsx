@@ -1,19 +1,7 @@
+import type { ManagerBooking } from "../../types/booking";
+
 interface ManagerBookingCardProps {
-  booking: {
-    id: string;
-    venueName: string;
-    dateFrom: string;
-    dateTo: string;
-    guests: number;
-    pricePerNight: number;
-    customer?: {
-      name: string;
-      avatar?: {
-        url: string;
-        alt?: string;
-      };
-    };
-  };
+  booking: ManagerBooking;
 }
 
 export default function ManagerBookingCard({
@@ -39,8 +27,10 @@ export default function ManagerBookingCard({
     today >= checkOutDate
       ? "Completed"
       : today >= checkInDate
-        ? "Checked in"
+        ? "Current"
         : "Upcoming";
+
+  const statusBadge = `badge-${status.toLowerCase()}`;
 
   const guestName = booking.customer?.name || "Guest";
   const guestAvatar = booking.customer?.avatar;
@@ -109,13 +99,7 @@ export default function ManagerBookingCard({
           </div>
 
           {/* Booking status */}
-          <span
-            className={`badge manager-booking-status rounded-pill ${
-              status === "Completed" ? "status-completed" : "status-active"
-            }`}
-          >
-            {status}
-          </span>
+          <span className={`badge ${statusBadge} rounded-pill`}>{status}</span>
         </div>
       </div>
     </article>

@@ -38,7 +38,7 @@ export default function CustomerDashboard() {
     (booking) => !cancelledBookingIds.includes(booking.id),
   );
 
-  const { upcomingBookings, completedBookings } =
+  const { currentBookings, upcomingBookings, completedBookings } =
     categoriseBookings(visibleBookings);
 
   function handleCancelBooking(bookingId: string) {
@@ -117,20 +117,23 @@ export default function CustomerDashboard() {
     <>
       <DashboardLayout
         title="Customer dashboard"
-        subtitle="Manage your profile, upcoming stays and booking history."
+        subtitle="Manage your profile, current stays, upcoming bookings and booking history."
       >
+        {/* Current Bookings */}
+        {!loading && !error && currentBookings.length > 0 && (
+          <DashboardCard title="Your current stay" className="mb-4">
+            {currentBookings.map((booking) => (
+              <BookingCard
+                key={booking.id}
+                booking={booking}
+                status="Current"
+              />
+            ))}
+          </DashboardCard>
+        )}
+
         {/* Your Next Escape */}
-        <DashboardCard
-          title="Your next escape"
-          className="mb-4"
-          action={
-            upcomingBookings.length > 0 && (
-              <span className="badge badge-upcoming rounded-pill">
-                Upcoming
-              </span>
-            )
-          }
-        >
+        <DashboardCard title="Your next escape" className="mb-4">
           {loading && (
             <p className="text-body-secondary mb-0" role="status">
               Loading your bookings...
@@ -201,6 +204,8 @@ export default function CustomerDashboard() {
             ))}
         </DashboardCard>
       </DashboardLayout>
+
+      {/* Keep your existing Cancellation Confirmation Modal here */}
 
       {/* Cancellation Confirmation Modal */}
       {bookingToCancel && (

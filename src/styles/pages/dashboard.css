@@ -156,20 +156,37 @@
   overflow-wrap: anywhere;
 }
 
+.manager-booking-section-title {
+  font-size: var(--fs-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
 /* Dashboard Badges */
+.badge-current.badge,
 .badge-upcoming.badge,
 .badge-completed.badge,
-.venue-rating-badge.badge,
-.manager-booking-status.badge {
+.venue-rating-badge.badge {
   --bs-badge-font-size: var(--fs-body-sm);
+}
+
+/* Current and Upcoming Booking Badges */
+.badge-current.badge,
+.badge-upcoming.badge {
+  --bs-badge-font-weight: var(--font-weight-semibold);
+  --bs-badge-padding-x: 0.65rem;
+  --bs-badge-padding-y: 0.35rem;
+}
+
+/* Current Booking Badge */
+.badge-current.badge {
+  --bs-badge-color: #245b40;
+
+  background-color: #dcece3;
 }
 
 /* Upcoming Booking Badge */
 .badge-upcoming.badge {
   --bs-badge-color: var(--color-accent);
-  --bs-badge-font-weight: var(--font-weight-semibold);
-  --bs-badge-padding-x: 0.65rem;
-  --bs-badge-padding-y: 0.35rem;
 
   background-color: #e4f0ee;
 }
@@ -190,23 +207,6 @@
 
 .venue-rating-badge.badge {
   --bs-badge-padding-y: 0.2rem;
-}
-
-/* Manager Booking Status */
-.manager-booking-status.badge {
-  --bs-badge-font-weight: 500;
-  --bs-badge-padding-x: 0.75rem;
-  --bs-badge-padding-y: 0.3rem;
-}
-
-.manager-booking-status.status-completed {
-  background-color: var(--color-background);
-  --bs-badge-color: var(--color-text-muted);
-}
-
-.manager-booking-status.status-active {
-  background-color: #e0efed;
-  --bs-badge-color: var(--color-accent);
 }
 
 /* Responsive Styles */
