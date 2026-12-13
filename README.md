@@ -50,7 +50,54 @@ The project focuses on responsive design, usability, accessibilty, reusable comp
 - Form validation and user feedback
 - Loading, error, success, and empty states
 - Booking availability and guest capacity validation
-- Responsive layouts across desktop, tables, and mobile.
+- Responsive layouts across desktop, tables, and mobile
+
+## Portfolio 2 Improvements
+
+As part of Portfolio 2 assignment, Holidaze was revisited to improve the usability, styling, and overall experience for the user, whether they are a customer or venue manager.
+
+### Booking Categorisation and Sorting
+
+Previously, ongoing customer bookings were grouped together with upcoming bookings, while the venue manager dashboard displayed all bookings in a single chronological list. This made it less convenient to distinguish between current stays, future and previous bookings.
+
+Both dahsboard have been updated to categorise bookings into three seperate groups:
+
+| Booking Status | Description | Sorting Order |
+| --- | --- | --- |
+| Current | Bookings that are currently ongoing | Nearest check-out date first |
+| Upcoming | Bookings with a future check-in date | Nearest check-in date first |
+| Completed | Bookings that have reached or passed their check-out date | Most recent check-out date first |
+
+The current booking section is displayed only when an ongoing stay exists. Completed bookings are positioned underneath current and upcoming bookings, allowing users and venue managers to priorities their latest bookings. 
+
+A shared categorisation utility using TypeScript generics was introduced to maintain consistent booking logic across both dashboards while reducing code duplication.
+
+### Dashboard Styling Consistency
+
+The booking status indicators were updated to provide a consistent visual experience across the customer and venue manager dashboards.
+
+- Introduced a distinct status badge for current bookings
+- Standardised Current, Upcoming, and Completed labels
+- Reused shared Bootstrap badge styling
+- Removed redundant manager-specific badge styles
+- Preserved responsive booking card layouts
+
+### Manager Dashboard Refactoring
+
+The venue manager dashboard was refactored into smaller components to improve readability, reusability, and maintainability.
+
+Refactoring included the following:
+
+- Separate components for venue and booking overviews
+- A reusable booking section component
+- A reusable dashboard error component
+- A shared TypeScript interface for manager bookings
+- A custom hook for managing the venue deletion workflow
+- Reduced duplication of booking rendering and error handling
+
+These improvements allow the main dashboard page to focus on coordinating its components rather than managing all rendering and interaction logic within a single file.
+
+Existing authentication, venue management, booking cancellation, and API functionality have been preserved.
 
 ## Technologies Used
 
@@ -109,6 +156,19 @@ The design process includes:
 ### Booking Page
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/1f65a882-b29a-4578-bd24-9997c720562b" />
+
+### Updated Customer and Venue Manager Dashboard
+
+Customer Dashboard
+
+<img width="625" height="600" alt="image" src="https://github.com/user-attachments/assets/0669e169-6e37-4c79-a046-af172fd294b2" />
+
+Manager Dashboard
+
+<img width="625" height="600" alt="image" src="https://github.com/user-attachments/assets/02a8d5d4-bc95-4d05-b3b2-b7326ece7aa5" />
+
+
+
 
 ## Getting Started
 
